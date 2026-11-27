@@ -1,6 +1,5 @@
 # CCTVOhYea
 ## Project Structure
-# CCTVOhYea
 
 ```text
 dsde-topicK-rain-rail/
