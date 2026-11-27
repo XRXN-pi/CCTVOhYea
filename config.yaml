@@ -1,0 +1,11 @@
+rain_mm_per_h: 0.1          # ฝนตก = precipitation ≥ ค่านี้
+near_cut_m: 500             # ใกล้สถานี = ระยะ ≤ ค่านี้
+sens_cuts_m: [300, 500, 800]
+sens_rain_mm: [0.1, 0.5]
+sens_sat_pct: [80, 90, 95]
+saturation_pct: 90          # P90 ของกล้องนั้น = ถนนติดเต็ม
+rain_day_min_hours: 3       # วันฝนตก = ชั่วโมงฝน ≥ ค่านี้ ในช่วง 07:00–20:59
+min_rain_matches: 3         # จับคู่ได้น้อยกว่านี้ ไม่คำนวณ % ของกล้องนั้น
+bootstrap_n: 5000
+seed: 42
+dark_brightness: 40         # ค่าความสว่างต่ำกว่านี้ = มืด (flag ไว้ ไม่ตัดทิ้ง)

@@ -1,0 +1,5 @@
+data/raw/images/
+data/interim/
+*.pt
+.venv/
+__pycache__/
