@@ -4,36 +4,44 @@
 ```text
 dsde-topicK-rain-rail/
 ├── README.md
+├── requirements.txt
 ├── config.yaml
 ├── Makefile
-├── requirements.txt
-├── .gitignore
+├── common/
+│   └── geo.py
 ├── data/
-│   ├── raw/images/
-│   ├── raw/external/
+│   ├── raw/        <-- add data here
+│   │   └── 100_cameras/
+│   │       ├── cctv_images/
+│   │       └── cctv_info.csv
+│   ├── external/
 │   ├── interim/
 │   └── processed/
-├── src/
-│   ├── geo.py
-│   ├── 01_index_images.py
-│   ├── 02_detect_vehicles.py
-│   ├── 03_scrape_osm.py
-│   ├── 03_scrape_weather.py
-│   ├── 03_scrape_ridership.py
-│   ├── 03_build_cam_meta.py
-│   ├── 04_clean_join.py
-│   └── 05_analysis.py
-├── dashboard/
-│   ├── app.py
-│   └── dev/fake_data.py
+├── Step01_Index_Images/
+│   ├── README.md
+│   └── index_images.py
+├── Step02_Detect_Vehicles/
+│   ├── README.md
+│   └── detect_vehicles.py
+├── Step03_Scraping/
+│   ├── README.md
+│   ├── build_camera_locations.py
+│   ├── scrape_osm.py
+│   ├── scrape_weather.py
+│   ├── scrape_ridership.py
+│   └── build_cam_meta.py
+├── Step04_Clean_Join/
+│   ├── README.md
+│   └── clean_join.py
+├── Step05_Analysis/
+│   ├── README.md
+│   └── analysis.py
+├── Step06_Dashboard/
+│   ├── README.md
+│   ├── streamlit_rain_rail/
+│   │   └── app.py
+│   └── dev/
+│       └── fake_data.py
+├── notebooks/
 └── docs/
-    ├── sources.md
-    ├── data_quality.md
-    ├── validation_yolo.md
-    ├── results.md
-    ├── insights.md
-    ├── ux_test.md
-    ├── pm_log.md
-    ├── pipeline.mmd
-    └── screenshots/
 ```

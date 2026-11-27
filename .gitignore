@@ -1,4 +1,4 @@
-data/raw/images/
+data/raw/
 data/interim/
 *.pt
 .venv/
