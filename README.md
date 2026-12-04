@@ -7,10 +7,11 @@ dsde-topicK-rain-rail/
 ├── requirements.txt
 ├── config.yaml
 ├── Makefile
+├── run_all.ps1
 ├── common/
 │   └── geo.py
 ├── data/
-│   ├── raw/        <-- add data here
+│   ├── raw/
 │   │   └── 100_cameras/
 │   │       ├── cctv_images/
 │   │       └── cctv_info.csv
@@ -43,5 +44,4 @@ dsde-topicK-rain-rail/
 │   └── dev/
 │       └── fake_data.py
 ├── notebooks/
-└── docs/
-```
+└── docs/```
