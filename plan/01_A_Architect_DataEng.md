@@ -39,7 +39,7 @@
 
 ---
 
-## ขั้นที่ 0 ส่วนของคุณ (พ. 25 – พฤ. 26)
+## ขั้นที่ 0 ส่วนของคุณ (ศ. 4 บ่าย)
 
 1. ตรวจโครงสร้างข้อมูลก่อนทุกอย่าง รันจากรากโปรเจกต์
 ```python
@@ -78,7 +78,7 @@ Windows PowerShell ใช้ `(Get-ChildItem data\raw\100_cameras\cctv_images -R
 
 ---
 
-## ขั้นที่ 1: ตั้ง repo และเตรียมข้อมูล (พ. 25)
+## ขั้นที่ 1: ตั้ง repo และเตรียมข้อมูล (ศ. 4 บ่าย)
 
 1. สร้าง repo และโครงโฟลเดอร์ตาม 00 ข้อ 4.1
 ```bash
@@ -144,7 +144,7 @@ ridership_rain_mm: 0.5       # ผู้โดยสาร: นับชั่�
 ridership_exclude: ["SRT", "Red Line"]   # SRT = รถไฟทางไกล, Red Line = ชานเมือง ไม่ใช่รถไฟฟ้าในเขตที่กล้องอยู่
 ```
 
-5. สร้าง `README.md` ระดับโปรเจกต์ (โจทย์ ข้อมูล วิธีรัน โครงสร้าง ข้อจำกัด ผู้จัดทำ) ค่อยเติมเนื้อหาตอน พ. 2 และสร้าง `README.md` สั้นใน `src/` กับ `dashboard/` ด้วย เจ้าของโฟลเดอร์เขียนเอง
+5. สร้าง `README.md` ระดับโปรเจกต์ (โจทย์ ข้อมูล วิธีรัน โครงสร้าง ข้อจำกัด ผู้จัดทำ) ค่อยเติมเนื้อหาตอน ส. 5 และสร้าง `README.md` สั้นใน `src/` กับ `dashboard/` ด้วย เจ้าของโฟลเดอร์เขียนเอง
 
 6. commit และ push
 ```bash
@@ -155,7 +155,7 @@ git push -u origin main
 
 ---
 
-## ขั้นที่ 2: ดัชนีรูปและ cleaning (ศ. 27)
+## ขั้นที่ 2: ดัชนีรูปและ cleaning (ศ. 4 บ่าย)
 
 เวลาอ่านจากชื่อไฟล์ จึงมีสคริปต์เดียว
 
@@ -288,18 +288,18 @@ if __name__ == "__main__":
 
 ---
 
-## ขั้นที่ 3: รับ detections และเตรียม 04 (ส. 28 – อา. 29)
+## ขั้นที่ 3: รับ detections และเตรียม 04 (ศ. 4 คืน – ส. 5 เช้า)
 
 1. ทุกเช้าเปิด `data/interim/detections.csv` ตรวจว่ามีแถวเพิ่มขึ้นและไม่มี path ซ้ำ
 ```bash
 python -c "import pandas as pd; d=pd.read_csv('data/interim/detections.csv'); print(len(d), d.path.duplicated().sum())"
 ```
 2. เตรียมไฟล์รับข้อมูลจาก สิรวิชญ์ (`cam_meta.csv`, `weather_hourly.csv`, `ridership.csv`) ให้พร้อมจะ join
-3. ถ้า detections ยังไม่ครบตอนอา. 29 ให้รัน 04 กับข้อมูลบางส่วนก่อน เพื่อหาบั๊กตั้งแต่เนิ่นๆ
+3. ถ้า detections ยังไม่ครบตอนเช้า ส. 5 ให้รัน 04 กับข้อมูลบางส่วนก่อน เพื่อหาบั๊กตั้งแต่เนิ่นๆ
 
 ---
 
-## ขั้นที่ 4: `src/04_clean_join.py` (อา. 29 – จ. 30)
+## ขั้นที่ 4: `src/04_clean_join.py` (ศ. 4 คืน – ส. 5 เช้า)
 
 ไฟล์นี้สร้างตาราง `camera_hour` (หนึ่งแถวต่อกล้องต่อชั่วโมง) และ `daily_ridership` ทั้งสองไฟล์ผ่าน flag ที่ ณัชณิชา ใช้วิเคราะห์
 
@@ -399,7 +399,7 @@ print({
 
 ---
 
-## ขั้นที่ 5: Makefile (จ. 30)
+## ขั้นที่ 5: Makefile (ส. 5 บ่าย)
 
 Windows ไม่มี `make` ให้ทำ `run_all.ps1` ที่เรียกสคริปต์ตามลำดับเดียวกัน: index → camera_locations → detect → osm → weather → ridership → cam_meta → clean_join → analysis และหยุดเมื่อสคริปต์ใดล้ม
 
@@ -471,7 +471,7 @@ analysis: data/processed/camera_hour.parquet data/processed/daily_ridership.parq
 
 ---
 
-## ขั้นที่ 6: README และ diagram (พ. 2 – พฤ. 3)
+## ขั้นที่ 6: README และ diagram (ส. 5 บ่าย–คืน)
 
 **README** เขียนตามหัวข้อนี้: 1) โจทย์ 2) ข้อมูลและแหล่ง (อ้าง `docs/sources.md`) 3) วิธีรัน (venv, `pip install -r requirements.txt`, `make all`, `make analysis`, `streamlit run dashboard/app.py`) 4) โครงสร้าง 5) ข้อจำกัด 6) ผู้จัดทำ
 
@@ -492,11 +492,11 @@ flowchart LR
   H --> J["Insight + ข้อจำกัด"]
 ```
 
-**ทดสอบ reproducibility (พฤ. 3):** clone repo ไปโฟลเดอร์ใหม่ วางรูปไว้ที่ `data/raw/100_cameras/cctv_images/` แล้วรัน `make all` ถ้ามีขั้นไหนต้องแก้มือ ให้เขียนเป็นข้อแก้ไขใน README แล้วแก้โค้ดให้ทำอัตโนมัติ
+**ทดสอบ reproducibility (ส. 5 คืน):** clone repo ไปโฟลเดอร์ใหม่ วางรูปไว้ที่ `data/raw/100_cameras/cctv_images/` แล้วรัน `make all` ถ้ามีขั้นไหนต้องแก้มือ ให้เขียนเป็นข้อแก้ไขใน README แล้วแก้โค้ดให้ทำอัตโนมัติ
 
 ---
 
-## ขั้นที่ 7: ส่งงาน (ศ. 4 – อา. 6)
+## ขั้นที่ 7: ส่งงาน (อา. 6)
 
 1. **repo:** ลบ TODO ทั้งหมด `git status` ต้องไม่มี `✖` และ `git tag -a v1.0 -m "final submission"` แล้ว push
 2. **Drive folder** ชื่อ `DSDE_TopicK_Final` มี `slides.pdf`, `source_code.zip` (หรือลิงก์ GitHub), `data/processed/` (parquet และ csv), `docs/`, และ `links.txt` ที่บอกลิงก์ทั้งหมด ตั้งค่า "Anyone with the link → Viewer" แล้วเปิดใน incognito เพื่อตรวจ
