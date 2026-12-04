@@ -9,7 +9,7 @@ cctv_lat_col: "TODO"                   # ใส่ชื่อคอลัมน
 cctv_lon_col: "TODO"                   # ใส่ชื่อคอลัมน์ลองจิจูด
 
 # ค่าวิเคราะห์
-rain_mm_per_h: 0.1          # ฝนตก = precipitation ≥ ค่านี้
+rain_mm_per_h: 0.5          # ฝนตก = precipitation ≥ ค่านี้ (เปลี่ยนจาก 0.1 เมื่อ 4 ธ.ค. ดูเหตุผลใน pm_log)
 near_cut_m: 500             # ใกล้สถานี = ระยะ ≤ ค่านี้
 sens_cuts_m: [300, 500, 800]
 sens_rain_mm: [0.1, 0.5]
@@ -20,3 +20,10 @@ min_rain_matches: 3         # จับคู่ได้น้อยกว่�
 bootstrap_n: 5000
 seed: 42
 dark_brightness: 40         # ค่าความสว่างต่ำกว่านี้ = มืด (flag ไว้ ไม่ตัดทิ้ง)
+
+# ผู้โดยสาร: ตัดสายที่ไม่ใช่รถไฟฟ้าในเขตที่กล้องอยู่
+ridership_exclude: ["SRT", "Red Line"]   # SRT = รถไฟทางไกล, Red Line = ชานเมือง
+
+# ช่วงเวลาดึงข้อมูลฝน (D ใช้ใน Step03_Scraping/scrape_weather.py)
+weather_start: "2026-05-01"   # ครอบคลุมช่วงเทียบผู้โดยสาร
+weather_end: "2026-10-31"     # ครอบคลุมช่วงรูป 25-31 ส.ค.
