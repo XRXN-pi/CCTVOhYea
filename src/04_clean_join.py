@@ -41,8 +41,11 @@ n_no_weather = n_before - len(cam_hour)
 thr_rain = cfg["rain_mm_per_h"]
 cam_hour = cam_hour.sort_values(["camera_id", "hour"])
 cam_hour["is_rain"] = (cam_hour["precip_mm"] >= thr_rain).astype(int)
-cam_hour["is_dry"] = ((cam_hour["precip_mm"] == 0) &
-                      (cam_hour["precip_prev"] == 0)).astype(int)
+# is_dry ใช้ "ต่ำกว่าเกณฑ์" ไม่ใช่ "เท่ากับ 0" ให้ตรงกับ src/05_analysis/analysis.py
+# ที่เกณฑ์ 0.5 มม. ถ้าใช้ == 0 จะเหลือชั่วโมงแห้งแค่ 20 ชม. และไม่มีชั่วโมงแห้งเลย
+# ที่ hod 14, 15, 16, 18 ทำให้จับคู่ hod ไม่ได้ ส่วน < เกณฑ์ ได้ 58 ชม. ครบ hod 06-20
+cam_hour["is_dry"] = ((cam_hour["precip_mm"] < thr_rain) &
+                      (cam_hour["precip_prev"].fillna(0) < thr_rain)).astype(int)
 cam_hour["hod"] = cam_hour["hour"].dt.hour
 cam_hour["daytype"] = np.where(cam_hour["hour"].dt.dayofweek >= 5, "weekend", "weekday")
 
