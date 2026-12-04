@@ -4,9 +4,13 @@
 images_root: data/raw/100_cameras/cctv_images
 image_exts: [".jpg", ".jpeg"]          # .png ไม่ใช้ ตัดทิ้ง
 cctv_info_path: data/raw/100_cameras/cctv_info.csv
-cctv_id_col: "TODO"                    # ใส่ชื่อคอลัมน์รหัสกล้องจากไฟล์จริง (ดูขั้นที่ 0 ของ D)
-cctv_lat_col: "TODO"                   # ใส่ชื่อคอลัมน์ละติจูด
-cctv_lon_col: "TODO"                   # ใส่ชื่อคอลัมน์ลองจิจูด
+cctv_id_col: "camera_id"               # ค่าจาก plan/01 ของ A — A ยืนยันกับไฟล์จริงอีกครั้งก่อนรัน
+cctv_lat_col: "latitude"
+cctv_lon_col: "longitude"
+
+# ตรวจรูปเปล่า (ขั้นที่ 0 ของ A)
+blank_max_bytes: 1500                  # ไฟล์เล็กกว่านี้ = รูปเปล่า
+blank_max_std: 2.0                     # ส่วนเบี่ยงเบนของพิกเซลต่ำกว่านี้ = รูปเปล่า
 
 # ช่วงชั่วโมงที่ใช้ (ตรงกับช่วงที่มีรูป)
 hour_min: 6
@@ -25,8 +29,9 @@ bootstrap_n: 5000
 seed: 42
 dark_brightness: 40         # ค่าความสว่างต่ำกว่านี้ = มืด (flag ไว้ ไม่ตัดทิ้ง)
 
-# ผู้โดยสาร: ตัดสายที่ไม่ใช่รถไฟฟ้าในเขตที่กล้องอยู่
-ridership_exclude: ["SRT", "Red Line"]   # SRT = รถไฟทางไกล, Red Line = ชานเมือง
+# ผู้โดยสาร
+ridership_rain_mm: 0.5                   # นับชั่วโมงฝนของวันนั้นที่ ≥ ค่านี้
+ridership_exclude: ["SRT", "Red Line"]   # SRT = รถไฟทางไกล, Red Line = ชานเมือง (เหลือ 7 สายในเมือง)
 
 # ช่วงเวลาดึงข้อมูลฝน (D ใช้ใน Step03_Scraping/scrape_weather.py)
 weather_start: "2026-05-01"   # ครอบคลุมช่วงเทียบผู้โดยสาร

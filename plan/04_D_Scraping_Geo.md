@@ -259,9 +259,18 @@ print(len(out), "ชั่วโมง", out["hour"].min(), "ถึง", out["ho
 - หน้าชุดข้อมูล: https://datagov.mot.go.th/dataset/stat_pass_rail
 - ไฟล์รายวัน: `daily_passenger.csv` มีข้อมูล 1 ต.ค. 2022 ถึง 30 พ.ย. 2026
 - คอลัมน์: `No.,Date,Organization,Number_Passenger,Note` โดย `Date` เป็น `d/m/yyyy` และ `Number_Passenger` มี comma
-- ค่า Organization: SRT (รถไฟทางไกล ตัดตอน join), ARL, Red Line, MRT Blue/Purple/Yellow/Pink Line, BTS Green/Gold Line
+- ค่า Organization (9 ค่า ตรวจจากไฟล์จริงแล้ว): `SRT`, `ARL`, `Red Line`, `MRT Blue Line`, `MRT Purple Line`, `MRT Yellow Line`, `MRT Pink Line`, `BTS Green Line`, `BTS Gold Line`
+- **ตัด `SRT` และ `Red Line` ออกจากผลหลัก** (`ridership_exclude` ใน `config.yaml`) SRT = รถไฟทางไกล, Red Line = ชานเมือง ทั้งสองไม่ใช่รถไฟฟ้าในเขตที่กล้องตั้งอยู่ เหลือ 7 สายในเมือง
+- เขียนชื่อสายให้ตรงตัวอักษรเป๊ะ ถ้าสะกดต่างจากนี้ การตัดสายจะไม่ทำงานและ**จะไม่มี error แจ้ง**
 
-**3.2 สคริปต์** เรียก CKAN API หา URL ล่าสุดก่อนดาวน์โหลด นับเป็นแหล่ง API (endpoint `package_show` ยังไม่ได้ทดลองเรียก ถ้าไม่ตอบให้ใช้ URL สำรองในโค้ด)
+**3.2 สคริปต์** เรียก CKAN API หา URL ล่าสุดก่อนดาวน์โหลด นับเป็นแหล่ง API
+
+> **ทดลองเรียกแล้ว 4 ธ.ค. ใช้ได้ทั้งคู่ (HTTP 200)**
+> `https://datagov.mot.go.th/api/3/action/package_show?id=stat_pass_rail`
+> `https://data.go.th/api/3/action/package_show?id=stat_pass_rail`
+> ทั้งสองพอร์ทัลคืนชุดเดียวกัน (7 resources, UUID `6b47ab28-…` ของ drt.gdcatalog.go.th)
+> ไฟล์ที่ดึงมาแล้วอยู่ที่ `data/external/ridership_raw.csv` (13,037 แถว, 1 ต.ค. 2022 – 30 พ.ย. 2026, ครบ 184 วันในช่วง พ.ค.–ต.ค. 2026)
+> **ยังต้องเขียนสคริปต์เอง** เพราะเกณฑ์ให้คะแนนดูที่โค้ด ไม่ใช่ไฟล์ผลลัพธ์
 
 ```python
 from io import StringIO
