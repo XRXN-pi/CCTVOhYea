@@ -1,4 +1,4 @@
-# 05 — ณัชณิชา: PM & Data Science
+# 05 — E: PM & Data Science
 
 อ่าน `00_ภาพรวม_ทุกคนอ่านก่อน.md` ก่อน โดยเฉพาะข้อ 2 (ห่วงโซ่ส่งต่อ) และข้อ 3 (ข้อตกลงไฟล์)
 
@@ -25,24 +25,29 @@
 
 | ข้อมูล | จาก | ใช้ทำอะไร |
 | --- | --- | --- |
-| `camera_hour.parquet` | ไอริณ | หัวใจของการวิเคราะห์ทั้งหมด |
-| `daily_ridership.parquet` | ไอริณ | วิเคราะห์ผู้โดยสาร |
-| `cam_meta.csv` | สุรสิทธิ์ | ระยะและประเภทถนนของแต่ละกล้อง |
-| `osm_stations.json` | สุรสิทธิ์ | ตำแหน่งสถานีสำหรับ station insight |
-| `validation_yolo.md` | สิรวิชญ์ | ใช้เขียนข้อจำกัดเรื่องความแม่นของการนับ |
-| `camera_summary.parquet`, `sensitivity.csv`, `station_insight.csv` | คุณ | วัตตะนะ ใช้ทำ dashboard |
+| `camera_hour.parquet` | A | หัวใจของการวิเคราะห์ทั้งหมด |
+| `daily_ridership.parquet` | A | วิเคราะห์ผู้โดยสาร |
+| `cam_meta.csv` | D | ระยะและประเภทถนนของแต่ละกล้อง |
+| `osm_stations.json` | D | ตำแหน่งสถานีสำหรับ station insight |
+| `validation_yolo.md` | C | ใช้เขียนข้อจำกัดเรื่องความแม่นของการนับ |
+| `camera_summary.parquet`, `sensitivity.csv`, `station_insight.csv` | คุณ | B ใช้ทำ dashboard |
 
 ## แผนรายวัน
 
-แผนเร่ง 2 วัน (ภาพรวมทั้งทีมและจุดตรวจอยู่ใน 00 ข้อ 5)
-
-| ช่วง | งานของคุณ |
-| --- | --- |
-| **ศ. 4 บ่าย–คืน** | เขียนค่าหลักลง `results.md`, `analysis.py`, ทดสอบข้อมูลจำลอง |
-| **ส. 5 เช้า** | รับ parquet, วิเคราะห์ Δ, CI, regression, ผู้โดยสาร |
-| **ส. 5 บ่าย–คืน** | sensitivity, รายสถานี, ส่งไฟล์ให้ วัตตะนะ, **ล็อกตัวเลข**, `insights.md`, สไลด์ 2, 8, 9, 11, 14, สคริปต์ |
-| **อา. 6 เช้า–บ่าย** | อัดคลิป, ตรวจเนื้อหาและตัวเลขในวิดีโอ |
-| **อา. 6 เย็น** | ตรวจรอบสุดท้ายกับ ไอริณ |
+| วัน | งาน | เสร็จเมื่อ |
+| --- | --- | --- |
+| **พ. 25** | ตั้งกลุ่มแชท, กำหนดเวลาประชุม 15 นาที, สร้าง tracker ใน `pm_log.md`, เช็กสถานะกลุ่ม MCV | ทีมรู้เวลาประชุมและงานของตัวเอง |
+| **พฤ. 26** | นำประชุม go/no-go (ดูข้อ 0 ด้านล่าง), ถ้า no-go แจ้ง TA ทันที | ได้มติและบันทึกใน `pm_log.md` |
+| **ศ. 27** | ตกลง config กับ A, เขียนโครง `Step05_Analysis/analysis.py`, ทดสอบด้วยข้อมูลจำลอง | โครงรันได้ |
+| **ส. 28** | ทดสอบ `camera_pct` กับข้อมูลจำลองแบบมีผลที่รู้ค่า (ข้อ 2) | โค้ดจับผลที่ใส่ไว้ได้ |
+| **อา. 29** | ตรวจ `validation_yolo.md` กับ C, เตรียมคำถามที่ต้องการคำตอบจากข้อมูลจริง | รายการคำถามครบ |
+| **จ. 30** | รับ `camera_hour.parquet`, ตรวจคุณภาพข้อมูล (จำนวนกล้องครบ, สัดส่วนฝน/แห้ง) | พร้อมวิเคราะห์จริง |
+| **อ. 1** | รันขั้นที่ 3 (ข้อ 5.2–5.4) และเขียน `results.md` v1 | ได้ Δ, CI, p, regression |
+| **พ. 2** | ขั้นที่ 4 (ข้อ 5.5–5.7): ผู้โดยสาร, sensitivity, รายสถานี | ไฟล์ทั้งหมดใน `processed/` พร้อม |
+| **พฤ. 3** | เขียน `insights.md`, ทบทวนผลกับทีมทั้งหมด, ส่งไฟล์ให้ B | ทีมเห็นตัวเลขและตกลงตรงกัน |
+| **ศ. 4** | สไลด์ 2, 8, 9, 11, 14, เขียนสคริปต์วิดีโอส่วนของคุณ | สไลด์และสคริปต์พร้อม |
+| **ส. 5** | อัดและส่งคลิปส่วนของตัวเอง, รวมวิดีโอกับ A | วิดีโอ 15 นาทีเสร็จ |
+| **อา. 6** | ตรวจรอบสุดท้ายกับ A (ตัวเลข, ลิงก์, ข้อจำกัด) | ติ๊กทุกข้อใน checklist ของ 00 |
 
 ---
 
@@ -52,7 +57,10 @@
 
 | ผลที่เจอ | มติ | ทำอะไรต่อ |
 | --- | --- | --- |
-| ตรวจแล้ว: ฝนตกทั้ง 7 วัน, 72 ชั่วโมงฝน (06–20 น.), ชั่วโมงแห้ง 20 | **Go** | จับคู่ฝน/แห้งด้วย `hod` อย่างเดียว |
+| ฝนตกอย่างน้อย 3 วัน และชั่วโมงฝนรวม ≥ 30 ชม. | **Go** | ทำตามแผนหลัก |
+| วันฝนตกน้อยกว่า 3 วัน | **ปรับ design** | เปลี่ยนเป็นเทียบชั่วโมงฝนกับชั่วโมงแห้งภายในวันเดียวกัน แจ้ง TA |
+| ผู้โดยสารไม่ครอบคลุมช่วงรูป | **ปรับแหล่ง** | ใช้แหล่งสำรองที่เป็นทางการ (ต้องได้ 3 แหล่งครบ) |
+| ไม่มีพิกัดกล้องเลย | **หยุดและปรึกษาอาจารย์** | ห้ามเปลี่ยนหัวข้อเอง ต้องถามอาจารย์หรือ TA ก่อน |
 | กล้องใกล้/ไกลไม่สมดุลมาก | **Go พร้อมเงื่อนไข** | ปรับระยะ cut ตามข้อมูล แล้วรายงานใน sensitivity |
 
 บันทึกมติ วันที่ และเหตุผลลง `docs/pm_log.md` ทุกครั้ง
@@ -61,7 +69,7 @@
 
 ## ขั้นที่ 1: กำหนดนิยามและค่าหลักก่อนรัน (ศ. 27)
 
-**ประกาศค่าหลักก่อนดูผลเสมอ** ห้ามเปลี่ยนค่าหลังเห็นตัวเลข เพื่อไม่ให้ผลเกิดจากการเลือกค่าที่ได้ผลดี ค่าที่ใช้หลักคือค่าใน `config.yaml` ของ ไอริณ
+**ประกาศค่าหลักก่อนดูผลเสมอ** ห้ามเปลี่ยนค่าหลังเห็นตัวเลข เพื่อไม่ให้ผลเกิดจากการเลือกค่าที่ได้ผลดี ค่าที่ใช้หลักคือค่าใน `config.yaml` ของ A
 
 | นิยาม | ค่า |
 | --- | --- |
@@ -69,13 +77,44 @@
 | แห้ง | ไม่มีฝนทั้งชั่วโมงนี้และชั่วโมงก่อนหน้า |
 | ใกล้สถานี | ระยะถึงสถานีที่ใกล้ที่สุด ≤ 500 ม. |
 | ถนนติดเต็ม | จำนวนรถในชั่วโมงนั้น ≥ P90 ของกล้องนั้น |
-| % เพิ่มของกล้อง | มัธยฐานของ (จำนวนรถชั่วโมงฝน ÷ มัธยฐานจำนวนรถชั่วโมงแห้งที่ `hod` เดียวกัน) − 1 |
+| % เพิ่มของกล้อง | มัธยฐานของ (จำนวนรถชั่วโมงฝน ÷ จำนวนรถชั่วโมงแห้งที่ `hod` และ `daytype` เดียวกัน) − 1 |
+| ลำดับการจับคู่ฐานแห้ง | 1) `hod`+`daytype` → 2) `hod` → 3) มัธยฐานแห้งทั้งกล้อง (ดูด้านล่าง) |
+| สายที่ใช้ตอบคำถามหลัก | ทุกสายยกเว้น **SRT และ Red Line** (ดูเหตุผลด้านล่าง) |
 | ส่วนต่าง Δ | mean(% เพิ่มกลุ่มไกล) − mean(% เพิ่มกลุ่มใกล้) |
-| ผู้โดยสารวันฝน | พ.ค.–ต.ค. 2026: วันที่มีชั่วโมงฝน ≥ 0.5 มม. ตั้งแต่ 3 ชั่วโมงขึ้นไป ช่วง 07:00–20:59 |
+| ผู้โดยสารวันฝน | วันที่มีชั่วโมงฝนตั้งแต่ 3 ชั่วโมงขึ้นไปในช่วง 07:00–20:59 |
 
-**การเปลี่ยนนิยามก่อนดูผล (บันทึกลง `pm_log.md`):** เดิมจับคู่ `hod` + `daytype` แต่ข้อมูลมี 7 วันและชั่วโมงแห้งมีแค่ 20 ชั่วโมง จับคู่ `hod` อย่างเดียวได้ชั่วโมงฝน 48 จาก 72 (แบบเดิมได้ 36) ตัดสินจากข้อมูลฝนอย่างเดียว ยังไม่ได้ดูจำนวนรถ ส่วน regression คุม `daytype` อยู่แล้ว
+### ขอบเขตข้อมูลจริง (ยืนยัน 4 ธ.ค.)
 
-เกณฑ์ผู้โดยสารใช้ 0.5 มม. เพราะที่ 0.1 มม. วันธรรมดาเกือบทุกวันกลายเป็นวันฝน ที่ 0.5 มม. ได้วันธรรมดา 66 ฝน / 65 ไม่ฝน
+100 กล้อง · ทุก 10 นาที · **06:00–21:00** · **25–31 ส.ค. 2026 (7 วัน)**
+วันธรรมดา 5 วัน (อ.25–ศ.28, จ.31) · วันหยุด **2 วัน** (ส.29, อา.30)
+105 ชั่วโมง/กล้อง · ~630 ภาพ/กล้อง · กล้องมี lat/lon มาให้แล้ว
+
+### ลำดับการจับคู่ฐานแห้ง (ประกาศก่อนเห็นผล — สำคัญมาก)
+
+วันหยุดมีแค่ 2 วัน ถ้าบังคับจับคู่ `hod`+`daytype` อย่างเดียว กล้องที่ฝนตกเฉพาะวันหยุด
+จะมีฐานเทียบมาจาก**วันเดียว** ซึ่งแกว่งเกินกว่าจะเชื่อได้ จึงกำหนดลำดับไว้ล่วงหน้า
+
+| ขั้น | จับคู่ด้วย | ใช้เมื่อ |
+| --- | --- | --- |
+| 1 | `hod` + `daytype` | ค่าเริ่มต้น กล้องส่วนใหญ่ใช้ขั้นนี้ |
+| 2 | `hod` อย่างเดียว | ขั้น 1 จับคู่ได้ < `min_rain_matches` |
+| 3 | มัธยฐานชั่วโมงแห้งทั้งกล้อง | ขั้น 2 ยังไม่พอ |
+| 0 | ตัดกล้องออก (NaN) | ขั้น 3 ยังไม่พอ |
+
+โค้ดบันทึกขั้นที่ใช้ลงคอลัมน์ `match_level` ของ `camera_summary.parquet`
+**ต้องรายงานจำนวนกล้องในแต่ละขั้นใน `results.md` เสมอ** ไม่ใช่ซ่อนไว้
+
+### สายผู้โดยสารที่ตัดออก (ประกาศก่อนเห็นผล)
+
+ตัด **SRT** และ **Red Line** ออกจากผลหลัก ด้วยเหตุผลเชิงนิยาม ไม่ใช่เพราะตัวเลข
+1. ระยะกล้องถึงสถานีวัดจากสถานีที่ OSM ติดแท็ก `subway` / `light_rail` เท่านั้น
+   **สถานี SRT ไม่อยู่ในชุดนั้น** ถ้าเอาผู้โดยสาร SRT มารวม = รายงานเครือข่าย
+   ที่ไม่ได้อยู่ในการคำนวณระยะของเราเลย เป็นความไม่สอดคล้องที่คนตรวจจับได้
+2. SRT เป็นรถไฟทางไกล การเดินทางวางแผนล่วงหน้า ไม่ใช่การตัดสินใจตอนฝนเริ่มตก
+3. Red Line เป็นสายชานเมืองรอบนอก อยู่นอกพื้นที่ที่กล้องกระจุกตัว
+
+เหลือ 7 สาย: BTS Green, BTS Gold, MRT Blue, MRT Purple, MRT Pink, MRT Yellow, ARL
+ยังคำนวณทุกสายลงไฟล์ไว้ให้ตรวจย้อนได้ แต่ติดธง `in_scope` และรายงานเฉพาะที่ `True`
 
 เขียนตารางนี้ลง `docs/results.md` หัวข้อแรกก่อนรัน `Step05_Analysis/analysis.py` ครั้งแรก
 
@@ -92,21 +131,15 @@ import numpy as np
 import pandas as pd
 
 rng = np.random.default_rng(0)
-w = pd.read_csv("data/external/weather_hourly.csv")      # ใช้รูปแบบฝนจริง
-w["hour"] = pd.to_datetime(w["hour"], utc=True).dt.tz_convert("Asia/Bangkok")
-rain_hours = set(w.loc[w["precip_mm"] >= 0.1, "hour"])
-dry_hours = set(w.loc[(w["precip_mm"] == 0) & (w["precip_mm"].shift(1) == 0), "hour"])
 rows = []
 for cid in range(20):
     dist = rng.uniform(100, 1500)
-    for h in pd.date_range("2026-08-25", periods=24 * 7, freq="h", tz="Asia/Bangkok"):
-        if not 6 <= h.hour <= 20:
-            continue
-        rain = int(h in rain_hours)
+    for h in pd.date_range("2026-08-01", periods=24 * 30, freq="h", tz="Asia/Bangkok"):
+        rain = int(rng.random() < 0.05)
         base = 30 + (10 if 7 <= h.hour <= 9 else 0)
         cars = max(0.0, rng.normal(base + rain * (dist / 1000) * 15, 5))
         rows.append({"camera_id": f"C{cid:02d}", "hour": h, "cars": cars,
-                     "is_rain": rain, "is_dry": int(h in dry_hours), "hod": h.hour,
+                     "is_rain": rain, "is_dry": 1 - rain, "hod": h.hour,
                      "daytype": "weekend" if h.dayofweek >= 5 else "weekday",
                      "dist_m": dist, "dist_km": dist / 1000,
                      "near": int(dist <= 500), "saturated": False})
@@ -123,7 +156,7 @@ print(check)
 print("correlation:", round(check["dist_m"].corr(check["pct"]), 3))
 ```
 
-**เกณฑ์ผ่าน:** `pct` ต้องไม่เป็น NaN ทุกกล้อง, เพิ่มขึ้นตาม `dist_m` ชัดเจน และ correlation ควรมากกว่า 0.8 ถ้าไม่ผ่านให้หาบั๊กก่อนไปข้อมูลจริง
+**เกณฑ์ผ่าน:** ค่า `pct` ต้องเพิ่มขึ้นตาม `dist_m` ชัดเจน และ correlation ควรมากกว่า 0.8 ถ้าไม่ผ่านให้หาบั๊กก่อนไปข้อมูลจริง
 
 ---
 
@@ -143,7 +176,7 @@ from scipy.stats import mannwhitneyu
 
 from common.geo import haversine_m
 
-cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+cfg = yaml.safe_load(open("config.yaml"))
 P = Path("data/processed")
 
 cam_hour = pd.read_parquet(P / "camera_hour.parquet")
@@ -156,19 +189,23 @@ def camera_pct(g: pd.DataFrame, min_match: int = cfg["min_rain_matches"]) -> flo
     g = g[~g["saturated"]]
     rain = g[g["is_rain"] == 1]
     dry = g[g["is_dry"] == 1]
-    base = (dry.groupby("hod", as_index=False)["cars"].median()
-               .rename(columns={"cars": "base"}))
-    m = rain.merge(base, on="hod", how="inner")
-    m = m[m["base"] > 0]
-    if len(m) < min_match:
-        return np.nan
-    return float(((m["cars"] / m["base"]) - 1).median() * 100)
+    # ไล่ลำดับการจับคู่: hod+daytype -> hod -> มัธยฐานแห้งทั้งกล้อง
+    # แล้วคืนขั้นที่ใช้ออกไปด้วย เพื่อรายงานว่ากล้องไหนฐานเทียบบาง
+    for level, keys in enumerate([("hod", "daytype"), ("hod",), ()], start=1):
+        if keys:
+            base = (dry.groupby(list(keys), as_index=False)["cars"].median()
+                       .rename(columns={"cars": "base"}))
+            m = rain.merge(base, on=list(keys), how="inner")
+        else:
+            m = rain.assign(base=dry["cars"].median())
+        m = m[m["base"] > 0]
+        if len(m) >= min_match:
+            return float(((m["cars"] / m["base"]) - 1).median() * 100), len(m), level
+    return np.nan, len(m), 0
 
 def delta_ci(near: np.ndarray, far: np.ndarray,
              n: int = cfg["bootstrap_n"], seed: int = cfg["seed"]):
     """Δ = mean(far) − mean(near) พร้อม CI 95% จากการ resample ระดับกล้อง"""
-    if near.size < 2 or far.size < 2:
-        return np.nan, np.nan, np.nan
     rng = np.random.default_rng(seed)
     boots = [rng.choice(far, far.size).mean() - rng.choice(near, near.size).mean()
              for _ in range(n)]
@@ -179,7 +216,7 @@ def summarize(cam: pd.DataFrame, cut: float) -> dict:
     near = cam.loc[(cam["dist_m"] <= cut) & cam["pct"].notna(), "pct"].to_numpy()
     far = cam.loc[(cam["dist_m"] > cut) & cam["pct"].notna(), "pct"].to_numpy()
     d, lo, hi = delta_ci(near, far)
-    p = mannwhitneyu(far, near, alternative="greater")[1] if min(near.size, far.size) >= 2 else np.nan
+    p = mannwhitneyu(far, near, alternative="greater")[1]
     return {"cut_m": cut, "delta": d, "ci_lo": lo, "ci_hi": hi, "p_value": p,
             "n_near": len(near), "n_far": len(far)}
 ```
@@ -190,7 +227,6 @@ def summarize(cam: pd.DataFrame, cut: float) -> dict:
 pct = (cam_hour.groupby("camera_id").apply(camera_pct)
                .rename("pct").reset_index())
 cam = pct.merge(cam_meta, on="camera_id")
-cam["near"] = cam["dist_m"] <= cfg["near_cut_m"]
 cam.to_parquet(P / "camera_summary.parquet", index=False)
 
 main = summarize(cam, cfg["near_cut_m"])
@@ -219,15 +255,21 @@ rows = []
 for (line, dt), g in daily.groupby(["line", "daytype"]):
     rain = g.loc[g["is_rain_day"] == 1, "passengers"]
     dry = g.loc[g["is_rain_day"] == 0, "passengers"]
-    row = {"line": line, "daytype": dt, "n_rain": len(rain), "n_dry": len(dry)}
-    if len(rain) >= 3 and len(dry) >= 3:
+    row = {"line": line, "daytype": dt, "in_scope": line not in ["SRT", "Red Line"],
+           "n_rain": len(rain), "n_dry": len(dry)}
+    if len(rain) >= 1 and len(dry) >= 1:
         row["ratio"] = rain.mean() / dry.mean()
+    # ⚠️ 7 วันน้อยเกินกว่าจะทดสอบนัยสำคัญ คำนวณไว้ได้แต่ห้ามอ้างใน results.md
+    if len(rain) >= 3 and len(dry) >= 3:
         row["p_value"] = mannwhitneyu(rain, dry, alternative="two-sided")[1]
     rows.append(row)
 pd.DataFrame(rows).to_csv(P / "ridership_check.csv", index=False)
 ```
 
-**ระวัง confounder ตามเวลา:** ช่วง พ.ค.–ต.ค. มีโครงการค่าโดยสาร ("ไทยช่วยไทย พลัส" มีข่าวช่วง มิ.ย.) และเปิด/ปิดเทอม ให้เทียบแบบหน้าต่าง ±7 วันเพิ่มเป็นการตรวจหลัก ไม่ใช่งานเสริม
+⚠️ **ข้อมูลมีแค่ 7 วัน** แบ่งตาม `daytype` แล้วเหลือวันธรรมดา 5 วัน วันหยุด 2 วัน
+แบ่งเป็นวันฝน/วันแห้งอีกทีจะเหลือกลุ่มละ 1–3 วัน **ห้ามอ้าง p-value จากตารางนี้เด็ดขาด**
+ให้รายงานเป็นค่าสังเกตพร้อมระบุจำนวนวันเสมอ และบางเซลล์จะว่าง (เช่น วันหยุดไม่มีวันฝนเลย)
+ซึ่งเป็นเรื่องปกติที่ต้องเขียนไว้ตรงๆ
 
 วิธีนี้เทียบวันฝนกับวันแห้งทั้งช่วงที่มี ในวันประเภทเดียวกัน ถ้าเวลาเหลือให้เพิ่มการเทียบแบบหน้าต่าง ±7 วันรอบวันฝน เพื่อกันผลฤดูกาล และระบุเป็นการตรวจเพิ่มใน `results.md`
 
@@ -242,7 +284,7 @@ for rain_mm in cfg["sens_rain_mm"]:
         thr = h.groupby("camera_id")["cars"].transform(lambda s: s.quantile(sat / 100))
         h["saturated"] = h["cars"] >= thr
         pct_s = h.groupby("camera_id").apply(camera_pct).rename("pct").reset_index()
-        for road in ["ทั้งหมด", "ถนนหลัก", "ถนนรอง"]:
+        for road in ["ทั้งหมด", "ถนนหลัก"]:
             meta = cam_meta if road == "ทั้งหมด" else cam_meta[cam_meta["road_type"] == road]
             c = pct_s.merge(meta, on="camera_id")
             for cut in cfg["sens_cuts_m"]:
@@ -256,15 +298,6 @@ sens.to_csv(P / "sensitivity.csv", index=False)
 key = sens[(sens["rain_mm"] == 0.1) & (sens["sat_pct"] == 90) &
            (sens["road"] == "ทั้งหมด") & (sens["cut_m"] == cfg["near_cut_m"])]
 print("ตรงกับผลหลัก:", np.isclose(key["delta"].iloc[0], main["delta"]))
-```
-
-ตรวจความทนทานเพิ่ม เพราะชั่วโมงแห้งแบบเข้มมีแค่ 20 ชั่วโมง ลองนิยามแห้งแบบผ่อน (ฝน < 0.1 มม. ในชั่วโมงนั้น ได้ 33 ชั่วโมง) แล้วบันทึกลง `results.md`:
-
-```python
-loose = cam_hour.copy()
-loose["is_dry"] = (loose["precip_mm"] < 0.1).astype(int)
-p_loose = loose.groupby("camera_id").apply(camera_pct).rename("pct").reset_index()
-print("แห้งแบบผ่อน:", summarize(p_loose.merge(cam_meta, on="camera_id"), cfg["near_cut_m"]))
 ```
 
 **ต้องได้ `True`** ถ้าไม่ตรงแปลว่ามีบั๊กในการคำนวณซ้ำ ให้แก้ก่อนทำอย่างอื่น
@@ -324,7 +357,7 @@ pd.DataFrame(rows).sort_values("gap", ascending=False).to_csv(
 - ถ้าไม่: แถวไหนที่เปลี่ยน และเพราะอะไร
 
 ## 6. ข้อจำกัด
-- (รายการจากข้อ 3 ของไฟล์ 00 และผล validation ของ สิรวิชญ์)
+- (รายการจากข้อ 3 ของไฟล์ 00 และผล validation ของ C)
 ```
 
 **กฎการรายงาน**
@@ -346,14 +379,14 @@ pd.DataFrame(rows).sort_values("gap", ascending=False).to_csv(
 
 **ข้อจำกัดที่ต้องมีในรายงานและวิดีโอ**
 - เป็นความสัมพันธ์ ไม่ใช่เหตุและผล ใช้คำว่า "สอดคล้องกับ" ห้ามใช้คำว่า "ทำให้"
-- ผู้โดยสารเป็นรายวันรายสาย ไม่ใช่รายชั่วโมงหรือรายสถานี และใช้ช่วง พ.ค.–ต.ค. ซึ่งกว้างกว่าช่วงรูป
-- รูปมีแค่ 7 วัน (ทุกวันมีฝน) ชั่วโมงแห้งที่ใช้เทียบมีน้อย และเทียบข้ามวันธรรมดากับวันหยุดได้
-- บางกล้องอยู่จุดเดียวกัน CI จากการ resample รายกล้องอาจแคบเกินจริง
-- การตัดชั่วโมง "ถนนติดเต็ม" (P90) อาจตัดชั่วโมงฝนที่รถเพิ่มมากออกไปด้วย ให้ดู sensitivity ที่ P95 ประกอบ
+- ผู้โดยสารเป็นรายวัน ไม่ใช่รายชั่วโมง และเป็นยอดรวมทั้งระบบ **ไม่มีรายสถานี**
+  จึง join กับข้อมูลกล้องไม่ได้ ใช้เป็นการตรวจทิศทางประกอบเท่านั้น
+- ข้อมูลมีแค่ 7 วัน (25–31 ส.ค. 2026) สรุปข้ามฤดูไม่ได้ และวันหยุดมีแค่ 2 วัน
 - ฝนเป็นระดับเมือง/จุดเดียว ไม่ใช่ระดับกล้อง
 - กล้องเห็นแค่รถบนถนน ไม่เห็นว่าคนขึ้นรถไฟฟ้าจริงหรือไม่
 - บอกได้ว่าควรเพิ่มความถี่ แต่บอกไม่ได้ว่าต้องเพิ่มกี่ขบวน และควรเช็กก่อนว่าช่วงเร่งด่วนยังเพิ่มได้หรือไม่
-- YOLO มีความคลาดเคลื่อนตอนกลางคืนและฝน (ดูผล validation ของ สิรวิชญ์)
+- YOLO มีความคลาดเคลื่อนตอนฝน ส่วนกลางคืนไม่เป็นปัญหามากเพราะข้อมูลมีแค่ 06:00–21:00
+  เหลือเฉพาะช่วงโพล้เพล้ 19:00–21:00 (ดูผล validation ของ C)
 - ฝนอาจทำให้คนไม่ออกจากบ้านเลย ผลที่เห็นอาจรวมผลนี้ด้วย
 
 ---
@@ -410,7 +443,7 @@ pd.DataFrame(rows).sort_values("gap", ascending=False).to_csv(
 | อาการ | แก้ |
 | --- | --- |
 | `KeyError: 'saturated'` | ตรวจว่ารัน `Step04_Clean_Join/clean_join.py` ล่าสุดแล้ว |
-| `camera_pct` คืน NaN เกือบทุกกล้อง (ชั่วโมงแห้งมีน้อย) | จำนวนชั่วโมงแห้งหรือฝนน้อยเกินไป ตรวจ `is_rain.sum()` และ `is_dry.sum()` ตามขั้นที่ 0 |
+| `camera_pct` คืน NaN เกือบทุกกล้อง | จำนวนชั่วโมงแห้งหรือฝนน้อยเกินไป ตรวจ `is_rain.sum()` และ `is_dry.sum()` ตามขั้นที่ 0 |
 | Δ ติดลบทั้งที่คาด | ตรวจว่า `near` ตรงกับ `dist_m ≤ cut` และตรวจลำดับ `far` กับ `near` ใน `summarize` |
 | CI กว้างมาก | จำนวนกล้องในกลุ่มน้อย ให้รายงานตรงๆ และอย่าสรุปแรง |
 | regression ขึ้น warning เรื่อง singular matrix | มีค่าซ้ำซ้อนระหว่าง `is_rain` กับ `dist_km` ตรวจว่า `dist_km` ไม่ได้คงที่ทุกแถว |
@@ -426,7 +459,7 @@ pd.DataFrame(rows).sort_values("gap", ascending=False).to_csv(
 - [ ] ข้อ 2 (ทดสอบด้วยข้อมูลจำลอง) ผ่าน และบันทึกผลไว้
 - [ ] แถวหลักใน `sensitivity.csv` ตรงกับผลหลัก (`True`)
 - [ ] Δ พร้อม CI และ p-value ปรากฏในสไลด์ 9 ตรงกับ `results.md`
-- [ ] `insights.md` มีข้อจำกัดครบทุกข้อในขั้นที่ 5
+- [ ] `insights.md` มีข้อจำกัดครบ 5 ข้อ
 - [ ] `pm_log.md` บันทึกมติ go/no-go และการตัดสินใจสำคัญทั้งหมด
-- [ ] สไลด์ 2, 8, 9, 11, 14 และสคริปต์วิดีโอ 3 ช่วงส่งให้ ไอริณ แล้ว
+- [ ] สไลด์ 2, 8, 9, 11, 14 และสคริปต์วิดีโอ 3 ช่วงส่งให้ A แล้ว
 - [ ] ตรวจตัวเลขในทุกสไลด์และ dashboard กับ `results.md` แล้ว
