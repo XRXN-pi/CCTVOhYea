@@ -17,8 +17,8 @@ dsde-topicK-rain-rail/
 ├── data/               raw, interim (ไม่ commit), external, processed
 ├── src/                          สคริปต์ pipeline
 │   ├── 01_index_images.py        ไอริณ
-│   ├── 02_detect_vehicles.py     สิรวิชญ์
-│   ├── 03_scraping/              สุรสิทธิ์
+│   ├── 02_detect_vehicles.py     สุรสิทธิ์
+│   ├── 03_scraping/              สิรวิชญ์
 │   │   ├── build_camera_locations.py
 │   │   ├── scrape_osm.py
 │   │   ├── scrape_weather.py
@@ -30,7 +30,7 @@ dsde-topicK-rain-rail/
 │   │   ├── make_figures.py
 │   │   ├── test_synthetic.py
 │   │   └── make_fake_inputs.py
-│   └── geo.py                    สุรสิทธิ์ (ใช้ร่วมกัน)
+│   └── geo.py                    สิรวิชญ์ (ใช้ร่วมกัน)
 ├── dashboard/                    วัตตะนะ
 │   ├── app.py
 │   └── fake_data.py

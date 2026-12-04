@@ -17,11 +17,11 @@
 
 | ข้อมูล | จาก | คุณใช้ทำอะไร |
 | --- | --- | --- |
-| `images_index.csv` | ตัวคุณเอง | ส่งให้ สิรวิชญ์ |
-| `detections.csv` | สิรวิชญ์ | join เป็น camera_hour |
-| `cam_meta.csv` | สุรสิทธิ์ | ระยะถึงสถานีและประเภทถนน |
-| `weather_hourly.csv` | สุรสิทธิ์ | ฝนรายชั่วโมง |
-| `ridership.csv` | สุรสิทธิ์ | สร้าง daily_ridership |
+| `images_index.csv` | ตัวคุณเอง | ส่งให้ สุรสิทธิ์ |
+| `detections.csv` | สุรสิทธิ์ | join เป็น camera_hour |
+| `cam_meta.csv` | สิรวิชญ์ | ระยะถึงสถานีและประเภทถนน |
+| `weather_hourly.csv` | สิรวิชญ์ | ฝนรายชั่วโมง |
+| `ridership.csv` | สิรวิชญ์ | สร้าง daily_ridership |
 | `camera_hour.parquet` | ตัวคุณเอง | ส่งให้ ณัชณิชา |
 | `daily_ridership.parquet` | ตัวคุณเอง | ส่งให้ ณัชณิชา และ วัตตะนะ |
 
@@ -31,7 +31,7 @@
 
 | ช่วง | งานของคุณ |
 | --- | --- |
-| **ศ. 4 บ่าย–คืน** | repo + config, `01_index_images.py`, zip รูปขึ้น Drive ให้ สิรวิชญ์, `04_clean_join.py`, template สไลด์ |
+| **ศ. 4 บ่าย–คืน** | repo + config, `01_index_images.py`, zip รูปขึ้น Drive ให้ สุรสิทธิ์, `04_clean_join.py`, template สไลด์ |
 | **ส. 5 เช้า** | รับ detections, รัน clean_join, `data_quality.md`, ส่ง parquet ให้ ณัชณิชา |
 | **ส. 5 บ่าย–คืน** | `run_all.ps1`, README, diagram, สไลด์ 1, 5, 7, 15 |
 | **อา. 6 เช้า–บ่าย** | อัดคลิป, รวมวิดีโอ, export slides PDF, อัป YouTube + Drive |
@@ -279,8 +279,8 @@ if __name__ == "__main__":
 | อ่านรูปไม่ได้ | ตัดออก นับใน `dropped_corrupt` |
 | รูปเปล่า (ขาวล้วน) | ตัดออก นับใน `dropped_blank` (คาดว่าประมาณ 504) |
 | ชื่อไฟล์ไม่มีเวลา | ตัดออก นับใน `dropped_no_ts` (คาดว่า 0) |
-| เลขนำหน้าชื่อไฟล์ไม่ตรงโฟลเดอร์ | ไม่ตัด นับใน `name_prefix_mismatch` ให้แจ้ง สุรสิทธิ์ |
-| มืดมาก (brightness < `dark_brightness`) | **ไม่ตัด** ให้ สิรวิชญ์ ใช้ตอน validation |
+| เลขนำหน้าชื่อไฟล์ไม่ตรงโฟลเดอร์ | ไม่ตัด นับใน `name_prefix_mismatch` ให้แจ้ง สิรวิชญ์ |
+| มืดมาก (brightness < `dark_brightness`) | **ไม่ตัด** ให้ สุรสิทธิ์ ใช้ตอน validation |
 
 ถ้าเหลือรูปน้อยกว่า 95% สคริปต์จะหยุดพร้อมข้อความ ไม่สร้างไฟล์ที่ผิดให้ทีมใช้ต่อ
 
@@ -294,7 +294,7 @@ if __name__ == "__main__":
 ```bash
 python -c "import pandas as pd; d=pd.read_csv('data/interim/detections.csv'); print(len(d), d.path.duplicated().sum())"
 ```
-2. เตรียมไฟล์รับข้อมูลจาก สุรสิทธิ์ (`cam_meta.csv`, `weather_hourly.csv`, `ridership.csv`) ให้พร้อมจะ join
+2. เตรียมไฟล์รับข้อมูลจาก สิรวิชญ์ (`cam_meta.csv`, `weather_hourly.csv`, `ridership.csv`) ให้พร้อมจะ join
 3. ถ้า detections ยังไม่ครบตอนอา. 29 ให้รัน 04 กับข้อมูลบางส่วนก่อน เพื่อหาบั๊กตั้งแต่เนิ่นๆ
 
 ---
@@ -521,7 +521,7 @@ flowchart LR
 | `ModuleNotFoundError: No module named 'geo'` | รันจากรากโปรเจกต์เสมอ และตั้ง `PYTHONPATH` เป็น `src` (Makefile ตั้งให้แล้ว) |
 | `FileNotFoundError: data/raw/100_cameras/cctv_images` | `images_root` ใน config.yaml ไม่ตรงกับตำแหน่งจริง ตรวจด้วย `dir data\raw\100_cameras\cctv_images` |
 | `KeyError` ตอนอ่าน config | `config.yaml` ยังเป็นชุดเก่า คัดลอกจากขั้นที่ 1 ข้อ 4 |
-| รายงาน `folder_not_in_info` ไม่ว่าง | ชื่อโฟลเดอร์ไม่ตรงกับรหัสกล้องในไฟล์ แจ้ง สุรสิทธิ์ และตรวจช่องว่างกับตัวพิมพ์ |
+| รายงาน `folder_not_in_info` ไม่ว่าง | ชื่อโฟลเดอร์ไม่ตรงกับรหัสกล้องในไฟล์ แจ้ง สิรวิชญ์ และตรวจช่องว่างกับตัวพิมพ์ |
 | `skipped_by_ext` มี .png เยอะ | ปกติ ตัดทิ้งแล้ว บันทึกจำนวนลง data_quality.md |
 | `dropped_corrupt` สูงมาก | ตรวจว่าอ่านด้วย `read_bytes` + `imdecode` ตามโค้ด (ไม่ใช่ `cv2.imread`) |
 | merge ไม่ได้ เพราะ timezone | ใช้ฟังก์ชัน `to_bkk()` กับทุกคอลัมน์เวลาก่อน merge |
@@ -530,7 +530,7 @@ flowchart LR
 | merge detections ได้ 0 แถว | path ไม่ตรงรูปแบบ ตรวจว่าทุกไฟล์ใช้ `as_posix()` |
 | `camera_id` หายศูนย์นำหน้า | อ่านด้วย `dtype={"camera_id": str}` ทุกครั้ง |
 | รายงาน `folder_not_in_info` มีแต่รหัสที่หน้าตาเหมือนกัน (เช่น `11` กับ `011`) | ตัวเลขใน cctv_info ถูกแปลงโดย Excel แก้ให้ตรงกับชื่อโฟลเดอร์ก่อนรัน อย่าเปลี่ยนชื่อโฟลเดอร์รูป |
-| `camera_hours_no_weather_dropped` สูงมาก | ช่วงเวลาของรูปไม่ตรงกับช่วงฝน ให้ สุรสิทธิ์ ดึงฝนใหม่ให้ครอบคลุม |
+| `camera_hours_no_weather_dropped` สูงมาก | ช่วงเวลาของรูปไม่ตรงกับช่วงฝน ให้ สิรวิชญ์ ดึงฝนใหม่ให้ครอบคลุม |
 
 ---
 
