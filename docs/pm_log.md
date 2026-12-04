@@ -41,10 +41,10 @@
 | Step06 dashboard | B | ❌ ไม่มี | — |
 
 **สิ่งที่ E ทำเสร็จแล้ว (ไม่ต้องรอใคร)**
-- `Step05_Analysis/analysis.py` — วิเคราะห์ครบทั้ง 6 ขั้น เขียนไฟล์ผล 5 ไฟล์
-- `Step05_Analysis/test_synthetic.py` — ทดสอบด้วยข้อมูลที่รู้คำตอบ **ผ่านทุกเกณฑ์**
+- `src/05_analysis/analysis.py` — วิเคราะห์ครบทั้ง 6 ขั้น เขียนไฟล์ผล 5 ไฟล์
+- `src/05_analysis/test_synthetic.py` — ทดสอบด้วยข้อมูลที่รู้คำตอบ **ผ่านทุกเกณฑ์**
   (corr = 0.935 > 0.8, Δ บวก CI ไม่คร่อม 0, placebo ไม่เจอผลหลอก)
-- `Step05_Analysis/dev/make_fake_inputs.py` — ข้อมูลปลอมครบตาม data contract
+- `src/05_analysis/make_fake_inputs.py` — ข้อมูลปลอมครบตาม data contract
   ทำให้ E และ B ทำงานต่อได้ทันทีโดยไม่ต้องรอ A/C/D (= แผนสำรองในข้อ 2 ของไฟล์ 00)
 - `docs/results.md`, `docs/insights.md`, `docs/slides_E.md`, `docs/video_script_E.md`
   โครงครบ รอแค่เสียบตัวเลขจริง
