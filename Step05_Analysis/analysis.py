@@ -83,31 +83,48 @@ def apply_thresholds(df: pd.DataFrame, rain_mm: float, sat_pct: float) -> pd.Dat
     return d
 
 
-def camera_pct(g: pd.DataFrame, min_match: int) -> tuple[float, int]:
-    """% ที่รถเพิ่มขึ้นตอนฝนตก เทียบกับชั่วโมงเดียวกันตอนแห้งของกล้องตัวเดียวกัน
+# ลำดับการจับคู่ชั่วโมงฝนกับชั่วโมงแห้ง (ประกาศไว้ก่อนเห็นผล)
+# ข้อมูลมีแค่ 7 วัน (25–31 ส.ค. 2026) และเป็นวันหยุดแค่ 2 วัน (ส. 29, อา. 30)
+# ถ้าบังคับจับคู่ที่ hod+daytype อย่างเดียว กล้องที่ฝนตกเฉพาะวันหยุด
+# จะมีฐานเทียบมาจากวันเดียว ซึ่งแกว่งเกินกว่าจะเชื่อได้
+# จึงไล่จากเกณฑ์เข้มที่สุดก่อน แล้วผ่อนทีละขั้นเฉพาะกล้องที่จับคู่ไม่พอ
+# และ "บันทึกไว้ว่ากล้องไหนใช้ขั้นไหน" เพื่อรายงานตรงๆ ใน results.md
+MATCH_LEVELS = [("hod", "daytype"), ("hod",), ()]
+LEVEL_NAME = {1: "hod+daytype", 2: "hod เท่านั้น", 3: "มัธยฐานแห้งทั้งกล้อง", 0: "ไม่พอ (ตัดออก)"}
+
+
+def camera_pct(g: pd.DataFrame, min_match: int) -> tuple[float, int, int]:
+    """% ที่รถเพิ่มขึ้นตอนฝนตก เทียบกับชั่วโมงแห้งของกล้องตัวเดียวกัน
 
     เทียบกับตัวเองเสมอ จึงไม่ต้องกังวลว่ากล้องแต่ละตัวเห็นถนนกว้างไม่เท่ากัน
-    คืนค่า (pct, จำนวนชั่วโมงฝนที่จับคู่ได้)
+    คืนค่า (pct, จำนวนชั่วโมงฝนที่จับคู่ได้, ขั้นการจับคู่ที่ใช้)
+    ขั้น 1 = hod+daytype (ที่ต้องการ), 2 = hod, 3 = มัธยฐานแห้งทั้งกล้อง, 0 = ตัดออก
     """
     g = g[~g["saturated"]]
     rain = g[g["is_rain"] == 1]
     dry = g[g["is_dry"] == 1]
     if rain.empty or dry.empty:
-        return np.nan, 0
-    base = (dry.groupby(["hod", "daytype"], as_index=False)["cars"].median()
-               .rename(columns={"cars": "base"}))
-    m = rain.merge(base, on=["hod", "daytype"], how="inner")
-    m = m[m["base"] > 0]
-    if len(m) < min_match:
-        return np.nan, len(m)
-    return float(((m["cars"] / m["base"]) - 1).median() * 100), len(m)
+        return np.nan, 0, 0
+    n_last = 0
+    for level, keys in enumerate(MATCH_LEVELS, start=1):
+        if keys:
+            base = (dry.groupby(list(keys), as_index=False)["cars"].median()
+                       .rename(columns={"cars": "base"}))
+            m = rain.merge(base, on=list(keys), how="inner")
+        else:
+            m = rain.assign(base=dry["cars"].median())
+        m = m[m["base"] > 0]
+        n_last = len(m)
+        if n_last >= min_match:
+            return float(((m["cars"] / m["base"]) - 1).median() * 100), n_last, level
+    return np.nan, n_last, 0
 
 
 def pct_table(df: pd.DataFrame, min_match: int) -> pd.DataFrame:
     rows = []
     for cid, g in df.groupby("camera_id", sort=True):
-        pct, n = camera_pct(g, min_match)
-        rows.append({"camera_id": cid, "pct": pct, "n_rain_match": n})
+        pct, n, lvl = camera_pct(g, min_match)
+        rows.append({"camera_id": cid, "pct": pct, "n_rain_match": n, "match_level": lvl})
     return pd.DataFrame(rows)
 
 
@@ -176,15 +193,24 @@ def run_ridership(P: Path) -> pd.DataFrame | None:
     for (line, dt), g in daily.groupby(["line", "daytype"]):
         rain = g.loc[g["is_rain_day"] == 1, "passengers"]
         dry = g.loc[g["is_rain_day"] == 0, "passengers"]
+        # ข้อมูลมีแค่ 7 วัน การทดสอบนัยสำคัญกับ n ระดับนี้ไม่มีความหมาย
+        # จึงรายงานเป็นค่าสังเกต (descriptive) และติดธงไว้ว่าตีความเชิงสถิติไม่ได้
         row = {"line": line, "daytype": dt, "n_rain": len(rain), "n_dry": len(dry),
-               "ratio": np.nan, "p_value": np.nan}
-        if len(rain) >= 3 and len(dry) >= 3:
+               "ratio": np.nan, "p_value": np.nan, "interpretable": False}
+        if len(rain) >= 1 and len(dry) >= 1:
             row["ratio"] = float(rain.mean() / dry.mean())
+        if len(rain) >= 3 and len(dry) >= 3:
             row["p_value"] = float(mannwhitneyu(rain, dry, alternative="two-sided")[1])
+            row["interpretable"] = bool(len(rain) >= 8 and len(dry) >= 8)
         rows.append(row)
     out = pd.DataFrame(rows)
     out.to_csv(P / "ridership_check.csv", index=False, encoding="utf-8-sig")
-    print(f"  เขียน ridership_check.csv ({len(out)} แถว)")
+    n_ok = int(out["interpretable"].sum()) if "interpretable" in out else 0
+    print(f"  เขียน ridership_check.csv ({len(out)} แถว, "
+          f"ตีความเชิงสถิติได้ {n_ok} แถว)")
+    if n_ok == 0:
+        print("  หมายเหตุ: จำนวนวันน้อยเกินกว่าจะทดสอบนัยสำคัญ "
+              "ให้รายงานเป็นค่าสังเกตเท่านั้น ห้ามอ้าง p-value")
     return out
 
 
@@ -272,6 +298,8 @@ def write_results_auto(res: dict, path: Path):
         f"(วิเคราะห์ได้ {res['n_cameras_valid']} / ใกล้ {m['n_near']} / ไกล {m['n_far']})",
         f"- ชั่วโมงทั้งหมด {res['n_hours']:,} แถว | ชั่วโมงฝน {res['n_rain_hours']:,} | "
         f"ชั่วโมงแห้ง {res['n_dry_hours']:,}",
+        "- ขั้นการจับคู่ชั่วโมงแห้งที่ใช้จริง (ประกาศลำดับไว้ก่อนเห็นผล): "
+        + ", ".join(f"{k} = {v} กล้อง" for k, v in res["match_levels"].items()),
         "",
         "## 1. % เพิ่มรายกล้อง",
         "",
@@ -369,6 +397,9 @@ def main():
     cam.to_parquet(P / "camera_summary.parquet", index=False)
     print(f"  เขียน camera_summary.parquet ({len(cam)} กล้อง, "
           f"วิเคราะห์ได้ {int(cam['pct'].notna().sum())} ตัว)")
+    lvl_counts = cam["match_level"].value_counts().to_dict()
+    print("  ขั้นการจับคู่ที่ใช้: " + ", ".join(
+        f"{LEVEL_NAME[int(k)]} = {v} กล้อง" for k, v in sorted(lvl_counts.items())))
     main_res = summarize(cam, cfg["near_cut_m"], boot_n, cfg["seed"])
     print(f"  Δ = {main_res['delta']:.2f} % "
           f"(CI {main_res['ci_lo']:.2f} ถึง {main_res['ci_hi']:.2f}), "
@@ -410,6 +441,8 @@ def main():
                        "sens_rain_mm", "sens_sat_pct"]},
         "n_cameras_total": int(len(cam)),
         "n_cameras_valid": int(cam["pct"].notna().sum()),
+        "match_levels": {LEVEL_NAME[int(k)]: int(v)
+                         for k, v in sorted(cam["match_level"].value_counts().items())},
         "n_hours": int(len(cam_hour)),
         "n_rain_hours": int(cam_hour["is_rain"].sum()),
         "n_dry_hours": int(cam_hour["is_dry"].sum()),

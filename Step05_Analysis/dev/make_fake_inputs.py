@@ -24,8 +24,10 @@ except Exception:
 
 SEED = 11
 N_CAM = 100
-DAYS = 45
-START = "2026-07-15"
+# ตรงกับข้อมูลจริง: 25–31 ส.ค. 2026, 06:00–21:00, ทุก 10 นาที (6 รูป/ชม.)
+DAYS = 7
+START = "2026-08-25"
+HOUR_MIN, HOUR_MAX = 6, 20
 EFFECT_PER_KM = 12.0        # ฝนตก: กล้องไกลสถานี 1 กม. รถเพิ่มขึ้น 12 คัน/ชม.
 LINES = ["BTS สายสุขุมวิท", "BTS สายสีลม", "MRT สายสีน้ำเงิน"]
 
@@ -78,13 +80,14 @@ def main():
         .to_csv(P / "cam_meta.csv", index=False, encoding="utf-8-sig")
 
     # ---- ฝนรายชั่วโมง ระดับเมือง (ทุกกล้องเจอฝนชั่วโมงเดียวกัน เหมือนข้อมูลจริง)
-    hours = pd.date_range(START, periods=24 * DAYS, freq="h", tz="Asia/Bangkok")
-    wet_day = rng.random(DAYS) < 0.45
+    all_h = pd.date_range(START, periods=24 * DAYS, freq="h", tz="Asia/Bangkok")
+    hours = all_h[(all_h.hour >= HOUR_MIN) & (all_h.hour <= HOUR_MAX)]
+    wet_day = rng.random(DAYS) < 0.6
     precip = np.zeros(len(hours))
     for i, h in enumerate(hours):
         day = (h.normalize() - hours[0].normalize()).days
         # ฝนมักตกบ่าย-เย็น
-        p_rain = 0.22 if (wet_day[day] and 13 <= h.hour <= 20) else (0.03 if wet_day[day] else 0.01)
+        p_rain = 0.35 if (wet_day[day] and 13 <= h.hour <= 20) else (0.06 if wet_day[day] else 0.02)
         if rng.random() < p_rain:
             precip[i] = rng.uniform(0.2, 9.0)
     wx = pd.DataFrame({"hour": hours, "precip_mm": precip})
@@ -107,7 +110,7 @@ def main():
             ch.append({"camera_id": c["camera_id"], "hour": h,
                        "cars": round(cars, 1),
                        "motorcycle": round(max(0.0, rng.normal(cars * 0.4, 3)), 1),
-                       "n_images": int(rng.integers(2, 5)),
+                       "n_images": 6,
                        "precip_mm": pr, "precip_prev": prp,
                        "hod": hod,
                        "daytype": "weekend" if h.dayofweek >= 5 else "weekday",
@@ -150,8 +153,8 @@ def main():
 
     n_rain_day = int(day_tbl["is_rain_day"].sum())
     print(f"สร้างข้อมูลปลอมแล้ว: {N_CAM} กล้อง, {len(cam_hour):,} แถว camera_hour")
-    print(f"  ชั่วโมงฝน {int(cam_hour['is_rain'].sum()/N_CAM)} ชม./กล้อง, "
-          f"วันฝน {n_rain_day}/{DAYS} วัน")
+    print(f"  ชั่วโมงฝน {int(cam_hour['is_rain'].sum()/N_CAM)} ชม./กล้อง "
+          f"จาก {len(hours)} ชม., วันฝน {n_rain_day}/{DAYS} วัน")
     print(f"  กล้องใกล้ (<=500ม.) {int((cams['dist_m']<=500).sum())} / "
           f"ไกล {int((cams['dist_m']>500).sum())}")
     print(f"  ผลที่ใส่ไว้: EFFECT_PER_KM = {EFFECT_PER_KM} -> analysis.py ควรได้ Δ เป็นบวก")
