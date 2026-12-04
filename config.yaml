@@ -4,20 +4,16 @@
 images_root: data/raw/100_cameras/cctv_images
 image_exts: [".jpg", ".jpeg"]          # .png ไม่ใช้ ตัดทิ้ง
 cctv_info_path: data/raw/100_cameras/cctv_info.csv
-cctv_id_col: "camera_id"               # ค่าจาก plan/01 ของ A — A ยืนยันกับไฟล์จริงอีกครั้งก่อนรัน
+cctv_id_col: "camera_id"
 cctv_lat_col: "latitude"
 cctv_lon_col: "longitude"
-
-# ตรวจรูปเปล่า (ขั้นที่ 0 ของ A)
 blank_max_bytes: 1500                  # ไฟล์เล็กกว่านี้ = รูปเปล่า
 blank_max_std: 2.0                     # ส่วนเบี่ยงเบนของพิกเซลต่ำกว่านี้ = รูปเปล่า
-
-# ช่วงชั่วโมงที่ใช้ (ตรงกับช่วงที่มีรูป)
 hour_min: 6
 hour_max: 20
 
 # ค่าวิเคราะห์
-rain_mm_per_h: 0.5          # ฝนตก = precipitation ≥ ค่านี้ (เปลี่ยนจาก 0.1 เมื่อ 4 ธ.ค. ดูเหตุผลใน pm_log)
+rain_mm_per_h: 0.5          # ฝนตก = precipitation ≥ ค่านี้ (แก้จาก 0.1 เมื่อ 4 ธ.ค. เหตุผลใน pm_log)
 near_cut_m: 500             # ใกล้สถานี = ระยะ ≤ ค่านี้
 sens_cuts_m: [300, 500, 800]
 sens_rain_mm: [0.1, 0.5]
@@ -28,11 +24,7 @@ min_rain_matches: 3         # จับคู่ได้น้อยกว่�
 bootstrap_n: 5000
 seed: 42
 dark_brightness: 40         # ค่าความสว่างต่ำกว่านี้ = มืด (flag ไว้ ไม่ตัดทิ้ง)
-
-# ผู้โดยสาร
-ridership_rain_mm: 0.5                   # นับชั่วโมงฝนของวันนั้นที่ ≥ ค่านี้
-ridership_exclude: ["SRT", "Red Line"]   # SRT = รถไฟทางไกล, Red Line = ชานเมือง (เหลือ 7 สายในเมือง)
-
-# ช่วงเวลาดึงข้อมูลฝน (D ใช้ใน Step03_Scraping/scrape_weather.py)
-weather_start: "2026-05-01"   # ครอบคลุมช่วงเทียบผู้โดยสาร
-weather_end: "2026-10-31"     # ครอบคลุมช่วงรูป 25-31 ส.ค.
+weather_start: "2026-05-01"  # ครอบคลุมทั้งรูปและช่วงผู้โดยสาร
+weather_end: "2026-10-31"
+ridership_rain_mm: 0.5       # ผู้โดยสาร: นับชั่วโมงฝนที่ ≥ ค่านี้
+ridership_exclude: ["SRT", "Red Line"]   # SRT = รถไฟทางไกล, Red Line = ชานเมือง ไม่ใช่รถไฟฟ้าในเขตที่กล้องอยู่
