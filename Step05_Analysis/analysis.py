@@ -54,6 +54,16 @@ except Exception:
 
 ROAD_KEEP = ["ถนนหลัก", "ถนนรอง"]
 
+# สายที่ใช้ตอบคำถามหลัก (ประกาศก่อนเห็นผล 4 ธ.ค.)
+# ตัด SRT และ Red Line ออกด้วยเหตุผลเชิงนิยาม ไม่ใช่เพราะตัวเลข:
+#   - ระยะกล้องถึงสถานีวัดจากสถานีที่ OSM ติดแท็ก subway / light_rail เท่านั้น
+#     สถานี SRT ไม่อยู่ในชุดนั้น ถ้าเอาผู้โดยสาร SRT มารวมจะกลายเป็นการรายงาน
+#     เครือข่ายที่ไม่ได้อยู่ในการคำนวณระยะของเราเลย
+#   - SRT เป็นรถไฟทางไกล การเดินทางวางแผนล่วงหน้า ไม่ใช่การตัดสินใจตอนฝนเริ่มตก
+#   - Red Line เป็นสายชานเมืองรอบนอก อยู่นอกพื้นที่ที่กล้องกระจุกตัว
+# ยังคำนวณและเขียนทุกสายลงไฟล์ไว้ให้ตรวจสอบย้อนได้ แต่ติดธง in_scope ไว้
+RIDERSHIP_EXCLUDE = ["SRT", "Red Line"]
+
 
 # ---------------------------------------------------------------- utilities
 def load_config(path: str = "config.yaml") -> dict:
@@ -183,7 +193,7 @@ def run_regression(cam_hour: pd.DataFrame):
     return out
 
 
-def run_ridership(P: Path) -> pd.DataFrame | None:
+def run_ridership(P: Path, exclude: list[str]) -> pd.DataFrame | None:
     f = P / "daily_ridership.parquet"
     if not f.exists():
         print("  [ข้าม] ยังไม่มี daily_ridership.parquet")
@@ -195,7 +205,8 @@ def run_ridership(P: Path) -> pd.DataFrame | None:
         dry = g.loc[g["is_rain_day"] == 0, "passengers"]
         # ข้อมูลมีแค่ 7 วัน การทดสอบนัยสำคัญกับ n ระดับนี้ไม่มีความหมาย
         # จึงรายงานเป็นค่าสังเกต (descriptive) และติดธงไว้ว่าตีความเชิงสถิติไม่ได้
-        row = {"line": line, "daytype": dt, "n_rain": len(rain), "n_dry": len(dry),
+        row = {"line": line, "daytype": dt, "in_scope": line not in exclude,
+               "n_rain": len(rain), "n_dry": len(dry),
                "ratio": np.nan, "p_value": np.nan, "interpretable": False}
         if len(rain) >= 1 and len(dry) >= 1:
             row["ratio"] = float(rain.mean() / dry.mean())
@@ -206,8 +217,12 @@ def run_ridership(P: Path) -> pd.DataFrame | None:
     out = pd.DataFrame(rows)
     out.to_csv(P / "ridership_check.csv", index=False, encoding="utf-8-sig")
     n_ok = int(out["interpretable"].sum()) if "interpretable" in out else 0
+    n_in = int(out["in_scope"].sum())
     print(f"  เขียน ridership_check.csv ({len(out)} แถว, "
-          f"ตีความเชิงสถิติได้ {n_ok} แถว)")
+          f"อยู่ในขอบเขต {n_in} แถว, ตีความเชิงสถิติได้ {n_ok} แถว)")
+    dropped = sorted(set(out.loc[~out["in_scope"], "line"]))
+    if dropped:
+        print(f"  ตัดออกจากผลหลัก (ประกาศไว้ก่อน): {', '.join(dropped)}")
     if n_ok == 0:
         print("  หมายเหตุ: จำนวนวันน้อยเกินกว่าจะทดสอบนัยสำคัญ "
               "ให้รายงานเป็นค่าสังเกตเท่านั้น ห้ามอ้าง p-value")
@@ -325,7 +340,11 @@ def write_results_auto(res: dict, path: Path):
                   "- ค่าบวก = ยิ่งไกลสถานี ฝนยิ่งทำให้รถเพิ่มมากขึ้น (ตรงกับสมมติฐาน)"]
     else:
         lines.append("- ยังไม่ได้รัน")
-    lines += ["", "## 4. ผู้โดยสาร", ""]
+    lines += ["", "## 4. ผู้โดยสาร", "",
+              "ตัดออกจากผลหลักตามที่ประกาศไว้ก่อนเห็นผล: "
+              + ", ".join(res.get("ridership_excluded", [])) +
+              " (สถานีสองสายนี้ไม่อยู่ในชุด subway/light_rail ที่ใช้วัดระยะกล้อง)",
+              "⚠️ ข้อมูลมีแค่ 7 วัน รายงานเป็นค่าสังเกต ห้ามอ้าง p-value", ""]
     if res.get("ridership_rows"):
         lines += ["| สาย | ประเภทวัน | วันฝน | วันแห้ง | อัตราส่วน ฝน/แห้ง | p |",
                   "| --- | --- | --- | --- | --- | --- |"]
@@ -419,7 +438,7 @@ def main():
     print("== Regression ==")
     reg = run_regression(cam_hour)
     print("== ผู้โดยสาร ==")
-    rider = run_ridership(P)
+    rider = run_ridership(P, cfg.get("ridership_exclude", RIDERSHIP_EXCLUDE))
     print("== Sensitivity ==")
     sens = run_sensitivity(cam_hour_raw, cam_meta, cfg, P, boot_n, args.quick)
     key = sens[(sens["rain_mm"] == cfg["rain_mm_per_h"]) &
@@ -452,7 +471,9 @@ def main():
         "main": main_res,
         "verdict": verdict,
         "regression": reg,
-        "ridership_rows": rider.to_dict("records") if rider is not None else None,
+        "ridership_rows": (rider[rider["in_scope"]].to_dict("records")
+                           if rider is not None else None),
+        "ridership_excluded": cfg.get("ridership_exclude", RIDERSHIP_EXCLUDE),
         "sens_summary": {
             "n_rows": int(len(sens)),
             "n_positive": int((sens["delta"] > 0).sum()),

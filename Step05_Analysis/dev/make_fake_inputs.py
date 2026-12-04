@@ -29,7 +29,9 @@ DAYS = 7
 START = "2026-08-25"
 HOUR_MIN, HOUR_MAX = 6, 20
 EFFECT_PER_KM = 12.0        # ฝนตก: กล้องไกลสถานี 1 กม. รถเพิ่มขึ้น 12 คัน/ชม.
-LINES = ["BTS สายสุขุมวิท", "BTS สายสีลม", "MRT สายสีน้ำเงิน"]
+# ชื่อสายตรงกับไฟล์จริงของกรมการขนส่งทางราง (คอลัมน์ Organization)
+LINES = ["ARL", "BTS Gold Line", "BTS Green Line", "MRT Blue Line", "MRT Pink Line",
+         "MRT Purple Line", "MRT Yellow Line", "Red Line", "SRT"]
 
 
 def haversine_m(lat1, lon1, lat2, lon2):
