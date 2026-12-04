@@ -158,7 +158,7 @@ RAW.mkdir(parents=True, exist_ok=True)
 
 def overpass(query: str):
     for attempt in range(6):                   # server เต็มบ่อย ให้รอแล้วลองใหม่
-        r = requests.post(OVERPASS, data={"data": query}, headers=HEADERS, timeout=120)
+        r = requests.post(OVERPASS, data={"data": query}, headers=HEADERS, timeout=200)
         if r.status_code not in (429, 502, 503, 504):
             break
         wait = 15 * (attempt + 1)
@@ -184,10 +184,18 @@ out body;"""
 ROAD_FILE = RAW / "osm_camera_road.csv"
 if not ROAD_FILE.exists():
     loc = pd.read_csv(Path("data/interim") / "camera_locations.csv", dtype={"camera_id": str})
+    # ถามครบทุกกล้องในคำขอเดียว (ยิงทีละกล้อง 100 ครั้งมักโดน 502) "make sep" คั่นผลของแต่ละกล้อง
+    q = "[out:json][timeout:180];" + "".join(
+        f'way(around:30,{c.lat},{c.lon})["highway"];out tags;make sep;out;' for c in loc.itertuples())
+    groups = [[]]
+    for el in overpass(q):
+        if el["type"] == "sep":
+            groups.append([])
+        else:
+            groups[-1].append(el)
+    assert len(groups) - 1 == len(loc), "ผลจาก Overpass ไม่ครบทุกกล้อง ให้รันใหม่"
     rows = []
-    for _, c in loc.iterrows():
-        q = f'[out:json][timeout:25];way(around:30,{c.lat},{c.lon})["highway"];out tags;'
-        ways = overpass(q)
+    for c, ways in zip(loc.itertuples(), groups):
         hw = [w["tags"]["highway"] for w in ways if "highway" in w.get("tags", {})]
         if not hw:
             road_type = "ไม่ทราบ"
@@ -309,8 +317,7 @@ def load_raw() -> bytes:
         return r.content
     except requests.RequestException as e:
         if not LOCAL.exists():
-            raise SystemExit(f"เชื่อมเว็บไม่ได้ ให้ดาวน์โหลด daily_passenger.csv ด้วยเบราว์เซอร์ไปไว้ที่ {LOCAL}
-{e}")
+            raise SystemExit(f"เชื่อมเว็บไม่ได้ ให้ดาวน์โหลด daily_passenger.csv ด้วยเบราว์เซอร์ไปไว้ที่ {LOCAL} ({e})")
         print("เชื่อมเว็บไม่ได้ ใช้ไฟล์ในเครื่อง", LOCAL)
         return LOCAL.read_bytes()
 
