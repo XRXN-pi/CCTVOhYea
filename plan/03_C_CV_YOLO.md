@@ -6,11 +6,11 @@
 
 - `data/interim/detections.csv` ครบทุกรูปที่อยู่ใน `images_index.csv` (ส่งให้ ไอริณ ภายในคืน ศ. 4 ธ.ค.)
 - `docs/validation_yolo.md`: ผลตรวจการนับรถด้วยมือ 100 รูป (MAE, bias แยกกลางวัน / มืด / ฝน)
-- `Step02_Detect_Vehicles/detect_vehicles.py`
+- `src/02_detect_vehicles.py`
 - สไลด์ 6 (YOLO + validation)
 - คลิปวิดีโอ 2 นาที (ช่วง 5:00–7:00)
 
-**ไฟล์ที่คุณเป็นเจ้าของ:** `Step02_Detect_Vehicles/detect_vehicles.py`, `docs/validation_yolo.md`, `docs/validation_sample.csv`
+**ไฟล์ที่คุณเป็นเจ้าของ:** `src/02_detect_vehicles.py`, `docs/validation_yolo.md`, `docs/validation_sample.csv`
 
 ## รับจากใคร / ส่งให้ใคร
 
@@ -53,7 +53,7 @@ python -c "import torch; print(torch.cuda.is_available())"
 
 ## ขั้นที่ 2: benchmark และเลือกที่รัน (ศ. 27)
 
-วัดความเร็วก่อนตัดสินใจ เพราะรูปมีประมาณ 60,800 ใบ (หลังตัดรูปเปล่า) รูปเล็กแค่ประมาณ 352×288 รถที่อยู่ไกลจึงเล็กมาก ลองเทียบ `imgsz=960` กับค่าเริ่มต้น 640 กับ 50 รูปก่อน แล้วเลือกค่าเดียวใช้ตลอดการรันเต็ม (ถ้าใช้ค่าอื่นต้องใส่ `imgsz` ในโค้ด benchmark และ `detect_vehicles.py` ด้วย)
+วัดความเร็วก่อนตัดสินใจ เพราะรูปมีประมาณ 60,800 ใบ (หลังตัดรูปเปล่า) รูปเล็กแค่ประมาณ 352×288 รถที่อยู่ไกลจึงเล็กมาก ลองเทียบ `imgsz=960` กับค่าเริ่มต้น 640 กับ 50 รูปก่อน แล้วเลือกค่าเดียวใช้ตลอดการรันเต็ม (ถ้าใช้ค่าอื่นต้องใส่ `imgsz` ในโค้ด benchmark และ `02_detect_vehicles.py` ด้วย)
 
 ```python
 import time
@@ -85,10 +85,10 @@ print(f"{rate:.1f} รูป/วินาที → ทั้งหมดปร�
 
 | ขั้น | ที่ไหน | ทำอะไร |
 | --- | --- | --- |
-| 1 | เครื่อง ไอริณ | รัน `index_images.py` ได้ `images_index.csv` |
+| 1 | เครื่อง ไอริณ | รัน `01_index_images.py` ได้ `images_index.csv` |
 | 2 | เครื่อง ไอริณ | zip โฟลเดอร์ `data` ด้วย Python (กันชื่อไฟล์ภาษาไทยเพี้ยน) แล้วอัปขึ้น Drive (~2 GB) |
 | 3 | Colab | Runtime → Change runtime type → T4 GPU |
-| 4 | Colab | mount Drive, แตก zip ลง `/content/project`, อัปโหลด `detect_vehicles.py` |
+| 4 | Colab | mount Drive, แตก zip ลง `/content/project`, อัปโหลด `02_detect_vehicles.py` |
 | 5 | Colab | ทดสอบ 200 รูปด้วยโค้ด benchmark ด้านบน แล้วรันเต็ม |
 | 6 | เครื่องตัวเอง | โหลด `detections.csv` ไปไว้ที่ `data/interim/` |
 
@@ -108,7 +108,7 @@ drive.mount('/content/drive')
 %cd /content/project
 ```
 
-- อัปโหลด `detect_vehicles.py` ไว้ที่ `/content/project` แล้วรัน `!python detect_vehicles.py`
+- อัปโหลด `02_detect_vehicles.py` ไว้ที่ `/content/project` แล้วรัน `!python 02_detect_vehicles.py`
 - ก่อนรันบน Colab ให้เปลี่ยน `OUT` เป็น `Path("/content/drive/MyDrive/detections.csv")` ถ้า Colab หลุดจะได้รันต่อได้ (ห้าม commit ค่านี้)
 - อย่าอ่านรูปตรงจาก Drive ระหว่างรัน เพราะช้ามาก
 - โควตา GPU ฟรีไม่แน่นอน ถ้าไม่ได้ GPU ให้ลองบัญชีของสมาชิกคนอื่น
@@ -117,7 +117,7 @@ drive.mount('/content/drive')
 
 ## ขั้นที่ 3: รันจริงและเขียน detections (ส. 28 – อา. 29)
 
-สร้าง `Step02_Detect_Vehicles/detect_vehicles.py` ผลลัพธ์เขียนลง CSV ทีละ batch และข้ามรูปที่ทำไปแล้ว ถ้าหลุดกลางทางให้รันซ้ำได้เลย
+สร้าง `src/02_detect_vehicles.py` ผลลัพธ์เขียนลง CSV ทีละ batch และข้ามรูปที่ทำไปแล้ว ถ้าหลุดกลางทางให้รันซ้ำได้เลย
 
 ```python
 from pathlib import Path

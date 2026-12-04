@@ -5,13 +5,13 @@
 ## สิ่งที่ต้องส่งมอบ
 
 - repo พร้อมโครงสร้าง, `.gitignore`, `config.yaml`, `Makefile`, `README.md`
-- `Step01_Index_Images/index_images.py`: สร้าง `images_index.csv` และ cleaning รูป
-- `Step04_Clean_Join/clean_join.py`: สร้าง `camera_hour.parquet` และ `daily_ridership.parquet`
+- `src/01_index_images.py`: สร้าง `images_index.csv` และ cleaning รูป
+- `src/04_clean_join.py`: สร้าง `camera_hour.parquet` และ `daily_ridership.parquet`
 - `docs/data_quality.md`, `docs/pipeline.mmd`
 - รวมสไลด์ทั้งกลุ่มเป็น master file และ export เป็น PDF
 - ส่งงานทั้งหมด (ข้อ 9 ใน 00)
 
-**ไฟล์ที่คุณเป็นเจ้าของ:** `config.yaml`, `Makefile`, `README.md`, `.gitignore`, `Step01_Index_Images/index_images.py`, `Step04_Clean_Join/clean_join.py`, `docs/data_quality.md`, `docs/pipeline.mmd`
+**ไฟล์ที่คุณเป็นเจ้าของ:** `config.yaml`, `Makefile`, `README.md`, `.gitignore`, `src/01_index_images.py`, `src/04_clean_join.py`, `docs/data_quality.md`, `docs/pipeline.mmd`
 
 ## รับจากใคร / ส่งให้ใคร
 
@@ -31,7 +31,7 @@
 
 | ช่วง | งานของคุณ |
 | --- | --- |
-| **ศ. 4 บ่าย–คืน** | repo + config, `index_images.py`, zip รูปขึ้น Drive ให้ สิรวิชญ์, `clean_join.py`, template สไลด์ |
+| **ศ. 4 บ่าย–คืน** | repo + config, `01_index_images.py`, zip รูปขึ้น Drive ให้ สิรวิชญ์, `04_clean_join.py`, template สไลด์ |
 | **ส. 5 เช้า** | รับ detections, รัน clean_join, `data_quality.md`, ส่ง parquet ให้ ณัชณิชา |
 | **ส. 5 บ่าย–คืน** | `run_all.ps1`, README, diagram, สไลด์ 1, 5, 7, 15 |
 | **อา. 6 เช้า–บ่าย** | อัดคลิป, รวมวิดีโอ, export slides PDF, อัป YouTube + Drive |
@@ -84,9 +84,7 @@ Windows PowerShell ใช้ `(Get-ChildItem data\raw\100_cameras\cctv_images -R
 ```bash
 mkdir dsde-topicK-rain-rail && cd dsde-topicK-rain-rail
 git init
-mkdir -p common data/raw data/external data/interim data/processed docs/screenshots notebooks
-mkdir -p Step01_Index_Images Step02_Detect_Vehicles Step03_Scraping Step04_Clean_Join Step05_Analysis
-mkdir -p Step06_Dashboard/streamlit_rain_rail Step06_Dashboard/dev
+mkdir -p src/03_scraping src/05_analysis dashboard data/raw data/external data/interim data/processed docs/screenshots notebooks
 ```
 
 2. ย้าย `100_cameras` เข้า `data/raw/` (ย้ายไม่ใช่คัดลอก ไม่เปลืองพื้นที่เพิ่ม)
@@ -146,7 +144,7 @@ ridership_rain_mm: 0.5       # ผู้โดยสาร: นับชั่�
 ridership_exclude: ["SRT", "Red Line"]   # SRT = รถไฟทางไกล, Red Line = ชานเมือง ไม่ใช่รถไฟฟ้าในเขตที่กล้องอยู่
 ```
 
-5. สร้าง `README.md` ระดับโปรเจกต์ (โจทย์ ข้อมูล วิธีรัน โครงสร้าง ข้อจำกัด ผู้จัดทำ) ค่อยเติมเนื้อหาตอน พ. 2 และสร้าง `README.md` สั้นในทุกโฟลเดอร์ `StepNN_` ด้วย เจ้าของโฟลเดอร์เขียนเอง
+5. สร้าง `README.md` ระดับโปรเจกต์ (โจทย์ ข้อมูล วิธีรัน โครงสร้าง ข้อจำกัด ผู้จัดทำ) ค่อยเติมเนื้อหาตอน พ. 2 และสร้าง `README.md` สั้นใน `src/` กับ `dashboard/` ด้วย เจ้าของโฟลเดอร์เขียนเอง
 
 6. commit และ push
 ```bash
@@ -161,14 +159,14 @@ git push -u origin main
 
 เวลาอ่านจากชื่อไฟล์ จึงมีสคริปต์เดียว
 
-### 2.1 ดัชนีรูป (`index_images.py`)
+### 2.1 ดัชนีรูป (`01_index_images.py`)
 
 ผลลัพธ์คือ `data/interim/images_index.csv` ตามสัญญาในไฟล์ 00 ข้อ 3 สคริปต์นี้ตัดไฟล์ที่ไม่ใช่ `.jpg` และ `.jpeg` ทิ้งทั้งหมด รวมถึง `.png` และตรวจว่าเลขนำหน้าชื่อไฟล์ตรงกับโฟลเดอร์กล้องหรือไม่
 
 ```python
 """Step 1a: สร้าง images_index.csv จากไฟล์รูปทั้งหมดในโฟลเดอร์กล้อง
 
-รัน: python Step01_Index_Images/index_images.py
+รัน: python src/01_index_images.py
 """
 import hashlib
 import re
@@ -301,7 +299,7 @@ python -c "import pandas as pd; d=pd.read_csv('data/interim/detections.csv'); pr
 
 ---
 
-## ขั้นที่ 4: `Step04_Clean_Join/clean_join.py` (อา. 29 – จ. 30)
+## ขั้นที่ 4: `src/04_clean_join.py` (อา. 29 – จ. 30)
 
 ไฟล์นี้สร้างตาราง `camera_hour` (หนึ่งแถวต่อกล้องต่อชั่วโมง) และ `daily_ridership` ทั้งสองไฟล์ผ่าน flag ที่ ณัชณิชา ใช้วิเคราะห์
 
@@ -407,17 +405,17 @@ Windows ไม่มี `make` ให้ทำ `run_all.ps1` ที่เรี�
 
 ```powershell
 # run_all.ps1  รันจากรากโปรเจกต์ (เปิด venv ก่อน)
-$env:PYTHONPATH = "."
+$env:PYTHONPATH = "src"
 $steps = @(
-  "Step01_Index_Images/index_images.py",
-  "Step03_Scraping/build_camera_locations.py",
-  "Step02_Detect_Vehicles/detect_vehicles.py",
-  "Step03_Scraping/scrape_osm.py",
-  "Step03_Scraping/scrape_weather.py",
-  "Step03_Scraping/scrape_ridership.py",
-  "Step03_Scraping/build_cam_meta.py",
-  "Step04_Clean_Join/clean_join.py",
-  "Step05_Analysis/analysis.py"
+  "src/01_index_images.py",
+  "src/03_scraping/build_camera_locations.py",
+  "src/02_detect_vehicles.py",
+  "src/03_scraping/scrape_osm.py",
+  "src/03_scraping/scrape_weather.py",
+  "src/03_scraping/scrape_ridership.py",
+  "src/03_scraping/build_cam_meta.py",
+  "src/04_clean_join.py",
+  "src/05_analysis/analysis.py"
 )
 foreach ($s in $steps) {
   Write-Host "== $s"
@@ -429,42 +427,42 @@ foreach ($s in $steps) {
 รันทั้ง pipeline ด้วยคำสั่งเดียว ต้องใช้ Tab หน้าคำสั่งทุกบรรทัด ไม่ใช่ space
 
 ```make
-export PYTHONPATH := $(CURDIR)
+export PYTHONPATH := $(CURDIR)/src
 PY := python
 
 .PHONY: all analysis
 
 all: data/processed/camera_hour.parquet data/processed/daily_ridership.parquet
 
-data/interim/images_index.csv: Step01_Index_Images/index_images.py config.yaml
-	$(PY) Step01_Index_Images/index_images.py
+data/interim/images_index.csv: src/01_index_images.py config.yaml
+	$(PY) src/01_index_images.py
 
-data/interim/camera_locations.csv: Step03_Scraping/build_camera_locations.py data/raw/100_cameras/cctv_info.csv config.yaml
-	$(PY) Step03_Scraping/build_camera_locations.py
+data/interim/camera_locations.csv: src/03_scraping/build_camera_locations.py data/raw/100_cameras/cctv_info.csv config.yaml
+	$(PY) src/03_scraping/build_camera_locations.py
 
-data/interim/detections.csv: data/interim/images_index.csv Step02_Detect_Vehicles/detect_vehicles.py
-	$(PY) Step02_Detect_Vehicles/detect_vehicles.py
+data/interim/detections.csv: data/interim/images_index.csv src/02_detect_vehicles.py
+	$(PY) src/02_detect_vehicles.py
 
-data/external/osm_stations.json data/external/osm_camera_road.csv: Step03_Scraping/scrape_osm.py data/interim/camera_locations.csv
-	$(PY) Step03_Scraping/scrape_osm.py
+data/external/osm_stations.json data/external/osm_camera_road.csv: src/03_scraping/scrape_osm.py data/interim/camera_locations.csv
+	$(PY) src/03_scraping/scrape_osm.py
 
-data/processed/cam_meta.csv: Step03_Scraping/build_cam_meta.py common/geo.py data/interim/camera_locations.csv data/external/osm_stations.json data/external/osm_camera_road.csv
-	$(PY) Step03_Scraping/build_cam_meta.py
+data/processed/cam_meta.csv: src/03_scraping/build_cam_meta.py src/geo.py data/interim/camera_locations.csv data/external/osm_stations.json data/external/osm_camera_road.csv
+	$(PY) src/03_scraping/build_cam_meta.py
 
-data/external/weather_hourly.csv: Step03_Scraping/scrape_weather.py config.yaml
-	$(PY) Step03_Scraping/scrape_weather.py
+data/external/weather_hourly.csv: src/03_scraping/scrape_weather.py config.yaml
+	$(PY) src/03_scraping/scrape_weather.py
 
-data/external/ridership.csv: Step03_Scraping/scrape_ridership.py
-	$(PY) Step03_Scraping/scrape_ridership.py
+data/external/ridership.csv: src/03_scraping/scrape_ridership.py
+	$(PY) src/03_scraping/scrape_ridership.py
 
 data/processed/camera_hour.parquet data/processed/daily_ridership.parquet: \
 	data/interim/detections.csv data/processed/cam_meta.csv \
 	data/external/weather_hourly.csv data/external/ridership.csv \
-	Step04_Clean_Join/clean_join.py config.yaml
-	$(PY) Step04_Clean_Join/clean_join.py
+	src/04_clean_join.py config.yaml
+	$(PY) src/04_clean_join.py
 
-analysis: data/processed/camera_hour.parquet data/processed/daily_ridership.parquet Step05_Analysis/analysis.py
-	$(PY) Step05_Analysis/analysis.py
+analysis: data/processed/camera_hour.parquet data/processed/daily_ridership.parquet src/05_analysis/analysis.py
+	$(PY) src/05_analysis/analysis.py
 ```
 
 หมายเหตุ: กฎที่มี output 2 ไฟล์ (OSM) อาจรันซ้ำ 2 รอบ ซึ่งไม่เป็นไรเพราะสคริปต์ข้ามไฟล์ที่มีแล้ว ถ้าเครื่องใช้ `python3` ให้แก้ตัวแปร `PY` บรรทัดเดียว Windows ไม่มี `make` ให้ใช้ Git Bash หรือ WSL หรือรันสคริปต์ตามลำดับเอง
@@ -475,7 +473,7 @@ analysis: data/processed/camera_hour.parquet data/processed/daily_ridership.parq
 
 ## ขั้นที่ 6: README และ diagram (พ. 2 – พฤ. 3)
 
-**README** เขียนตามหัวข้อนี้: 1) โจทย์ 2) ข้อมูลและแหล่ง (อ้าง `docs/sources.md`) 3) วิธีรัน (venv, `pip install -r requirements.txt`, `make all`, `make analysis`, `streamlit run Step06_Dashboard/streamlit_rain_rail/app.py`) 4) โครงสร้าง 5) ข้อจำกัด 6) ผู้จัดทำ
+**README** เขียนตามหัวข้อนี้: 1) โจทย์ 2) ข้อมูลและแหล่ง (อ้าง `docs/sources.md`) 3) วิธีรัน (venv, `pip install -r requirements.txt`, `make all`, `make analysis`, `streamlit run dashboard/app.py`) 4) โครงสร้าง 5) ข้อจำกัด 6) ผู้จัดทำ
 
 **Diagram** เก็บไว้ที่ `docs/pipeline.mmd` และนำไปทำเป็นรูปในสไลด์ 5
 
@@ -520,7 +518,7 @@ flowchart LR
 
 | อาการ | แก้ |
 | --- | --- |
-| `ModuleNotFoundError: No module named 'common'` | รันจากรากโปรเจกต์เสมอ และตั้ง `PYTHONPATH` เป็นรากโปรเจกต์ (Makefile ตั้งให้แล้ว) |
+| `ModuleNotFoundError: No module named 'geo'` | รันจากรากโปรเจกต์เสมอ และตั้ง `PYTHONPATH` เป็น `src` (Makefile ตั้งให้แล้ว) |
 | `FileNotFoundError: data/raw/100_cameras/cctv_images` | `images_root` ใน config.yaml ไม่ตรงกับตำแหน่งจริง ตรวจด้วย `dir data\raw\100_cameras\cctv_images` |
 | `KeyError` ตอนอ่าน config | `config.yaml` ยังเป็นชุดเก่า คัดลอกจากขั้นที่ 1 ข้อ 4 |
 | รายงาน `folder_not_in_info` ไม่ว่าง | ชื่อโฟลเดอร์ไม่ตรงกับรหัสกล้องในไฟล์ แจ้ง สุรสิทธิ์ และตรวจช่องว่างกับตัวพิมพ์ |

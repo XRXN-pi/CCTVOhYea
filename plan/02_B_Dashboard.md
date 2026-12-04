@@ -4,14 +4,14 @@
 
 ## สิ่งที่ต้องส่งมอบ
 
-- `Step06_Dashboard/streamlit_rain_rail/app.py` (Streamlit 4 หน้า)
-- `Step06_Dashboard/dev/fake_data.py` (ข้อมูลปลอมสำหรับพัฒนาก่อนข้อมูลจริงมา)
+- `dashboard/app.py` (Streamlit 4 หน้า)
+- `dashboard/fake_data.py` (ข้อมูลปลอมสำหรับพัฒนาก่อนข้อมูลจริงมา)
 - `docs/ux_test.md` (ผลทดสอบกับคนนอกกลุ่ม 2–3 คน)
 - `docs/screenshots/` (ภาพ dashboard 4 หน้า)
 - สไลด์ 12 (Dashboard) และสไลด์ 13 (Insight รายสถานี)
 - คลิป demo 4 นาที (ช่วง 10:00–14:00)
 
-**ไฟล์ที่คุณเป็นเจ้าของ:** `Step06_Dashboard/streamlit_rain_rail/app.py`, `Step06_Dashboard/dev/fake_data.py`, `docs/ux_test.md`, `docs/screenshots/`
+**ไฟล์ที่คุณเป็นเจ้าของ:** `dashboard/app.py`, `dashboard/fake_data.py`, `docs/ux_test.md`, `docs/screenshots/`
 
 ## รับจากใคร / ส่งให้ใคร
 
@@ -46,7 +46,7 @@ pip install streamlit plotly folium streamlit-folium matplotlib pandas pyarrow
 
 **ทำไมต้องมีข้อมูลปลอม:** ข้อมูลจริงจะมาช้ากว่า dashboard ต้องพัฒนาได้โดยไม่รอ ข้อมูลปลอมต้องมีคอลัมน์ตรงตามสัญญาในข้อ 3 ของ 00 ทุกอย่าง
 
-สร้าง `Step06_Dashboard/dev/fake_data.py` แล้วรันด้วย `python Step06_Dashboard/dev/fake_data.py`
+สร้าง `dashboard/fake_data.py` แล้วรันด้วย `python dashboard/fake_data.py`
 
 ```python
 from pathlib import Path
@@ -110,16 +110,16 @@ print("สร้างข้อมูลปลอมใน", OUT)
 ให้ `app.py` อ่านจากโฟลเดอร์ที่ตั้งผ่าน environment variable `DATA_DIR` เพื่อสลับระหว่างข้อมูลปลอมและข้อมูลจริงได้ทันที
 ```bash
 # macOS / Linux
-DATA_DIR=data/fake streamlit run Step06_Dashboard/streamlit_rain_rail/app.py
+DATA_DIR=data/fake streamlit run dashboard/app.py
 # Windows PowerShell
-$env:DATA_DIR="data/fake"; streamlit run Step06_Dashboard/streamlit_rain_rail/app.py
+$env:DATA_DIR="data/fake"; streamlit run dashboard/app.py
 ```
 
 ---
 
 ## ขั้นที่ 2: โครงแอปและหน้า 1 แผนที่ (ศ. 27)
 
-สร้าง `Step06_Dashboard/streamlit_rain_rail/app.py`
+สร้าง `dashboard/app.py`
 
 ```python
 import os

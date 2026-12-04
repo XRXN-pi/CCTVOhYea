@@ -8,40 +8,35 @@ dsde-topicK-rain-rail/
 ├── config.yaml
 ├── Makefile
 ├── run_all.ps1
-├── common/
-│   └── geo.py
-├── data/
-│   ├── raw/
-│   │   └── 100_cameras/
-│   │       ├── cctv_images/
-│   │       └── cctv_info.csv
-│   ├── external/
-│   ├── interim/
-│   └── processed/
-├── Step01_Index_Images/
-│   ├── README.md
-│   └── index_images.py
-├── Step02_Detect_Vehicles/
-│   ├── README.md
-│   └── detect_vehicles.py
-├── Step03_Scraping/
-│   ├── README.md
-│   ├── build_camera_locations.py
-│   ├── scrape_osm.py
-│   ├── scrape_weather.py
-│   ├── scrape_ridership.py
-│   └── build_cam_meta.py
-├── Step04_Clean_Join/
-│   ├── README.md
-│   └── clean_join.py
-├── Step05_Analysis/
-│   ├── README.md
-│   └── analysis.py
-├── Step06_Dashboard/
-│   ├── README.md
-│   ├── streamlit_rain_rail/
-│   │   └── app.py
-│   └── dev/
-│       └── fake_data.py
-├── notebooks/
-└── docs/```
+├── data/               raw, interim (ไม่ commit), external, processed
+├── src/                          สคริปต์ pipeline
+│   ├── 01_index_images.py        ไอริณ
+│   ├── 02_detect_vehicles.py     สิรวิชญ์
+│   ├── 03_scraping/              สุรสิทธิ์
+│   │   ├── build_camera_locations.py
+│   │   ├── scrape_osm.py
+│   │   ├── scrape_weather.py
+│   │   ├── scrape_ridership.py
+│   │   └── build_cam_meta.py
+│   ├── 04_clean_join.py          ไอริณ
+│   ├── 05_analysis/              ณัชณิชา
+│   │   ├── analysis.py
+│   │   ├── make_figures.py
+│   │   ├── test_synthetic.py
+│   │   └── make_fake_inputs.py
+│   └── geo.py                    สุรสิทธิ์ (ใช้ร่วมกัน)
+├── dashboard/                    วัตตะนะ
+│   ├── app.py
+│   └── fake_data.py
+├── notebooks/          สำรวจข้อมูล
+└── docs/               เอกสาร ผลลัพธ์ screenshots
+```
+
+## การรัน
+
+รันจากรากโปรเจกต์ และตั้ง `PYTHONPATH` เป็น `src` ก่อน (PowerShell)
+
+```powershell
+$env:PYTHONPATH="src"
+python src/01_index_images.py
+```

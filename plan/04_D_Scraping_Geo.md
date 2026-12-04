@@ -10,12 +10,12 @@
   3. กรมการขนส่งทางราง (ผู้โดยสารรถไฟฟ้ารายวันแยกตามสาย)
 - `data/interim/camera_locations.csv` (พิกัดกล้อง 100 ตัว)
 - `data/processed/cam_meta.csv` (ระยะถึงสถานี, ประเภทถนน, พิกัด)
-- `common/geo.py` (ฟังก์ชัน `haversine_m` ที่ทุกคนจะใช้ร่วมกัน)
+- `src/geo.py` (ฟังก์ชัน `haversine_m` ที่ทุกคนจะใช้ร่วมกัน)
 - `docs/sources.md` (URL, วันที่ดึง, วิธีดึงของทุกแหล่ง)
 - สคริปต์ 4 ไฟล์ที่รันซ้ำได้
 - สไลด์ 3, 4, 10 และคลิปวิดีโอ 2 นาที (ช่วง 3:00–5:00)
 
-**ไฟล์ที่คุณเป็นเจ้าของ:** `common/geo.py`, `Step03_Scraping/build_camera_locations.py`, `Step03_Scraping/scrape_osm.py`, `Step03_Scraping/scrape_weather.py`, `Step03_Scraping/scrape_ridership.py`, `Step03_Scraping/build_cam_meta.py`, `docs/sources.md`
+**ไฟล์ที่คุณเป็นเจ้าของ:** `src/geo.py`, `src/03_scraping/build_camera_locations.py`, `src/03_scraping/scrape_osm.py`, `src/03_scraping/scrape_weather.py`, `src/03_scraping/scrape_ridership.py`, `src/03_scraping/build_cam_meta.py`, `docs/sources.md`
 
 ---
 
@@ -45,7 +45,7 @@ print(info.head(3))
 ```python
 """Step 3 (ก่อนขั้นอื่น): แปลง cctv_info.csv เป็น camera_locations.csv (camera_id, lat, lon)
 
-รัน: python Step03_Scraping/build_camera_locations.py
+รัน: python src/03_scraping/build_camera_locations.py
 """
 from pathlib import Path
 
@@ -141,7 +141,7 @@ if __name__ == "__main__":
 
 ## ขั้นที่ 1: OSM สถานีและประเภทถนน (ศ. 27)
 
-สร้าง `Step03_Scraping/scrape_osm.py`
+สร้าง `src/03_scraping/scrape_osm.py`
 
 ```python
 import json
@@ -218,7 +218,7 @@ if not ROAD_FILE.exists():
 
 ## ขั้นที่ 2: Open-Meteo ฝนรายชั่วโมง (ส. 28)
 
-สร้าง `Step03_Scraping/scrape_weather.py`
+สร้าง `src/03_scraping/scrape_weather.py`
 
 ```python
 from pathlib import Path
@@ -342,7 +342,7 @@ print(out.groupby("line")["date"].agg(["min", "max", "size"]))
 
 ## ขั้นที่ 4: ระยะถึงสถานีและ `cam_meta.csv` (อา. 29)
 
-**4.1 สร้าง `common/geo.py`** ฟังก์ชันนี้ไฟล์เดียวใช้ร่วมกันทั้งทีม
+**4.1 สร้าง `src/geo.py`** ฟังก์ชันนี้ไฟล์เดียวใช้ร่วมกันทั้งทีม
 
 ```python
 import numpy as np
@@ -357,7 +357,7 @@ def haversine_m(lat1, lon1, lat2, lon2):
     return 2 * R * np.arcsin(np.sqrt(a))
 ```
 
-**4.2 สร้าง `Step03_Scraping/build_cam_meta.py`**
+**4.2 สร้าง `src/03_scraping/build_cam_meta.py`**
 
 ```python
 import json
@@ -365,7 +365,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from common.geo import haversine_m
+from geo import haversine_m
 
 RAW = Path("data/external")
 OUT = Path("data/processed/cam_meta.csv")

@@ -11,13 +11,13 @@
 - ติดต่อ TA เรื่องกลุ่ม MCV และเรื่องที่ทีมติดขัดกับอาจารย์
 
 **ส่วน Data Science**
-- `Step05_Analysis/analysis.py` (วิเคราะห์ทั้งหมด)
+- `src/05_analysis/analysis.py` (วิเคราะห์ทั้งหมด)
 - `data/processed/camera_summary.parquet`, `sensitivity.csv`, `station_insight.csv`, `ridership_check.csv`
 - `docs/results.md`, `docs/insights.md`
 - สไลด์ 2, 8, 9, 11, 14
 - สคริปต์และคลิปวิดีโอ 5 นาที (ช่วง 0:00–1:00, 7:00–10:00 และ 14:00–15:00)
 
-**ไฟล์ที่คุณเป็นเจ้าของ:** `Step05_Analysis/analysis.py`, `docs/results.md`, `docs/insights.md`, `docs/pm_log.md`
+**ไฟล์ที่คุณเป็นเจ้าของ:** `src/05_analysis/analysis.py`, `docs/results.md`, `docs/insights.md`, `docs/pm_log.md`
 
 ---
 
@@ -95,7 +95,7 @@
 
 เกณฑ์ผู้โดยสารใช้ 0.5 มม. เพราะที่ 0.1 มม. วันธรรมดาเกือบทุกวันกลายเป็นวันฝน ที่ 0.5 มม. ได้วันธรรมดา 66 ฝน / 65 ไม่ฝน
 
-เขียนตารางนี้ลง `docs/results.md` หัวข้อแรกก่อนรัน `Step05_Analysis/analysis.py` ครั้งแรก
+เขียนตารางนี้ลง `docs/results.md` หัวข้อแรกก่อนรัน `src/05_analysis/analysis.py` ครั้งแรก
 
 ---
 
@@ -145,7 +145,7 @@ print("correlation:", round(check["dist_m"].corr(check["pct"]), 3))
 
 ---
 
-## ขั้นที่ 3: เขียน `Step05_Analysis/analysis.py` (ศ. 4 คืน – ส. 5 เช้า)
+## ขั้นที่ 3: เขียน `src/05_analysis/analysis.py` (ศ. 4 คืน – ส. 5 เช้า)
 
 ### 3.1 โหลดข้อมูลและฟังก์ชันหลัก
 
@@ -159,7 +159,7 @@ import statsmodels.formula.api as smf
 import yaml
 from scipy.stats import mannwhitneyu
 
-from common.geo import haversine_m
+from geo import haversine_m
 
 cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
 P = Path("data/processed")
@@ -443,7 +443,7 @@ pd.DataFrame(rows).sort_values("gap", ascending=False).to_csv(
 
 | อาการ | แก้ |
 | --- | --- |
-| `KeyError: 'saturated'` | ตรวจว่ารัน `Step04_Clean_Join/clean_join.py` ล่าสุดแล้ว |
+| `KeyError: 'saturated'` | ตรวจว่ารัน `src/04_clean_join.py` ล่าสุดแล้ว |
 | `camera_pct` คืน NaN เกือบทุกกล้อง (ชั่วโมงแห้งมีน้อย) | จำนวนชั่วโมงแห้งหรือฝนน้อยเกินไป ตรวจ `is_rain.sum()` และ `is_dry.sum()` ตามขั้นที่ 0 |
 | Δ ติดลบทั้งที่คาด | ตรวจว่า `near` ตรงกับ `dist_m ≤ cut` และตรวจลำดับ `far` กับ `near` ใน `summarize` |
 | CI กว้างมาก | จำนวนกล้องในกลุ่มน้อย ให้รายงานตรงๆ และอย่าสรุปแรง |
