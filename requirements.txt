@@ -1,0 +1,14 @@
+pandas
+numpy
+pyyaml
+pyarrow
+requests
+opencv-python
+ultralytics
+scipy
+statsmodels
+matplotlib
+streamlit
+plotly
+folium
+streamlit-folium

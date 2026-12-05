@@ -40,9 +40,35 @@ dsde-topicK-rain-rail/
 
 ## Setup
 
-รันจากรากโปรเจกต์ และตั้ง `PYTHONPATH` เป็น `src` ก่อน (PowerShell)
+ใช้ Python 3.11 หรือ 3.12 และรันทุกคำสั่งจากรากโปรเจกต์
+
+```powershell
+pip install -r requirements.txt
+```
+
+วางชุดรูปจากรายวิชาไว้ที่ `data/raw/100_cameras/` (มี `cctv_images/` และ `cctv_info.csv`)
+
+## Quick Start
+
+ตั้ง `PYTHONPATH` เป็น `src` ก่อน (PowerShell)
 
 ```powershell
 $env:PYTHONPATH="src"
-python src/01_index_images.py
 ```
+
+รันตามลำดับ
+
+```powershell
+python src/01_index_images.py
+python src/03_scraping/build_camera_locations.py
+python src/02_detect_vehicles.py
+python src/03_scraping/scrape_osm.py
+python src/03_scraping/scrape_weather.py
+python src/03_scraping/scrape_ridership.py
+python src/03_scraping/build_cam_meta.py
+python src/04_clean_join.py
+python src/05_analysis/analysis.py
+streamlit run dashboard/app.py
+```
+
+ขั้น `02_detect_vehicles.py` ควรรันบนเครื่องที่มี GPU เรารันบน Google Colab (T4) ด้วย `colab/YOLO.ipynb`
