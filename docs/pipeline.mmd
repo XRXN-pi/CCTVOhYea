@@ -1,0 +1,56 @@
+flowchart LR
+  subgraph SRC["ข้อมูลตั้งต้น"]
+    IMG["รูป CCTV 100 กล้อง<br/>61,319 รูป"]
+    INFO["cctv_info.csv<br/>พิกัดกล้อง"]
+  end
+
+  subgraph WEB["Data Collection (Web / API)"]
+    OSM["OpenStreetMap<br/>สถานี + ประเภทถนน"]
+    MET["Open-Meteo<br/>ฝนรายชั่วโมง"]
+    DRT["กรมการขนส่งทางราง<br/>ผู้โดยสารรายวัน"]
+  end
+
+  subgraph DE["Data Engineering"]
+    IDX["01 index + cleaning<br/>เหลือ 60,815 รูป"]
+    YOLO["02 YOLOv8s นับรถ"]
+    META["03 cam_meta<br/>ระยะถึงสถานี + ถนน"]
+    JOIN["04 clean + join"]
+  end
+
+  subgraph DS["Data Science"]
+    AN["05 วิเคราะห์ใกล้ vs ไกลสถานี<br/>bootstrap, regression, sensitivity"]
+  end
+
+  subgraph BI["BI Dashboard"]
+    DASH["Streamlit Dashboard"]
+  end
+
+  subgraph OUT["Insights"]
+    INS["ผลสรุป + ข้อจำกัด<br/>สถานีที่ควรเตรียมรับคน"]
+  end
+
+  IMG --> IDX
+  IDX -- images_index.csv --> YOLO
+  YOLO -- detections.csv --> JOIN
+  IDX --> JOIN
+  INFO --> META
+  OSM --> META
+  META -- cam_meta.csv --> JOIN
+  MET -- weather_hourly.csv --> JOIN
+  DRT -- ridership.csv --> JOIN
+  JOIN -- camera_hour, daily_ridership --> AN
+  OSM -- ตำแหน่งสถานี --> AN
+  AN -- ตารางสรุป --> DASH
+  JOIN -- daily_ridership --> DASH
+  AN --> INS
+
+  classDef web fill:#ffe8cc,stroke:#e8590c,color:#000
+  classDef de fill:#d0ebff,stroke:#1971c2,color:#000
+  classDef ds fill:#d3f9d8,stroke:#2f9e44,color:#000
+  classDef bi fill:#e5dbff,stroke:#6741d9,color:#000
+  classDef ins fill:#fff3bf,stroke:#f08c00,color:#000
+  class OSM,MET,DRT web
+  class IDX,YOLO,META,JOIN de
+  class AN ds
+  class DASH bi
+  class INS ins

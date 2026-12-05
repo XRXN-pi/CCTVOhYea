@@ -1,0 +1,26 @@
+flowchart TB
+  IMG["รูป CCTV 100 กล้อง<br/>61,319 รูป"] --> IDX["01 Cleaning<br/>เหลือ 60,815 รูป"]
+  IDX --> YOLO["02 YOLOv8s<br/>นับรถ"]
+
+  WEB["OSM / Open-Meteo / กรมราง<br/>สถานี, ถนน, ฝน, ผู้โดยสาร"] --> META["03 ระยะกล้อง<br/>ถึงสถานี"]
+
+  YOLO --> JOIN["04 Clean + Join"]
+  META --> JOIN
+  WEB --> JOIN
+
+  JOIN --> AN["05 วิเคราะห์<br/>ใกล้ vs ไกลสถานี"]
+  AN --> DASH["Streamlit Dashboard"]
+  DASH --> INS["Insights"]
+
+  classDef src fill:#f1f3f5,stroke:#495057,color:#000
+  classDef web fill:#ffe8cc,stroke:#e8590c,color:#000
+  classDef de fill:#d0ebff,stroke:#1971c2,color:#000
+  classDef ds fill:#d3f9d8,stroke:#2f9e44,color:#000
+  classDef bi fill:#e5dbff,stroke:#6741d9,color:#000
+  classDef ins fill:#fff3bf,stroke:#f08c00,color:#000
+  class IMG src
+  class WEB web
+  class IDX,YOLO,META,JOIN de
+  class AN ds
+  class DASH bi
+  class INS ins
