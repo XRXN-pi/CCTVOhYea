@@ -14,23 +14,25 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-# the editorial look needs a fixed light base; dark panels are styled by hand below
+# the paper look needs a fixed light base; dark panels are styled by hand below
 st._config.set_option("theme.base", "light")
-st._config.set_option("theme.primaryColor", "#151515")
+st._config.set_option("theme.primaryColor", "#171717")
 
 DATA = Path(os.environ.get("DATA_DIR", "data/processed"))
 CUTS = [300, 500, 800]
 MAIN = {"cut_m": 500, "rain_mm": 0.5, "sat_pct": 90}   # main settings from config.yaml
 NA = "N/A"
 
-# palette: warm paper by day, dark panels for the city at night
-PAPER, INK, MUTED = "#f1efe9", "#151515", "#6d6a63"
-PANEL, PANEL_INK, PANEL_MUTED = "#121417", "#ebe8e1", "#8b8f96"
-DUSK, RAIN = "#e8794a", "#6fa8ff"
-RED, BLUE, GREY = "#ff6b57", "#5aa9ff", "#5d636b"
-GROUP_COLORS = {"ใกล้สถานี": BLUE, "ไกลสถานี": RED}
+# palette
+PAPER, INK, MUTED = "#F2F0E9", "#171717", "#89877F"
+NAVY, YELLOW, SIGNAL = "#17192D", "#D6B65C", "#B8432F"
+RULE = "rgba(23,23,23,.16)"
+PANEL, PANEL_INK, PANEL_MUTED = "#171717", "#ECE9E0", "#89877F"
+STEEL = "#7C88A6"                          # rain, decrease
+GROUP_COLORS = {"ใกล้สถานี": YELLOW, "ไกลสถานี": "#CFCBC0"}
+MAP_SCALE = [[0, STEEL], [.5, "#4A4945"], [1, YELLOW]]
 LEVEL_NAME = {1: "hod+daytype", 2: "hod เท่านั้น", 3: "มัธยฐานแห้งทั้งกล้อง", 0: "ข้อมูลไม่พอ"}
-BODY, SERIF, MONO = "Bai Jamjuree", "Noto Serif Thai", "JetBrains Mono"
+SANS, MONO = "IBM Plex Sans Thai", "IBM Plex Mono"
 
 # file -> (who sends it, what it is for)
 FILES = {
@@ -52,103 +54,179 @@ st.set_page_config(page_title="ฝนตกแล้ว คนหันไปร
 
 st.markdown(f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* ---------- base ---------- */
 .stApp :where(*:not(code):not(pre):not([data-testid="stIconMaterial"]):not([class*="material"])) {{
-  font-family: '{BODY}', sans-serif !important; }}
+  font-family: '{SANS}', sans-serif !important; }}
 .stApp {{ background: {PAPER}; color: {INK}; }}
-[data-testid="stHeader"] {{ background: transparent; }}
-.block-container {{ padding-top: 2.2rem; max-width: 1240px; }}
+[data-testid="stHeader"] {{ background: transparent; height: 2.4rem; }}
+[data-testid="stHeader"] * {{ color: {INK} !important; }}
+.block-container {{ padding: 2.6rem 2.5rem 4rem; max-width: 1180px; }}
+[data-testid="stVerticalBlock"] {{ gap: .75rem; }}
+[data-testid="stMarkdownContainer"] p {{ margin-bottom: 0; }}
+.m, .m * {{ font-family: '{MONO}', monospace !important; }}
+.lbl {{ font-family: '{MONO}', monospace !important; font-size: .66rem; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: {MUTED}; line-height: 1.4; }}
 
-.serif, .serif * {{ font-family: '{SERIF}', serif !important; font-weight: 300; letter-spacing: -0.02em; }}
-.mono, .mono * {{ font-family: '{MONO}', monospace !important; font-size: .68rem; letter-spacing: .12em;
-  text-transform: uppercase; color: {MUTED}; }}
+/* ---------- masthead ---------- */
+.mast {{ display: flex; justify-content: space-between; align-items: baseline; border-top: 3px solid {INK};
+  border-bottom: 1px solid {INK}; padding: .45rem 0 .4rem; margin-bottom: 0; }}
+.mast .name {{ font-weight: 700; font-size: .95rem; letter-spacing: -.01em; }}
+.mast .name span {{ color: {MUTED}; font-weight: 400; }}
 
-/* hero */
-.hero {{ position: relative; border-radius: 22px; overflow: hidden; height: 360px; margin-bottom: 1.4rem; }}
-.hero svg {{ position: absolute; inset: 0; width: 100%; height: 100%; }}
-.hero .copy {{ position: absolute; left: 2.2rem; bottom: 2rem; right: 2.2rem; color: #fff; }}
-.hero .copy .mono {{ color: rgba(255,255,255,.7); }}
-.hero h1 {{ font-family: '{SERIF}', serif !important; font-weight: 300; font-size: 2.9rem; line-height: 1.12;
-  letter-spacing: -0.03em; margin: .5rem 0 .6rem; color: #fff; padding: 0; max-width: 760px; }}
-.hero h1 em {{ font-style: normal; color: rgba(255,255,255,.55); }}
-.hero p {{ max-width: 620px; color: rgba(255,255,255,.78); font-size: .95rem; margin: 0; }}
-.rain line {{ stroke: rgba(190,215,255,.35); stroke-width: 1; animation: fall 1.1s linear infinite; }}
-@keyframes fall {{ from {{ transform: translate(0,-40px); }} to {{ transform: translate(-14px,60px); }} }}
+/* ---------- hero ---------- */
+.hero {{ position: relative; overflow: hidden; height: 460px; background: {NAVY}; margin: 0; }}
+.hero > svg {{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; }}
+.hero .shade {{ position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(10,11,20,.92) 0%, rgba(10,11,20,.72) 38%, rgba(10,11,20,.15) 70%),
+              linear-gradient(0deg, rgba(10,11,20,.85) 0%, rgba(10,11,20,0) 45%); }}
+.hero .copy {{ position: absolute; left: 2.4rem; right: 2.4rem; bottom: 2.2rem; max-width: 720px; }}
+.hero .kicker {{ display: inline-block; font-family: '{MONO}', monospace !important; font-size: .66rem;
+  letter-spacing: .16em; text-transform: uppercase; color: {INK}; background: {YELLOW}; padding: .2rem .5rem;
+  font-weight: 500; }}
+.hero h1 {{ font-weight: 700 !important; font-size: 3.6rem !important; line-height: 1.04; letter-spacing: -.035em; color: {PAPER} !important;
+  margin: .9rem 0 .9rem; padding: 0; }}
+.hero h1 .sub {{ color: #B9B6AC; font-weight: 300 !important; }}
+.hero [data-testid="stHeaderActionElements"], .sec [data-testid="stHeaderActionElements"] {{ display: none; }}
+.hero .dek {{ color: rgba(242,240,233,.82); font-size: 1rem; line-height: 1.6; max-width: 560px; font-weight: 300; }}
+.rain line {{ stroke: rgba(205,212,230,.28); stroke-width: .8; animation: fall 1.6s linear infinite; }}
+.rain.far line {{ stroke: rgba(205,212,230,.14); animation-duration: 2.4s; }}
+@keyframes fall {{ from {{ transform: translate(0,-50px); }} to {{ transform: translate(-10px,70px); }} }}
+@media (prefers-reduced-motion: reduce) {{ .rain line {{ animation: none; }} }}
 
-/* status strip */
-.status {{ display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 0 0 1.4rem; align-items: center; }}
-.status .it {{ font-family: '{MONO}', monospace !important; font-size: .68rem; letter-spacing: .1em;
-  text-transform: uppercase; color: {MUTED}; }}
-.status .it b {{ display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; margin-right: .45rem;
-  background: #c9c5bb; }}
-.status .it.ok b {{ background: #2e9e5b; }}
-.status .it.ok {{ color: {INK}; }}
+/* metadata row under the hero */
+.meta {{ display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid {INK}; }}
+.meta > div {{ padding: .55rem .9rem .6rem 0; }}
+.meta > div + div {{ border-left: 1px solid {RULE}; padding-left: .9rem; }}
+.meta .v {{ font-family: '{MONO}', monospace !important; font-size: .82rem; color: {INK}; margin-top: .1rem; }}
 
-/* section heading */
-.sec {{ display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
-  border-top: 1px solid rgba(21,21,21,.14); padding-top: 1rem; margin: 1.2rem 0 1rem; }}
-.sec h2 {{ font-family: '{SERIF}', serif !important; font-weight: 300; font-size: 2rem; line-height: 1.2;
-  letter-spacing: -0.02em; margin: 0; padding: 0; color: {INK}; }}
+/* data availability */
+.avail {{ display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.3rem; padding: .55rem 0;
+  border-bottom: 1px solid {RULE}; }}
+.avail .it {{ font-size: .78rem; color: {MUTED}; }}
+.avail .it::before {{ content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .45rem;
+  border: 1px solid {MUTED}; vertical-align: 0; }}
+.avail .it.ok {{ color: {INK}; }}
+.avail .it.ok::before {{ background: {YELLOW}; border-color: {YELLOW}; }}
 
-/* stats: big serif numbers like an annual report */
-.stat {{ padding: .2rem 0 .6rem; border-top: 1px solid rgba(21,21,21,.14); }}
-.stat .v {{ font-family: '{SERIF}', serif !important; font-weight: 300; font-size: 2.8rem; line-height: 1.15;
-  letter-spacing: -0.03em; color: {INK}; margin-top: .5rem; }}
-.stat .v.na {{ color: #bdb8ad; }}
-.stat .s {{ font-size: .8rem; color: {MUTED}; margin-top: .1rem; }}
+/* ---------- navigation: editorial tabs ---------- */
+.st-key-nav {{ border-bottom: 1px solid {INK}; }}
+.st-key-nav [data-testid="stButtonGroup"] > div {{ gap: 0 !important; flex-wrap: wrap; }}
+.st-key-nav button[data-variant="segmented_control"] {{ border: 0 !important; border-radius: 0 !important;
+  background: transparent !important; padding: .9rem 1.6rem .75rem 0 !important; margin: 0 !important;
+  box-shadow: none !important; position: relative; transition: color .2s ease; min-height: 0; }}
+.st-key-nav button[data-variant="segmented_control"] p {{ font-size: .95rem !important; color: {MUTED} !important;
+  font-weight: 500; transition: color .2s ease; }}
+.st-key-nav button[data-variant="segmented_control"]::after {{ content: ""; position: absolute; left: 0; right: 1.6rem;
+  bottom: -1px; height: 3px; background: {INK}; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }}
+.st-key-nav button[data-variant="segmented_control"]:hover p {{ color: {INK} !important; }}
+.st-key-nav button[data-variant="segmented_control"][aria-checked="true"] p {{ color: {INK} !important; }}
+.st-key-nav button[data-variant="segmented_control"][aria-checked="true"]::after {{ transform: scaleX(1); }}
 
-/* dark product panels */
-[class*="st-key-panel"] {{ background: {PANEL}; border-radius: 20px; padding: 1.1rem 1.2rem 1rem; color: {PANEL_INK}; }}
-[class*="st-key-panel"] .mono, [class*="st-key-panel"] .mono * {{ color: {PANEL_MUTED}; }}
-[class*="st-key-panel"] p, [class*="st-key-panel"] span {{ color: {PANEL_INK}; }}
-.legend {{ display: flex; flex-wrap: wrap; gap: 1.1rem; margin: .1rem 0 .3rem; }}
-.legend span::before {{ content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%;
-  margin-right: .4rem; background: var(--c); }}
+/* ---------- section heading ---------- */
+.sec {{ display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: start; margin: 1.6rem 0 .4rem; }}
+.sec .no {{ font-family: '{MONO}', monospace !important; font-size: .8rem; color: {MUTED}; padding-top: .55rem;
+  border-top: 1px solid {INK}; }}
+.sec h2 {{ font-weight: 600 !important; font-size: 2.1rem !important; line-height: 1.12; letter-spacing: -.03em; margin: 0; padding: .3rem 0 0;
+  color: {INK}; border-top: 1px solid {INK}; }}
 
-/* empty state, verdict, ranks */
-.empty {{ border: 1px dashed rgba(21,21,21,.28); border-radius: 16px; padding: 1rem 1.2rem; margin: .4rem 0 1rem;
-  background: rgba(255,255,255,.35); }}
-.empty .t {{ font-family: '{SERIF}', serif !important; font-size: 1.15rem; font-weight: 300; }}
-.empty .d {{ font-size: .82rem; color: {MUTED}; margin-top: .25rem; }}
-.verdict {{ border-radius: 16px; padding: 1rem 1.2rem; margin: .2rem 0 1rem; color: #fff; }}
-.verdict .serif {{ font-size: 1.35rem; line-height: 1.3; }}
-.verdict.pos {{ background: linear-gradient(120deg, #2a1712, #6b2a1d); }}
-.verdict.neg {{ background: linear-gradient(120deg, #101b2b, #1d3f6b); }}
-.verdict.flat {{ background: linear-gradient(120deg, #1a1b1e, #3a3c40); }}
-.verdict .mono {{ color: rgba(255,255,255,.6); }}
-.rank {{ border-top: 1px solid rgba(21,21,21,.14); padding: .3rem 0 .2rem; }}
-.rank .s {{ font-size: 1.05rem; font-weight: 500; margin-top: .6rem; }}
-.rank .g {{ font-family: '{SERIF}', serif !important; font-weight: 300; font-size: 3rem; line-height: 1.1;
-  letter-spacing: -0.03em; color: {INK}; }}
-.rank.na .s, .rank.na .g {{ color: #bdb8ad; }}
-.note {{ font-size: .78rem; color: {MUTED}; margin-top: .6rem; max-width: 900px; }}
-
-/* widgets: segmented controls as dark pills */
-button[data-variant="segmented_control"] {{ border-radius: 999px !important; border-color: rgba(21,21,21,.18) !important;
-  background: transparent !important; padding: .25rem .95rem !important; }}
-button[data-variant="segmented_control"][aria-checked="true"] {{ background: {INK} !important; border-color: {INK} !important; }}
-button[data-variant="segmented_control"][aria-checked="true"] p {{ color: #fff !important; }}
-[data-testid="stButtonGroup"] > div {{ gap: .35rem; }}
-[data-testid="stWidgetLabel"] p {{ font-family: '{MONO}', monospace !important; font-size: .66rem !important;
-  letter-spacing: .1em; text-transform: uppercase; color: {MUTED} !important; }}
-[data-testid="stExpander"] details {{ border-radius: 14px; border-color: rgba(21,21,21,.14); background: rgba(255,255,255,.35); }}
-[data-baseweb="tag"] {{ background: {INK} !important; border-radius: 999px !important; }}
-/* keep widgets on the paper look even when the OS is in dark mode */
-button[data-variant="segmented_control"] p {{ color: {INK} !important; }}
-[data-baseweb="select"] > div, [data-testid="stSelectbox"] [role="group"], [data-testid="stMultiSelect"] [role="group"],
-[data-testid="stPopover"] button, [data-testid="stExpander"] summary {{
-  background: #fbfaf7 !important; color: {INK} !important; border-color: rgba(21,21,21,.18) !important; }}
-[data-baseweb="select"] *, [data-testid="stSelectbox"] [role="group"] *, [data-testid="stPopover"] button *,
-[data-testid="stExpander"] summary * {{ color: {INK} !important; }}
-[role="listbox"], [role="listbox"] [role="option"] {{ background: #fbfaf7 !important; color: {INK} !important; }}
-[role="listbox"] [role="option"][data-focused="true"], [role="listbox"] [role="option"]:hover {{ background: #ebe8e1 !important; }}
-[data-tag] {{ background: {INK} !important; border-radius: 999px !important; }}
-[data-baseweb="tag"] *, [data-tag], [data-tag] * {{ color: #fff !important; }}
-[data-baseweb="popover"] ul, [data-baseweb="popover"] li {{ background: #fbfaf7 !important; color: {INK} !important; }}
-[data-testid="stPopoverBody"] {{ background: #fbfaf7 !important; color: {INK} !important; }}
+/* ---------- controls ---------- */
+[data-testid="stWidgetLabel"] p {{ font-family: '{MONO}', monospace !important; font-size: .64rem !important;
+  font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: {MUTED} !important; }}
+.st-key-filters [data-testid="stButtonGroup"] > div {{ gap: 0 !important; }}
+.st-key-filters button[data-variant="segmented_control"] {{ border-radius: 0 !important; border: 1px solid {INK} !important;
+  margin-left: -1px !important; background: transparent !important; padding: .28rem .9rem !important; min-height: 2.25rem;
+  box-shadow: none !important; transition: background .15s ease; }}
+.st-key-filters button[data-variant="segmented_control"] p {{ font-family: '{MONO}', monospace !important;
+  font-size: .8rem !important; color: {INK} !important; }}
+.st-key-filters button[data-variant="segmented_control"]:hover {{ background: rgba(23,23,23,.06) !important; }}
+.st-key-filters button[data-variant="segmented_control"][aria-checked="true"] {{ background: {INK} !important; }}
+.st-key-filters button[data-variant="segmented_control"][aria-checked="true"] p {{ color: {PAPER} !important; }}
+[data-testid="stSelectbox"] [role="group"], [data-testid="stMultiSelect"] [role="group"], [data-baseweb="select"] > div,
+[data-testid="stPopover"] button, [data-testid="stExpander"] details {{
+  background: transparent !important; border: 1px solid {INK} !important; border-radius: 0 !important;
+  color: {INK} !important; box-shadow: none !important; min-height: 2.25rem; }}
+[data-testid="stPopover"] button:hover {{ background: rgba(23,23,23,.06) !important; }}
+[data-testid="stSelectbox"] [role="group"] *, [data-baseweb="select"] *, [data-testid="stPopover"] button *,
+[data-testid="stExpander"] summary * {{ color: {INK} !important; font-size: .88rem; }}
+[role="listbox"] {{ background: {PAPER} !important; border: 1px solid {INK} !important; border-radius: 0 !important;
+  box-shadow: 0 6px 18px rgba(23,23,23,.12) !important; }}
+[role="listbox"] [role="option"] {{ background: {PAPER} !important; color: {INK} !important; border-radius: 0 !important; }}
+[role="listbox"] [role="option"][data-focused="true"], [role="listbox"] [role="option"]:hover {{ background: #E4E1D7 !important; }}
+[data-tag], [data-baseweb="tag"] {{ background: {INK} !important; border-radius: 0 !important; }}
+[data-tag], [data-tag] *, [data-baseweb="tag"] * {{ color: {PAPER} !important; font-size: .8rem; }}
+[data-testid="stPopoverBody"] {{ background: {PAPER} !important; color: {INK} !important; border-radius: 0 !important;
+  border: 1px solid {INK}; }}
+[data-testid="stExpander"] summary {{ background: transparent !important; }}
 [data-testid="stCaptionContainer"], [data-testid="stAlert"] * {{ color: {INK} !important; }}
-[data-testid="stHeader"] button, [data-testid="stHeader"] * {{ color: {INK} !important; }}
-@media (max-width: 760px) {{ .hero {{ height: 420px; }} .hero h1 {{ font-size: 2rem; }} .sec h2 {{ font-size: 1.5rem; }} }}
+[data-testid="stAlert"] > div {{ border-radius: 0 !important; background: transparent !important; border-left: 3px solid {MUTED}; }}
+
+/* ---------- statistics ---------- */
+.stats {{ display: grid; grid-template-columns: repeat(var(--n), 1fr); border-top: 1px solid {INK};
+  border-bottom: 1px solid {RULE}; margin: .4rem 0 .2rem; }}
+.stats > div {{ padding: .7rem 1rem .9rem 0; min-width: 0; }}
+.stats > div + div {{ border-left: 1px solid {RULE}; padding-left: 1rem; }}
+.stats .v {{ font-family: '{MONO}', monospace !important; font-size: 2.6rem; line-height: 1.05; letter-spacing: -.04em;
+  color: {INK}; margin: .45rem 0 .35rem; white-space: nowrap; }}
+.stats .v.na {{ font-size: 1.15rem; letter-spacing: .04em; color: {MUTED}; margin: 1.1rem 0 .85rem; }}
+.stats .s {{ font-size: .76rem; color: {MUTED}; line-height: 1.4; }}
+
+/* ---------- dark panels: the night-city instruments ---------- */
+[class*="st-key-panel"] {{ background: {PANEL}; padding: .9rem 1rem 1rem; color: {PANEL_INK}; gap: .3rem; }}
+[class*="st-key-panel"] .lbl {{ color: {PANEL_MUTED}; }}
+.phead {{ display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+  border-bottom: 1px solid rgba(236,233,224,.14); padding-bottom: .55rem; }}
+.phead .t {{ color: {PANEL_INK}; font-weight: 500; font-size: .95rem; }}
+.legend {{ display: flex; flex-wrap: wrap; gap: 1.1rem; }}
+.legend span {{ font-family: '{MONO}', monospace !important; font-size: .66rem; letter-spacing: .1em;
+  text-transform: uppercase; color: {PANEL_MUTED}; }}
+.legend span::before {{ content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem;
+  background: var(--c); border-radius: 50%; }}
+
+/* ---------- notices ---------- */
+.na-line {{ display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid {RULE}; }}
+.na-line .tag {{ font-family: '{MONO}', monospace !important; font-size: .72rem; color: {MUTED}; padding-top: .1rem; }}
+.na-line .t {{ font-size: .92rem; }}
+.na-line .d {{ font-size: .78rem; color: {MUTED}; margin-top: .1rem; }}
+.na-line code {{ background: transparent; color: {INK}; font-size: .74rem; padding: 0; }}
+.verdict {{ display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: .8rem 0 .9rem;
+  border-top: 1px solid {INK}; }}
+.verdict .t {{ font-size: 1.45rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }}
+.verdict .mark {{ width: 100%; height: 6px; margin-top: .7rem; background: var(--c); }}
+.note {{ font-size: .76rem; color: {MUTED}; line-height: 1.55; margin-top: .3rem; max-width: 860px; }}
+
+/* ---------- ranking ---------- */
+.rank {{ border-top: 1px solid {INK}; }}
+.rank .row {{ display: grid; grid-template-columns: 3rem 1fr auto auto; gap: 1rem; align-items: baseline;
+  padding: .75rem 0; border-bottom: 1px solid {RULE}; }}
+.rank .n {{ font-family: '{MONO}', monospace !important; color: {MUTED}; font-size: .8rem; }}
+.rank .s {{ font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; }}
+.rank .c {{ font-family: '{MONO}', monospace !important; font-size: .74rem; color: {MUTED}; }}
+.rank .g {{ font-family: '{MONO}', monospace !important; font-size: 2rem; letter-spacing: -.04em; min-width: 6rem; text-align: right; }}
+.rank .na {{ color: {MUTED}; font-family: '{MONO}', monospace !important; font-size: .9rem; }}
+
+/* tables */
+[data-testid="stDataFrame"] {{ border-top: 1px solid {INK}; }}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {{
+  .block-container {{ padding: 2.4rem 1.2rem 3rem; }}
+  .hero {{ height: 420px; }} .hero h1 {{ font-size: 2.6rem !important; }}
+  .meta, .stats {{ grid-template-columns: repeat(2, 1fr); }}
+  .meta > div:nth-child(3), .stats > div:nth-child(3) {{ border-left: 0; padding-left: 0; }}
+  .meta > div:nth-child(n+3), .stats > div:nth-child(n+3) {{ border-top: 1px solid {RULE}; }}
+  .sec, .verdict, .na-line {{ grid-template-columns: 1fr; gap: .3rem; }}
+  .sec .no {{ border-top: 0; padding-top: 0; }}
+}}
+@media (max-width: 560px) {{
+  .hero {{ height: 440px; }} .hero .copy {{ left: 1.1rem; right: 1.1rem; bottom: 1.4rem; }}
+  .hero h1 {{ font-size: 2.05rem !important; }} .hero .dek {{ font-size: .9rem; }}
+  .sec h2 {{ font-size: 1.55rem !important; }} .stats .v {{ font-size: 1.6rem; white-space: normal; }}
+  .mast .lbl, .mast .name span {{ display: none; }}
+  .rank .row {{ grid-template-columns: 2.2rem 1fr auto; }} .rank .c {{ display: none; }}
+  .st-key-nav button[data-variant="segmented_control"] {{ padding: .7rem 1rem .6rem 0 !important; }}
+}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -156,50 +234,58 @@ button[data-variant="segmented_control"] p {{ color: {INK} !important; }}
 # ---------------------------------------------------------------- hero art
 @st.cache_data
 def skyline_svg() -> str:
-    """Bangkok at dusk in the rain: towers, lit windows, an elevated train line."""
+    """Bangkok at night in the rain: towers, sodium-lit windows, the elevated line, a train."""
     rng = np.random.default_rng(7)
-    W, H, ground = 1200, 360, 300
-    parts = [f'<svg viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">',
-             '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
-             '<stop offset="0" stop-color="#10162a"/><stop offset=".3" stop-color="#3a3556"/>'
-             f'<stop offset=".5" stop-color="#9a5a5a"/><stop offset=".62" stop-color="{DUSK}"/>'
-             '<stop offset="1" stop-color="#f2b37a"/></linearGradient>'
-             '<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#000" stop-opacity="0"/>'
-             '<stop offset="1" stop-color="#000" stop-opacity=".72"/></linearGradient></defs>',
-             f'<rect width="{W}" height="{H}" fill="url(#sky)"/>']
-    for layer, (col, hmin, hmax, wmin, wmax) in enumerate(
-            [("#3b2f3f", 50, 140, 40, 90), ("#1c1a24", 60, 190, 30, 80), ("#0e0f14", 30, 120, 30, 70)]):
+    W, H, ground = 1400, 460, 400
+    p = [f'<svg viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">',
+         '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
+         f'<stop offset="0" stop-color="#0D0F1C"/><stop offset=".55" stop-color="{NAVY}"/>'
+         '<stop offset=".8" stop-color="#34333A"/><stop offset="1" stop-color="#5A4E33"/></linearGradient>'
+         '<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>'
+         '<feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter></defs>',
+         f'<rect width="{W}" height="{H}" fill="url(#sky)"/>']
+    # three depths of towers; nearer = darker, more windows
+    for layer, (col, hmin, hmax, wmin, wmax, lit) in enumerate(
+            [("#262838", 120, 260, 40, 95, .05), ("#13141F", 80, 290, 32, 85, .12), ("#08090F", 40, 170, 30, 75, .07)]):
         x = -20
         while x < W:
-            w = int(rng.integers(wmin, wmax))
-            h = int(rng.integers(hmin, hmax))
+            w, h = int(rng.integers(wmin, wmax)), int(rng.integers(hmin, hmax))
             y = ground - h
-            parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h + 60}" fill="{col}"/>')
-            if layer == 1 and rng.random() < .25:   # a spire on some towers
-                parts.append(f'<rect x="{x + w // 2 - 1}" y="{y - 28}" width="2" height="28" fill="{col}"/>')
-            if layer > 0:
-                for wy in range(y + 8, ground - 6, 11):
-                    for wx in range(x + 5, x + w - 5, 9):
-                        if rng.random() < (.16 if layer == 1 else .08):
-                            parts.append(f'<rect x="{wx}" y="{wy}" width="4" height="5" fill="#ffd28a" '
-                                         f'opacity="{rng.uniform(.45, .95):.2f}"/>')
-            x += w + int(rng.integers(0, 6))
-    # elevated rail: deck, pillars, and a train
-    deck = ground - 34
-    parts.append(f'<rect x="0" y="{deck}" width="{W}" height="9" fill="#0a0b0e"/>')
-    for px_ in range(30, W, 120):
-        parts.append(f'<rect x="{px_}" y="{deck + 9}" width="12" height="{H - deck}" fill="#0a0b0e"/>')
-    parts.append(f'<g><rect x="690" y="{deck - 22}" width="300" height="20" rx="6" fill="#d9dde3"/>'
-                 f'<rect x="690" y="{deck - 13}" width="300" height="4" fill="#2f7d4f"/>'
-                 + "".join(f'<rect x="{698 + i * 24}" y="{deck - 19}" width="16" height="6" rx="1" fill="#ffe2a8"/>'
-                           for i in range(12)) + '</g>')
-    parts.append(f'<rect width="{W}" height="{H}" fill="url(#fade)"/>')
-    parts.append('<g class="rain">' + "".join(
-        f'<line x1="{x:.0f}" y1="{y:.0f}" x2="{x - 7:.0f}" y2="{y + 22:.0f}" '
-        f'style="animation-delay:-{rng.uniform(0, 1.1):.2f}s"/>'
-        for x, y in zip(rng.uniform(0, W + 40, 170), rng.uniform(-40, H, 170))) + '</g>')
-    parts.append('</svg>')
-    return "".join(parts)
+            p.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h + 80}" fill="{col}"/>')
+            if layer == 1 and rng.random() < .2:
+                p.append(f'<rect x="{x + w // 2 - 1}" y="{y - 34}" width="2" height="34" fill="{col}"/>')
+                p.append(f'<circle cx="{x + w // 2}" cy="{y - 35}" r="1.6" fill="{SIGNAL}"/>')
+            for wy in range(y + 9, ground - 8, 12):
+                for wx in range(x + 5, x + w - 6, 9):
+                    if rng.random() < lit:
+                        p.append(f'<rect x="{wx}" y="{wy}" width="4" height="5" fill="{YELLOW}" '
+                                 f'opacity="{rng.uniform(.35, .85):.2f}"/>')
+            x += w + int(rng.integers(0, 5))
+    # the elevated line: deck, edge light, pillars, train
+    deck = ground - 46
+    p.append(f'<rect x="0" y="{deck}" width="{W}" height="12" fill="#07080F"/>')
+    p.append(f'<rect x="0" y="{deck}" width="{W}" height="1.5" fill="{YELLOW}" opacity=".55"/>')
+    for x in range(40, W, 140):
+        p.append(f'<rect x="{x}" y="{deck + 12}" width="16" height="{H - deck}" fill="#07080F"/>')
+    tx = 820
+    p.append(f'<rect x="{tx}" y="{deck - 26}" width="420" height="24" fill="#C9CBCF"/>'
+             f'<rect x="{tx}" y="{deck - 9}" width="420" height="3" fill="#1F6B47"/>'
+             + "".join(f'<rect x="{tx + 8 + i * 26}" y="{deck - 22}" width="18" height="8" fill="#F4E3B0" opacity=".9"/>'
+                       for i in range(16))
+             + f'<rect x="{tx - 1}" y="{deck - 26}" width="420" height="24" fill="none" stroke="#07080F" stroke-width="1"/>')
+    # wet reflection strip below the deck
+    p.append(f'<rect x="0" y="{ground}" width="{W}" height="{H - ground}" fill="#07080F"/>')
+    for x in rng.uniform(0, W, 60):
+        p.append(f'<rect x="{x:.0f}" y="{ground + rng.uniform(8, 50):.0f}" width="{rng.uniform(2, 14):.0f}" height="1.5" '
+                 f'fill="{YELLOW}" opacity="{rng.uniform(.1, .35):.2f}"/>')
+    for cls, n, length in (("rain far", 140, 14), ("rain", 120, 24)):
+        p.append(f'<g class="{cls}">' + "".join(
+            f'<line x1="{x:.0f}" y1="{y:.0f}" x2="{x - length * .3:.0f}" y2="{y + length:.0f}" '
+            f'style="animation-delay:-{rng.uniform(0, 2.4):.2f}s"/>'
+            for x, y in zip(rng.uniform(0, W + 40, n), rng.uniform(-50, H, n))) + '</g>')
+    p.append(f'<rect width="{W}" height="{H}" filter="url(#grain)" opacity=".09"/>')
+    p.append('</svg>')
+    return "".join(p)
 
 
 # ---------------------------------------------------------------- data
@@ -252,8 +338,8 @@ def load(data_dir: str):
 
 
 # ---------------------------------------------------------------- ui helpers
-def html(s):
-    st.markdown(s, unsafe_allow_html=True)
+def html(s, where=st):
+    where.markdown(s, unsafe_allow_html=True)
 
 
 def fmt(x, spec="+.1f", suffix=""):
@@ -261,49 +347,55 @@ def fmt(x, spec="+.1f", suffix=""):
 
 
 def stats(items):
-    """Row of big serif numbers: (label, value, sub)."""
-    for col, (label, value, sub) in zip(st.columns(len(items), gap="large"), items):
-        cls = "v na" if value == NA else "v"
-        col.markdown(f'<div class="stat"><div class="mono">{escape(label)}</div>'
-                     f'<div class="{cls}">{escape(str(value))}</div><div class="s">{escape(sub)}</div></div>',
-                     unsafe_allow_html=True)
+    """One ruled row of figures: (label, value, sub)."""
+    cells = "".join(
+        f'<div><div class="lbl">{escape(label)}</div>'
+        f'<div class="v{" na" if value == NA else ""}">{escape(str(value))}</div>'
+        f'<div class="s">{escape(sub)}</div></div>' for label, value, sub in items)
+    html(f'<div class="stats" style="--n:{len(items)}">{cells}</div>')
 
 
 def empty(what, files):
     who = " · ".join(f"<code>{f}</code> จาก {FILES[f][0]}" for f in files)
-    html(f'<div class="empty"><div class="mono">{NA} · รอข้อมูล</div><div class="t">ยังไม่มี{escape(what)}</div>'
-         f'<div class="d">รอไฟล์ {who}</div></div>')
+    html(f'<div class="na-line"><div class="tag">{NA}</div><div><div class="t">ยังไม่มี{escape(what)}</div>'
+         f'<div class="d">รอไฟล์ {who}</div></div></div>')
 
 
 def note(text):
     html(f'<div class="note">{text}</div>')
 
 
-def dark(fig, height=380, title=None):
-    """Chart styling for the dark panels."""
+def panel_head(title, legend=""):
+    return f'<div class="phead"><span class="t">{escape(title)}</span>{legend}</div>'
+
+
+def dark(fig, height=380):
+    """Chart styling for the dark panels: hairline grid, mono numerals."""
     fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                      height=height, font=dict(family=BODY, color=PANEL_INK, size=12),
-                      margin=dict(l=8, r=8, t=46 if title else 16, b=8), legend_title_text="",
-                      title=dict(text=title, font=dict(family=SERIF, size=17, color=PANEL_INK)) if title else None,
-                      legend=dict(orientation="h", y=1.02, yanchor="bottom", x=1, xanchor="right"),
-                      hoverlabel=dict(font_family=BODY))
-    fig.update_xaxes(gridcolor="rgba(255,255,255,.07)", zerolinecolor="rgba(255,255,255,.15)")
-    fig.update_yaxes(gridcolor="rgba(255,255,255,.07)", zerolinecolor="rgba(255,255,255,.15)")
+                      height=height, font=dict(family=SANS, color=PANEL_INK, size=12),
+                      margin=dict(l=6, r=6, t=34, b=6), legend_title_text="", title=None,
+                      legend=dict(orientation="h", y=1.02, yanchor="bottom", x=1, xanchor="right",
+                                  font=dict(family=MONO, size=10, color=PANEL_MUTED)),
+                      hoverlabel=dict(font_family=SANS, bgcolor=INK, bordercolor=PANEL_MUTED))
+    axis = dict(gridcolor="rgba(236,233,224,.08)", zerolinecolor="rgba(236,233,224,.2)", linecolor="rgba(236,233,224,.25)",
+                tickfont=dict(family=MONO, size=10, color=PANEL_MUTED), title_font=dict(size=11, color=PANEL_MUTED))
+    fig.update_xaxes(**axis)
+    fig.update_yaxes(**axis)
     return fig
 
 
 def chart(fig, where=st):
-    where.plotly_chart(fig, width="stretch", theme=None)
+    where.plotly_chart(fig, width="stretch", theme=None, config={"displaylogo": False})
 
 
 def verdict(lo, hi):
     if pd.isna(lo) or pd.isna(hi):
-        return "flat", "คำนวณไม่ได้ (ข้อมูลไม่พอ)"
+        return MUTED, "คำนวณไม่ได้ (ข้อมูลไม่พอ)"
     if lo > 0:
-        return "pos", "สอดคล้องกับสมมติฐาน: ฝนตกแล้วถนนไกลสถานีรถเพิ่มมากกว่า"
+        return YELLOW, "สอดคล้องกับสมมติฐาน: ฝนตกแล้วถนนไกลสถานีรถเพิ่มมากกว่า"
     if hi < 0:
-        return "neg", "กลับทิศจากสมมติฐาน: ถนนใกล้สถานีรถเพิ่มมากกว่า"
-    return "flat", "ยังไม่พบความต่างที่ชัดเจน ช่วงความเชื่อมั่นคร่อม 0"
+        return SIGNAL, "กลับทิศจากสมมติฐาน: ถนนใกล้สถานีรถเพิ่มมากกว่า"
+    return MUTED, "ยังไม่พบความต่างที่ชัดเจน ช่วงความเชื่อมั่นคร่อม 0"
 
 
 # ---------------------------------------------------------------- load
@@ -313,40 +405,49 @@ if cam_all is None:
     st.error(f"ไม่พบ `{DATA}/camera_summary.parquet` และ `{cctv_info_path()}` จึงไม่มีตำแหน่งกล้องให้แสดง")
     st.stop()
 
-# ---------------------------------------------------------------- hero + nav
-html(f'<div class="hero">{skyline_svg()}<div class="copy">'
-     '<div class="mono">Bangkok CCTV &nbsp;·&nbsp; Rain × Rail &nbsp;·&nbsp; 25–31 Aug 2026</div>'
-     '<h1>ฝนตกแล้ว คนแถวสถานี<br><em>หันไปใช้รถไฟฟ้าไหม</em></h1>'
-     '<p>เทียบรถบนถนนตอนฝนตกกับตอนแห้งจากกล้อง CCTV 100 ตัว ถ้าถนนใกล้สถานีรถเพิ่มน้อยกว่าถนนไกลสถานี '
-     'แปลว่าคนแถวนั้นน่าจะหันไปขึ้นรถไฟฟ้า</p></div></div>')
-html('<div class="status">' + "".join(
-    f'<span class="it {"ok" if ok else ""}"><b></b>{escape(FILES[f][1])} · {"พร้อม" if ok else NA}</span>'
+# ---------------------------------------------------------------- masthead + hero
+html('<div class="mast"><span class="name">ฝน × ราง <span>/ Bangkok urban data desk</span></span>'
+     '<span class="lbl">Feature · Rain, Rail &amp; Roads</span></div>')
+html(f'<div class="hero">{skyline_svg()}<div class="shade"></div><div class="copy">'
+     '<span class="kicker">รายงานข้อมูล · CCTV 100 กล้อง</span>'
+     '<h1>ฝนตกแล้ว คนแถวสถานี<br><span class="sub">หันไปใช้รถไฟฟ้าไหม</span></h1>'
+     '<div class="dek">เทียบรถบนถนนตอนฝนตกกับตอนแห้งจากกล้อง CCTV 100 ตัว ถ้าถนนใกล้สถานีรถเพิ่มน้อยกว่าถนนไกลสถานี '
+     'แปลว่าคนแถวนั้นน่าจะหันไปขึ้นรถไฟฟ้า</div></div></div>')
+html('<div class="meta">'
+     '<div><div class="lbl">ช่วงข้อมูล</div><div class="v">25–31 ส.ค. 2026</div></div>'
+     '<div><div class="lbl">เวลา</div><div class="v">06:00–21:00 · ทุก 10 นาที</div></div>'
+     f'<div><div class="lbl">กล้อง</div><div class="v">{len(cam_all)} จุด · กรุงเทพฯ</div></div>'
+     '<div><div class="lbl">นิยามฝน</div><div class="v">≥ 0.5 มม./ชม.</div></div></div>')
+html('<div class="avail"><span class="lbl">สถานะข้อมูล</span>' + "".join(
+    f'<span class="it{" ok" if ok else ""}">{escape(FILES[f][1])}{"" if ok else " — " + NA}</span>'
     for f, ok in have.items()) + '</div>')
 
 qp = st.query_params.get("page", "1")
 qp = qp if qp in PAGES else "1"
-page = st.segmented_control("หน้า", list(PAGES), default=qp, label_visibility="collapsed",
-                            format_func=lambda k: f"0{k}  {PAGES[k][0]}") or qp
+with st.container(key="nav"):
+    page = st.segmented_control("หน้า", list(PAGES), default=qp, label_visibility="collapsed",
+                                format_func=lambda k: f"0{k}  {PAGES[k][0]}") or qp
 st.query_params["page"] = page
-html(f'<div class="sec"><h2>{escape(PAGES[page][1])}</h2><span class="mono">0{page} / 04</span></div>')
+html(f'<div class="sec"><div class="no">0{page} / 04</div><h2>{escape(PAGES[page][1])}</h2></div>')
 
 # filters only exist where they apply (pages 1–2)
 cut, road = MAIN["cut_m"], "ทั้งหมด"
 rain_mm, sat_pct = MAIN["rain_mm"], MAIN["sat_pct"]
 if page in ("1", "2"):
-    f1, f2, f3 = st.columns([2, 2, 1], vertical_alignment="bottom")
-    cut = f1.segmented_control("ใกล้สถานี = ห่างไม่เกิน", CUTS, default=MAIN["cut_m"],
-                               format_func=lambda v: f"{v} ม.") or MAIN["cut_m"]
-    road = f2.selectbox("ประเภทถนน", ["ทั้งหมด", "ถนนหลัก", "ถนนรอง"])
-    if page == "2":
-        with f3.popover("เกณฑ์อื่น", width="stretch"):
-            rain_opts = sorted(sens["rain_mm"].unique()) if sens is not None else [MAIN["rain_mm"]]
-            sat_opts = sorted(sens["sat_pct"].unique()) if sens is not None else [MAIN["sat_pct"]]
-            rain_mm = st.selectbox("ฝนตก ≥ (มม./ชม.)", rain_opts,
-                                   index=rain_opts.index(MAIN["rain_mm"]) if MAIN["rain_mm"] in rain_opts else 0)
-            sat_pct = st.selectbox("ตัดชั่วโมงรถติดเต็ม ≥ เปอร์เซ็นไทล์", sat_opts,
-                                   index=sat_opts.index(MAIN["sat_pct"]) if MAIN["sat_pct"] in sat_opts else 0)
-            st.caption("มีผลกับตัวเลข Δ และกราฟ Δ ตามระยะเท่านั้น")
+    with st.container(key="filters"):
+        f1, f2, f3 = st.columns([1.3, 1.4, 1], vertical_alignment="bottom")
+        cut = f1.segmented_control("ใกล้สถานี = ห่างไม่เกิน", CUTS, default=MAIN["cut_m"],
+                                   format_func=lambda v: f"{v} ม.") or MAIN["cut_m"]
+        road = f2.selectbox("ประเภทถนน", ["ทั้งหมด", "ถนนหลัก", "ถนนรอง"])
+        if page == "2":
+            with f3.popover("เกณฑ์อื่น", width="stretch"):
+                rain_opts = sorted(sens["rain_mm"].unique()) if sens is not None else [MAIN["rain_mm"]]
+                sat_opts = sorted(sens["sat_pct"].unique()) if sens is not None else [MAIN["sat_pct"]]
+                rain_mm = st.selectbox("ฝนตก ≥ (มม./ชม.)", rain_opts,
+                                       index=rain_opts.index(MAIN["rain_mm"]) if MAIN["rain_mm"] in rain_opts else 0)
+                sat_pct = st.selectbox("ตัดชั่วโมงรถติดเต็ม ≥ เปอร์เซ็นไทล์", sat_opts,
+                                       index=sat_opts.index(MAIN["sat_pct"]) if MAIN["sat_pct"] in sat_opts else 0)
+                st.caption("มีผลกับตัวเลข Δ และกราฟ Δ ตามระยะเท่านั้น")
 
 cam = cam_all.copy()
 cam["near"] = cam["dist_m"] <= cut
@@ -368,7 +469,7 @@ def sens_row(cut_m, road_name, rain, sat):
 if page == "1":
     has_dist = cam["dist_m"].notna().any()
     stats([
-        ("กล้องที่แสดง", f"{len(cam)}", "จากทั้งหมด 100 ตัว"),
+        ("กล้องที่แสดง", f"{len(cam)}", f"จากทั้งหมด {len(cam_all)} ตัว"),
         ("คำนวณ % ได้", f"{len(valid)}" if len(valid) else NA, "มีชั่วโมงฝนจับคู่ ≥ 3"),
         ("ใกล้สถานี", f"{int(cam['near'].sum())}" if has_dist else NA, f"ห่าง ≤ {cut} ม."),
         ("รถเพิ่มตอนฝน", fmt(valid["pct"].median() if len(valid) else None, suffix="%"),
@@ -385,26 +486,29 @@ if page == "1":
     fig = go.Figure()
     nan = m[m["pct"].isna()]
     fig.add_trace(go.Scattermap(lat=nan["lat"], lon=nan["lon"], mode="markers",
-                                marker=dict(size=10, color="#9aa0a8", opacity=.8),
+                                marker=dict(size=8, color="#A9A79F", opacity=.85),
                                 hovertext=nan["tip"], hoverinfo="text"))
     ok = m[m["pct"].notna()]
     fig.add_trace(go.Scattermap(
         lat=ok["lat"], lon=ok["lon"], mode="markers", hovertext=ok["tip"], hoverinfo="text",
-        marker=dict(size=13, color=ok["pct"], colorscale="RdBu_r", cmin=-lim, cmax=lim, opacity=.95,
-                    colorbar=dict(title="% เพิ่ม", thickness=10, len=.55, x=.99,
-                                  tickfont=dict(color=PANEL_INK), title_font=dict(color=PANEL_INK)))))
+        marker=dict(size=11, color=ok["pct"], colorscale=MAP_SCALE, cmin=-lim, cmax=lim, opacity=.95,
+                    colorbar=dict(title=dict(text="% เพิ่ม", font=dict(color=PANEL_MUTED, size=10)),
+                                  thickness=8, len=.5, x=.985, outlinewidth=0,
+                                  tickfont=dict(family=MONO, size=10, color=PANEL_MUTED)))))
     if stn is not None and len(stn):
         fig.add_trace(go.Scattermap(lat=stn["lat"], lon=stn["lon"], mode="markers",
-                                    marker=dict(size=7, color="#ffd28a"),
+                                    marker=dict(size=6, color=PAPER),
                                     hovertext=stn["station"], hoverinfo="text"))
     fig.update_layout(map=dict(style="carto-darkmatter", zoom=11,
                                center=dict(lat=cam_all["lat"].mean(), lon=cam_all["lon"].mean())),
-                      height=540, margin=dict(l=0, r=0, t=0, b=0), showlegend=False,
-                      paper_bgcolor="rgba(0,0,0,0)", hoverlabel=dict(font_family=BODY))
+                      height=560, margin=dict(l=0, r=0, t=0, b=0), showlegend=False,
+                      paper_bgcolor="rgba(0,0,0,0)",
+                      hoverlabel=dict(font_family=SANS, bgcolor=INK, bordercolor=PANEL_MUTED))
     with st.container(key="panel-map"):
-        html(f'<div class="legend mono"><span style="--c:{RED}">รถเพิ่มมากตอนฝน</span>'
-             f'<span style="--c:{BLUE}">เพิ่มน้อย / ลดลง</span><span style="--c:#9aa0a8">ข้อมูลไม่พอ</span>'
-             f'<span style="--c:#ffd28a">สถานีรถไฟฟ้า</span></div>')
+        html(panel_head("ตำแหน่งกล้องและ % รถที่เพิ่มตอนฝน",
+                        f'<div class="legend"><span style="--c:{YELLOW}">เพิ่มมาก</span>'
+                        f'<span style="--c:{STEEL}">เพิ่มน้อย / ลดลง</span><span style="--c:#A9A79F">ข้อมูลไม่พอ</span>'
+                        f'<span style="--c:{PAPER}">สถานีรถไฟฟ้า</span></div>'))
         chart(fig)
 
     with st.expander(f"ตารางกล้อง ({len(cam)} ตัว)"):
@@ -430,13 +534,15 @@ elif page == "2":
         else:
             st.info("ค่า Δ คำนวณไว้เฉพาะ 'ทั้งหมด' และ 'ถนนหลัก' เลือกประเภทถนนอื่นเพื่อดูตัวเลข")
     else:
-        cls, text = verdict(r["ci_lo"], r["ci_hi"])
-        html(f'<div class="verdict {cls}"><div class="mono">ข้อสรุปที่ระยะ {cut} ม. · ถนน{escape(road)}</div>'
-             f'<div class="serif">{escape(text)}</div></div>')
+        color, text = verdict(r["ci_lo"], r["ci_hi"])
+        html(f'<div class="verdict"><div><div class="lbl">ข้อสรุป</div><div class="mark" style="--c:{color}"></div></div>'
+             f'<div><div class="t">{escape(text)}</div>'
+             f'<div class="lbl" style="margin-top:.35rem">ระยะ {cut} ม. · ถนน{escape(road)} · ฝน ≥ {rain_mm} มม. · '
+             f'ตัด P{sat_pct}</div></div></div>')
         stats([("ส่วนต่าง Δ ไกล − ใกล้", f"{r['delta']:+.1f}", "หน่วย: จุด %"),
-               ("ช่วงความเชื่อมั่น 95%", f"{r['ci_lo']:+.1f} … {r['ci_hi']:+.1f}", "bootstrap ระดับกล้อง"),
+               ("ช่วงความเชื่อมั่น 95%", f"{r['ci_lo']:+.1f}…{r['ci_hi']:+.1f}", "bootstrap ระดับกล้อง"),
                ("p-value", f"{r['p_value']:.3f}", "Mann–Whitney"),
-               ("กล้อง ใกล้ / ไกล", f"{int(r['n_near'])} / {int(r['n_far'])}", f"แบ่งที่ {cut} ม.")])
+               ("กล้อง ใกล้ / ไกล", f"{int(r['n_near'])}/{int(r['n_far'])}", f"แบ่งที่ {cut} ม.")])
 
     if not len(valid):
         empty("กราฟเทียบกล้องใกล้กับไกลสถานี", ["camera_summary.parquet"])
@@ -448,28 +554,35 @@ elif page == "2":
                          category_orders={"กลุ่ม": ["ใกล้สถานี", "ไกลสถานี"]},
                          hover_data={"camera_id": True, "dist_m": ":.0f", "กลุ่ม": False},
                          labels={"กลุ่ม": "", "pct": "% รถเพิ่มตอนฝน"})
-            fig.add_hline(y=0, line_dash="dot", line_color=GREY)
-            chart(dark(fig, title="แต่ละจุด = กล้อง 1 ตัว").update_layout(showlegend=False), left)
+            fig.update_traces(marker=dict(size=4), line=dict(width=1))
+            fig.add_hline(y=0, line_dash="dot", line_color=PANEL_MUTED, line_width=1)
+            html(panel_head("การกระจายรายกล้อง · แต่ละจุด = กล้อง 1 ตัว"), left)
+            chart(dark(fig).update_layout(showlegend=False), left)
             fig = px.scatter(valid, x="dist_m", y="pct", color="กลุ่ม", color_discrete_map=GROUP_COLORS,
                              hover_data=["camera_id", "nearest_station"],
                              labels={"dist_m": "ระยะถึงสถานีใกล้สุด (ม.)", "pct": "% รถเพิ่มตอนฝน"})
-            fig.add_vline(x=cut, line_dash="dash", line_color=GREY, annotation_text=f"{cut} ม.")
-            fig.add_hline(y=0, line_dash="dot", line_color=GREY)
-            chart(dark(fig, title="ยิ่งไกลสถานี รถยิ่งเพิ่มไหม"), right)
+            fig.update_traces(marker=dict(size=6))
+            fig.add_vline(x=cut, line_dash="dash", line_color=PANEL_MUTED, line_width=1,
+                          annotation_text=f"{cut} ม.", annotation_font=dict(family=MONO, size=10, color=PANEL_MUTED))
+            fig.add_hline(y=0, line_dash="dot", line_color=PANEL_MUTED, line_width=1)
+            html(panel_head("ยิ่งไกลสถานี รถยิ่งเพิ่มไหม"), right)
+            chart(dark(fig), right)
 
     s = (sens[(sens["road"] == road_key) & np.isclose(sens["rain_mm"], rain_mm) &
               (sens["sat_pct"] == sat_pct)].sort_values("cut_m")
          if sens is not None and road_key else pd.DataFrame())
     if len(s):
         fig = go.Figure(go.Scatter(
-            x=s["cut_m"], y=s["delta"], mode="markers+lines", line=dict(color=DUSK),
-            error_y=dict(type="data", symmetric=False, color=DUSK,
+            x=s["cut_m"], y=s["delta"], mode="markers+lines", line=dict(color=YELLOW, width=1.5),
+            error_y=dict(type="data", symmetric=False, color=YELLOW, thickness=1, width=6,
                          array=s["ci_hi"] - s["delta"], arrayminus=s["delta"] - s["ci_lo"]),
-            marker=dict(size=11, color=DUSK)))
-        fig.add_hline(y=0, line_dash="dot", line_color=GREY)
+            marker=dict(size=8, color=YELLOW, symbol="square")))
+        fig.add_hline(y=0, line_dash="dot", line_color=PANEL_MUTED, line_width=1)
         fig.update_layout(xaxis=dict(title="ระยะ (ม.)", tickvals=CUTS), yaxis_title="Δ (จุด %)")
         with st.container(key="panel-sens"):
-            chart(dark(fig, 300, "ผลยังอยู่ไหมเมื่อเปลี่ยนระยะ 'ใกล้สถานี'"))
+            html(panel_head("ผลยังอยู่ไหมเมื่อเปลี่ยนระยะ 'ใกล้สถานี'",
+                            '<span class="lbl">เส้นตั้ง = ช่วงความเชื่อมั่น 95%</span>'))
+            chart(dark(fig, 280))
 
     note("% เพิ่มของกล้อง = เทียบชั่วโมงฝนกับชั่วโมงแห้งของกล้องตัวเองที่ชั่วโมงและประเภทวันเดียวกัน · "
          "Δ เป็นบวกและช่วงไม่คร่อม 0 = สอดคล้องกับว่าคนแถวสถานีหันไปรถไฟฟ้า · เป็นความสัมพันธ์ ไม่ใช่เหตุและผล")
@@ -496,18 +609,22 @@ elif page == "3":
     g["สภาพวัน"] = g["is_rain_day"].map({1: "วันฝนตก", 0: "วันแห้ง"})
     g["ประเภทวัน"] = g["daytype"].map({"weekday": "วันทำงาน", "weekend": "วันหยุด"})
     fig = px.bar(g, x="line", y="passengers", color="สภาพวัน", barmode="group", facet_col="ประเภทวัน",
-                 color_discrete_map={"วันฝนตก": RAIN, "วันแห้ง": DUSK},
+                 color_discrete_map={"วันฝนตก": STEEL, "วันแห้ง": YELLOW},
                  labels={"line": "", "passengers": "ผู้โดยสารเฉลี่ยต่อวัน"})
-    fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
+    fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1],
+                                               font=dict(family=MONO, size=11, color=PANEL_MUTED)))
+    fig.update_layout(bargap=.35)
     ts = d.groupby("date", as_index=False).agg(passengers=("passengers", "sum"), rain=("is_rain_day", "max"))
     line = px.line(ts, x="date", y="passengers", labels={"date": "", "passengers": "ผู้โดยสารรวม"})
-    line.update_traces(line_color="#7d828a")
+    line.update_traces(line=dict(color="#6E6C66", width=1))
     rainy = ts[ts["rain"] == 1]
     line.add_trace(go.Scatter(x=rainy["date"], y=rainy["passengers"], mode="markers",
-                              marker=dict(color=RAIN, size=6), name="วันฝนตก"))
+                              marker=dict(color=STEEL, size=5), name="วันฝนตก"))
     with st.container(key="panel-rider"):
-        chart(dark(fig, 360, "ผู้โดยสารเฉลี่ยต่อวัน แยกสาย"))
-        chart(dark(line, 280, "ผู้โดยสารรวมรายวัน · จุดฟ้า = วันฝนตก"))
+        html(panel_head("ผู้โดยสารเฉลี่ยต่อวัน แยกสาย"))
+        chart(dark(fig, 340))
+        html(panel_head("ผู้โดยสารรวมรายวัน", f'<div class="legend"><span style="--c:{STEEL}">วันฝนตก</span></div>'))
+        chart(dark(line, 250))
 
     if rider_chk is None:
         empty("ตารางสรุปผู้โดยสารวันฝนเทียบวันแห้ง", ["ridership_check.csv"])
@@ -528,18 +645,19 @@ elif page == "3":
 elif page == "4":
     ranked = (stn.sort_values("gap", ascending=False).reset_index(drop=True)
               if stn is not None and len(stn) else None)
-    for i, col in enumerate(st.columns(3, gap="large")):
+    rows = []
+    for i in range(3):
         if ranked is not None and i < len(ranked):
             row = ranked.iloc[i]
-            col.markdown(f'<div class="rank"><div class="mono">อันดับ 0{i + 1}</div>'
-                         f'<div class="s">{escape(str(row["station"]))}</div>'
-                         f'<div class="g">{row["gap"]:+.1f}</div>'
-                         f'<div class="mono">ส่วนต่าง % · กล้องใกล้ {int(row["n_near_cams"])} ตัว</div></div>',
-                         unsafe_allow_html=True)
+            rows.append(f'<div class="row"><span class="n">0{i + 1}</span>'
+                        f'<span class="s">{escape(str(row["station"]))}</span>'
+                        f'<span class="c">กล้องใกล้ {int(row["n_near_cams"])} · ไกล {int(row.get("n_far_cams", 0))}</span>'
+                        f'<span class="g">{row["gap"]:+.1f}</span></div>')
         else:
-            col.markdown(f'<div class="rank na"><div class="mono">อันดับ 0{i + 1}</div>'
-                         f'<div class="s">{NA}</div><div class="g">{NA}</div>'
-                         f'<div class="mono">ส่วนต่าง % ไกล − ใกล้</div></div>', unsafe_allow_html=True)
+            rows.append(f'<div class="row"><span class="n">0{i + 1}</span><span class="na">{NA}</span>'
+                        f'<span class="c"></span><span class="na">{NA}</span></div>')
+    html('<div class="lbl" style="margin-top:.4rem">3 อันดับแรก · ส่วนต่าง % เพิ่ม (ไกล − ใกล้)</div>'
+         f'<div class="rank">{"".join(rows)}</div>')
 
     if stn is None:
         empty("อันดับสถานี", ["station_insight.csv"])
@@ -551,11 +669,13 @@ elif page == "4":
     top = stn.sort_values("gap", ascending=True)
     fig = px.bar(top, x="gap", y="station", orientation="h",
                  color=np.where(top["gap"] > 0, "ไกล > ใกล้", "ไกล ≤ ใกล้"),
-                 color_discrete_map={"ไกล > ใกล้": RED, "ไกล ≤ ใกล้": BLUE},
+                 color_discrete_map={"ไกล > ใกล้": YELLOW, "ไกล ≤ ใกล้": STEEL},
                  labels={"station": "", "gap": "ส่วนต่าง % เพิ่ม (ไกล − ใกล้)", "color": ""},
                  hover_data={"n_near_cams": True, "n_far_cams": True})
+    fig.update_layout(bargap=.45)
     with st.container(key="panel-stations"):
-        chart(dark(fig, max(320, 34 * len(top) + 80), "ทุกสถานีที่มีกล้องพอเทียบ"))
+        html(panel_head("ทุกสถานีที่มีกล้องพอเทียบ"))
+        chart(dark(fig, max(300, 30 * len(top) + 80)))
 
     keep = [c for c in ["station", "n_near_cams", "n_far_cams", "mean_pct_near", "mean_pct_far", "gap"]
             if c in stn.columns]
