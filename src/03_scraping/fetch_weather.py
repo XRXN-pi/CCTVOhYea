@@ -25,7 +25,7 @@ def main():
   results = [
     pd.DataFrame({
       "camera_id": camera_id,
-      "timestamp": res["hourly"]["time"],
+      "timestamp": pd.Series(res["hourly"]["time"], dtype=pd.DatetimeTZDtype("s", TIMEZONE)),
       "latitude": res["latitude"],
       "longitude": res["longitude"],
       "precipitation": res["hourly"]["precipitation"],
