@@ -1,0 +1,15 @@
+﻿line,daytype,in_scope,n_rain,n_dry,ratio,p_value,interpretable
+ARL,weekday,True,3,2,1.0189096233269335,,False
+ARL,weekend,True,2,0,,,False
+BTS Gold Line,weekday,True,3,2,1.09902289631034,,False
+BTS Gold Line,weekend,True,2,0,,,False
+BTS Green Line,weekday,True,3,2,1.0172346914765182,,False
+BTS Green Line,weekend,True,2,0,,,False
+MRT Blue Line,weekday,True,3,2,0.978193927031191,,False
+MRT Blue Line,weekend,True,2,0,,,False
+MRT Pink Line,weekday,True,3,2,1.0410172237013295,,False
+MRT Pink Line,weekend,True,2,0,,,False
+MRT Purple Line,weekday,True,3,2,0.9915684681023974,,False
+MRT Purple Line,weekend,True,2,0,,,False
+MRT Yellow Line,weekday,True,3,2,1.0139554113793214,,False
+MRT Yellow Line,weekend,True,2,0,,,False

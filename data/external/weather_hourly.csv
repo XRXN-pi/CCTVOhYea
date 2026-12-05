@@ -1,4 +1,4 @@
-camera_id,timestamp,latitude,longitude,precipitation
+camera_id,timestamp,lat,lon,precipitation
 915,2026-08-25 00:00:00+07:00,13.743409,100.495865,0.0
 915,2026-08-25 01:00:00+07:00,13.743409,100.495865,0.0
 915,2026-08-25 02:00:00+07:00,13.743409,100.495865,0.0

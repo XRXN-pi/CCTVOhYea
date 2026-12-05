@@ -1,8 +1,9 @@
+from pathlib import Path
 import pandas as pd
 from .fetch import *
 
-OUT = "data/external/weather_hourly.csv"
-CAM_INFO = "data/interim/camera_locations.csv"
+OUT = Path("data/external/weather_hourly.csv")
+CAM_INFO = Path("data/interim/camera_locations.csv")
 BASE_URL = "https://archive-api.open-meteo.com/v1/archive"
 
 TIMEZONE = "Asia/Bangkok"
@@ -26,8 +27,8 @@ def main():
     pd.DataFrame({
       "camera_id": camera_id,
       "timestamp": pd.Series(res["hourly"]["time"], dtype=pd.DatetimeTZDtype("s", TIMEZONE)),
-      "latitude": res["latitude"],
-      "longitude": res["longitude"],
+      "lat": res["latitude"],
+      "lon": res["longitude"],
       "precipitation": res["hourly"]["precipitation"],
     })
     for res, camera_id

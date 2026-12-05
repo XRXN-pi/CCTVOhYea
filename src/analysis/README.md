@@ -1,4 +1,4 @@
-# Step05 — Analysis (เจ้าของ: E)
+# Analysis (เจ้าของ: E)
 
 วิเคราะห์ว่าตอนฝนตก ถนนใกล้สถานีรถไฟฟ้ามีรถเพิ่มน้อยกว่าถนนไกลสถานีหรือไม่
 
@@ -13,16 +13,11 @@
 `ridership_check.csv`, `results_numbers.json` + `docs/results_auto.md`
 
 **คำสั่ง** (รันจากรากโปรเจกต์)
-```bash
-# Linux/Mac
-PYTHONPATH=src python src/05_analysis/analysis.py
-# Windows PowerShell
-$env:PYTHONPATH="src"; python src/05_analysis/analysis.py
-
-python src/05_analysis/analysis.py --quick       # ตอนพัฒนา: bootstrap 1000, sensitivity ย่อ
-python src/05_analysis/test_synthetic.py         # ตรวจความถูกต้องของโค้ด (ต้องผ่านก่อนใช้จริง)
-python src/05_analysis/make_fake_inputs.py   # สร้างอินพุตปลอม ตอนรอข้อมูลจาก A/C/D
-python src/05_analysis/make_figures.py           # รูปสำหรับสไลด์ 9 และ 11
+```powershell
+python -m src.analysis.analysis            # วิเคราะห์ (ใส่ --quick ตอนพัฒนา)
+python -m src.analysis.test_synthetic      # ตรวจความถูกต้องของโค้ด
+python -m src.analysis.make_figures        # รูปสำหรับสไลด์ 9 และ 11
+python -m src.analysis.make_fake_inputs    # ข้อมูลปลอมสำหรับทดสอบ จะเขียนทับข้อมูลจริง
 ```
 
 **ต้องมี:** `pandas numpy scipy pyyaml pyarrow statsmodels matplotlib`

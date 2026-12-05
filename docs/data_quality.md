@@ -11,7 +11,7 @@
 หลังจากนั้นมี `.jpg` 61,319 รูป
 ตรงกับคอลัมน์ `image_count` ใน `cctv_info.csv` ครบทุกกล้อง (100/100)
 
-## การ cleaning ในโค้ด (`src/01_index_images.py`)
+## การ cleaning ในโค้ด (`src/index_images.py`)
 
 สคริปต์อ่านรูปอย่างเดียว ไม่แก้หรือลบไฟล์ต้นฉบับ รูปที่ถูกตัดคือรูปที่ไม่ถูกใส่ใน `data/interim/images_index.csv`
 
@@ -49,4 +49,4 @@
 
 ## การ join
 
-(เติมหลังรัน `src/04_clean_join.py` กับข้อมูลเต็ม)
+(เติมหลังรัน `src/clean_join.py` กับข้อมูลเต็ม)
