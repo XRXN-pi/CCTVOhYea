@@ -22,7 +22,7 @@ NA = "N/A"
 BLUE, RED, GREY, INK = "#2b6cb0", "#c0392b", "#a0a4ab", "#1f2933"
 GROUP_COLORS = {"ใกล้สถานี": BLUE, "ไกลสถานี": RED}
 LEVEL_NAME = {1: "hod+daytype", 2: "hod เท่านั้น", 3: "มัธยฐานแห้งทั้งกล้อง", 0: "ข้อมูลไม่พอ"}
-FONT = "IBM Plex Sans Thai, sans-serif"
+FONT = "Bai Jamjuree, sans-serif"
 
 # file -> (who sends it, what it is for)
 FILES = {
@@ -44,8 +44,8 @@ st.set_page_config(page_title="ฝนตกแล้ว คนหันไปร
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap');
-html, body, [class*="css"], .stMarkdown, .stText, button, input, label { font-family: 'IBM Plex Sans Thai', sans-serif; }
+@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap');
+.stApp, .stApp *:not(code):not(pre):not([data-testid="stIconMaterial"]):not([class*="material"]) { font-family: 'Bai Jamjuree', sans-serif !important; }
 .block-container { padding-top: 3.5rem; max-width: 1280px; }
 h1, h2, h3 { letter-spacing: -0.01em; }
 .hero-kicker { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
