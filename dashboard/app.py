@@ -45,7 +45,7 @@ st.set_page_config(page_title="ฝนตกแล้ว คนหันไปร
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap');
-html, body, [class*="css"], .stMarkdown, .stText, button, input, label { font-family: 'Bai Jamjuree', sans-serif; }
+.stApp, .stApp *:not(code):not(pre):not([data-testid="stIconMaterial"]):not([class*="material"]) { font-family: 'Bai Jamjuree', sans-serif !important; }
 .block-container { padding-top: 3.5rem; max-width: 1280px; }
 h1, h2, h3 { letter-spacing: -0.01em; }
 .hero-kicker { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
