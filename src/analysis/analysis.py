@@ -17,8 +17,8 @@
   docs/results_auto.md                    ตัวเลขที่กรอกอัตโนมัติ (ห้ามแก้มือ)
 
 รันจากรากโปรเจกต์:
-  python src/05_analysis/analysis.py
-  python src/05_analysis/analysis.py --quick     # bootstrap 1000, sensitivity ย่อ (ตอนพัฒนา)
+  python -m src.analysis.analysis
+  python -m src.analysis.analysis --quick     # bootstrap 1000, sensitivity ย่อ (ตอนพัฒนา)
 """
 
 from __future__ import annotations
@@ -295,7 +295,7 @@ def write_results_auto(res: dict, path: Path):
     lines = [
         "# ตัวเลขผลการวิเคราะห์ (สร้างอัตโนมัติ — ห้ามแก้ด้วยมือ)",
         "",
-        f"สร้างจาก `src/05_analysis/analysis.py` เมื่อ {res['generated_at']}",
+        f"สร้างจาก `src/analysis/analysis.py` เมื่อ {res['generated_at']}",
         "",
         "ทุกตัวเลขในสไลด์ วิดีโอ และ dashboard ต้องมาจากไฟล์นี้",
         "",
@@ -394,7 +394,7 @@ def main():
     if not ch_file.exists() or not meta_file.exists():
         sys.exit(f"ไม่พบ {ch_file} หรือ {meta_file}\n"
                  f"ถ้า A ยังไม่ส่งข้อมูล ให้สร้างข้อมูลจำลองก่อน:\n"
-                 f"  python src/05_analysis/make_fake_inputs.py")
+                 f"  python -m src.analysis.make_fake_inputs")
 
     print("== โหลดข้อมูล ==")
     cam_hour_raw = pd.read_parquet(ch_file)

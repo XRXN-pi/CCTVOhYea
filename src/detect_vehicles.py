@@ -10,7 +10,7 @@ BATCH = 16
 IMG_SIZE = 640
 
 def main():
-    print("======== B ========")
+    print("======== detect vehicles ========")
     index = pd.read_csv("data/interim/images_index.csv", dtype={"camera_id": str})
     has_rows = OUT.exists() and OUT.stat().st_size > 0
     done = set(pd.read_csv(OUT, usecols=["path"])["path"]) if has_rows else set()

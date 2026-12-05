@@ -6,7 +6,7 @@ from . import fetch_ridership
 from . import fetch_weather
 
 def main():
-  print("======== C ========")
+  print("======== scraping ========")
   load_cameras.main()
   scrape_stations.main()
   fetch_osm.main()

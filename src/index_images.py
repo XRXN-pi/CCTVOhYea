@@ -93,7 +93,7 @@ def clean(df: pd.DataFrame):
 
 
 def main():
-    print("======== A ========")
+    print("======== index images ========")
     root = Path(CFG["images_root"])
     df, skipped = build_index(root)
     name_mismatch = int((~df["name_prefix_ok"]).sum())

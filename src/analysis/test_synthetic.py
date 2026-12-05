@@ -9,20 +9,16 @@
   2. Δ ของ summarize() > 0 และ CI ไม่คร่อม 0
   3. placebo: ข้อมูลที่ไม่มีผลจริง ต้องได้ CI ที่คร่อม 0 (ไม่ใช่ว่าโค้ดเจอผลตลอด)
 
-รัน:  python src/05_analysis/test_synthetic.py
+รัน:  python -m src.analysis.test_synthetic
 """
 from __future__ import annotations
 
 import sys
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-# โฟลเดอร์ 05_analysis ขึ้นต้นด้วยตัวเลข import เป็นแพ็กเกจไม่ได้
-# จึงใส่โฟลเดอร์นี้เข้า sys.path แล้ว import จากไฟล์ตรงๆ
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analysis import apply_thresholds, pct_table, summarize  # noqa: E402
+from .analysis import apply_thresholds, pct_table, summarize  # noqa: E402
 
 # Windows console เป็น cp1252 ทำให้ print ภาษาไทยพัง ต้องบังคับ UTF-8 ก่อน
 try:

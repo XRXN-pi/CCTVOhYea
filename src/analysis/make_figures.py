@@ -1,6 +1,6 @@
 """สร้างรูปสำหรับสไลด์ 9 (box plot ผลหลัก) และ 11 (forest plot sensitivity)
 
-รัน:  python src/05_analysis/make_figures.py
+รัน:  python -m src.analysis.make_figures
 เอาต์พุต: docs/screenshots/fig_main_box.png, fig_sensitivity.png, fig_dist_scatter.png
 """
 from __future__ import annotations

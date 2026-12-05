@@ -12,7 +12,7 @@ def to_bkk(s):
     return pd.to_datetime(s, utc=True).dt.tz_convert("Asia/Bangkok")
 
 def main():
-    print("======== D ========")
+    print("======== clean + join ========")
     # ---- โหลดข้อมูล ----
     img = pd.read_csv("data/interim/images_index.csv", dtype={"camera_id": str})
     img["ts"] = to_bkk(img["ts"])
@@ -22,10 +22,14 @@ def main():
     img["car_total"] = img["car"] + img["bus"] + img["truck"]
     img["hour"] = img["ts"].dt.floor("h")
 
-    weather = pd.read_csv("data/external/weather_hourly.csv")
-    weather["hour"] = to_bkk(weather["hour"])
+    # ฝนรายกล้องรายชั่วโมง
+    weather = pd.read_csv("data/external/weather_hourly.csv", dtype={"camera_id": str})
+    weather["hour"] = to_bkk(weather["timestamp"])
+    weather = weather.rename(columns={"precipitation": "precip_mm"})[["camera_id", "hour", "precip_mm"]]
     cam_meta = pd.read_csv(P / "cam_meta.csv", dtype={"camera_id": str})
-    rid = pd.read_csv("data/external/ridership.csv", parse_dates=["date"])
+    rid = pd.read_csv("data/external/ridership.csv", parse_dates=["Date"]).rename(
+        columns={"Date": "date", "Organization": "line", "Number_Passenger": "passengers"})
+    rid = rid.dropna(subset=["passengers"])
     rid = rid[~rid["line"].isin(cfg["ridership_exclude"])]
     rid = rid[rid["date"].between(cfg["weather_start"], cfg["weather_end"])]   # เฉพาะช่วงที่มีข้อมูลฝน
 
@@ -36,16 +40,14 @@ def main():
                         n_images=("path", "size")))
     n_before = len(cam_hour)
     # ต้องคำนวณชั่วโมงก่อนหน้าจากตารางฝนที่ต่อเนื่อง (รูปมีแค่ 06–21 น.)
-    weather = weather.sort_values("hour")
-    weather["precip_prev"] = weather["precip_mm"].shift(1)
-    cam_hour = cam_hour.merge(weather, on="hour", how="inner")  # ตัดชั่วโมงที่ไม่มีข้อมูลฝน
+    weather = weather.sort_values(["camera_id", "hour"])
+    weather["precip_prev"] = weather.groupby("camera_id")["precip_mm"].shift(1)
+    cam_hour = cam_hour.merge(weather, on=["camera_id", "hour"], how="inner")  # ตัดชั่วโมงที่ไม่มีข้อมูลฝน
     n_no_weather = n_before - len(cam_hour)
     thr_rain = cfg["rain_mm_per_h"]
     cam_hour = cam_hour.sort_values(["camera_id", "hour"])
     cam_hour["is_rain"] = (cam_hour["precip_mm"] >= thr_rain).astype(int)
-    # is_dry ใช้ "ต่ำกว่าเกณฑ์" ไม่ใช่ "เท่ากับ 0" ให้ตรงกับ src/05_analysis/analysis.py
-    # ที่เกณฑ์ 0.5 มม. ถ้าใช้ == 0 จะเหลือชั่วโมงแห้งแค่ 20 ชม. และไม่มีชั่วโมงแห้งเลย
-    # ที่ hod 14, 15, 16, 18 ทำให้จับคู่ hod ไม่ได้ ส่วน < เกณฑ์ ได้ 58 ชม. ครบ hod 06-20
+    # แห้ง = ต่ำกว่าเกณฑ์ทั้งชั่วโมงนี้และชั่วโมงก่อนหน้า (ตรงกับ src/analysis/analysis.py)
     cam_hour["is_dry"] = ((cam_hour["precip_mm"] < thr_rain) &
                         (cam_hour["precip_prev"].fillna(0) < thr_rain)).astype(int)
     cam_hour["hod"] = cam_hour["hour"].dt.hour
@@ -62,7 +64,8 @@ def main():
     cam_hour.to_parquet(P / "camera_hour.parquet", index=False)
 
     # ---- daily_ridership ----
-    wl = weather.copy()
+    # ผู้โดยสารเป็นตัวเลขทั้งเมือง จึงใช้ฝนเฉลี่ยของทุกกล้องในแต่ละชั่วโมง
+    wl = weather.groupby("hour", as_index=False)["precip_mm"].mean()
     wl["date"] = wl["hour"].dt.tz_localize(None).dt.normalize()   # วันที่ล้วน
     wl["h"] = wl["hour"].dt.hour
     per_day = (wl[wl["h"].between(7, 20)]

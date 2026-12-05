@@ -6,7 +6,7 @@
 !! ผลที่ได้จากข้อมูลนี้ห้ามเอาไปใส่สไลด์หรือวิดีโอ !!
    ทุกไฟล์ที่สร้างจะมีคอลัมน์/ไฟล์กำกับว่าเป็นของปลอม
 
-รัน:  python src/05_analysis/make_fake_inputs.py
+รัน:  python -m src.analysis.make_fake_inputs
 """
 from __future__ import annotations
 
@@ -149,7 +149,7 @@ def main():
     pd.DataFrame(dr).to_parquet(P / "daily_ridership.parquet", index=False)
 
     (P / "_FAKE_DATA_DO_NOT_SUBMIT.txt").write_text(
-        "ไฟล์ใน data/processed/ ชุดนี้สร้างจาก src/05_analysis/make_fake_inputs.py\n"
+        "ไฟล์ใน data/processed/ ชุดนี้สร้างจาก src/analysis/make_fake_inputs.py\n"
         "เป็นข้อมูลปลอมสำหรับทดสอบ pipeline เท่านั้น ห้ามเอาตัวเลขไปใส่สไลด์หรือวิดีโอ\n"
         "ลบไฟล์นี้เมื่อแทนด้วยข้อมูลจริงจาก A แล้ว\n", encoding="utf-8")
 
