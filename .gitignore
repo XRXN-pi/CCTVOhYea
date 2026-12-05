@@ -3,3 +3,4 @@ data/interim/
 *.pt
 .venv/
 __pycache__/
+docs/todo.md
