@@ -36,11 +36,7 @@ plt.rcParams.update({"figure.dpi": 150, "axes.grid": True, "grid.alpha": 0.25,
                      "axes.spines.top": False, "axes.spines.right": False})
 
 P = Path("data/processed")
-OUT = Path("docs/screenshots"); OUT.mkdir(parents=True, exist_ok=True)
-res = json.loads((P / "results_numbers.json").read_text(encoding="utf-8"))
-cut = res["constants"]["near_cut_m"]
-m = res["main"]
-
+OUT = Path("docs/screenshots")
 
 def fig_box():
     cam = pd.read_parquet(P / "camera_summary.parquet").dropna(subset=["pct"])
@@ -108,8 +104,15 @@ def fig_scatter():
     fig.tight_layout(); fig.savefig(OUT / "fig_dist_scatter.png"); plt.close(fig)
     print("  fig_dist_scatter.png")
 
+def main():
+    global res, cut, m
+    res = json.loads((P / "results_numbers.json").read_text(encoding="utf-8"))
+    cut = res["constants"]["near_cut_m"]
+    m = res["main"]
 
-if __name__ == "__main__":
     print("สร้างรูปใน docs/screenshots/")
     fig_box(); fig_sens(); fig_scatter()
     print("เสร็จ — ถ้าตัวหนังสือไทยเป็นสี่เหลี่ยม ให้ติดตั้งฟอนต์ Sarabun แล้วรันซ้ำ")
+
+if __name__ == "__main__":
+    main()

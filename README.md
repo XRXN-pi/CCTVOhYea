@@ -59,15 +59,7 @@ $env:PYTHONPATH="src"
 รันตามลำดับ
 
 ```powershell
-python src/01_index_images.py
-python src/03_scraping/build_camera_locations.py
-python src/02_detect_vehicles.py
-python src/03_scraping/scrape_osm.py
-python src/03_scraping/scrape_weather.py
-python src/03_scraping/scrape_ridership.py
-python src/03_scraping/build_cam_meta.py
-python src/04_clean_join.py
-python src/05_analysis/analysis.py
+python -m src
 streamlit run dashboard/app.py
 ```
 
