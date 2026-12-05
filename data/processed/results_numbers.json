@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05 23:29",
+  "generated_at": "2026-12-06 01:36",
   "constants": {
     "rain_mm_per_h": 0.5,
     "near_cut_m": 500,
@@ -47,8 +47,8 @@
   },
   "verdict": "ยังไม่พบหลักฐานที่ชัดเจน (CI คร่อม 0)",
   "regression": {
-    "coef": 0.008822972910467812,
-    "p_value": 0.3771922534279708,
+    "coef": 0.008822972910468619,
+    "p_value": 0.37719225342792495,
     "n_obs": 8811,
     "n_cameras": 100
   },
@@ -208,5 +208,61 @@
     "n_ci_excludes_zero": 0,
     "key_row_matches_main": true
   },
-  "station_top": null
+  "station_top": [
+    {
+      "station": "Victory Monument (N3)",
+      "lat": 13.7627444,
+      "lon": 100.5370861,
+      "n_near_cams": 2,
+      "n_far_cams": 6,
+      "mean_pct_near": 0.9433962264150941,
+      "mean_pct_far": 15.085470085470087,
+      "gap": 14.142073859054992,
+      "min_cams_rule": 2
+    },
+    {
+      "station": "Charoen Nakhon (G2)",
+      "lat": 13.7265,
+      "lon": 100.509,
+      "n_near_cams": 2,
+      "n_far_cams": 5,
+      "mean_pct_near": -1.5151515151515138,
+      "mean_pct_far": 8.780952380952382,
+      "gap": 10.296103896103896,
+      "min_cams_rule": 2
+    },
+    {
+      "station": "Talat Phlu (S10)",
+      "lat": 13.7141722,
+      "lon": 100.4766972,
+      "n_near_cams": 2,
+      "n_far_cams": 4,
+      "mean_pct_near": -12.860757121439278,
+      "mean_pct_far": -4.748572683355293,
+      "gap": 8.112184438083986,
+      "min_cams_rule": 2
+    },
+    {
+      "station": "Sutthisan (BL17)",
+      "lat": 13.79,
+      "lon": 100.574,
+      "n_near_cams": 3,
+      "n_far_cams": 6,
+      "mean_pct_near": -6.516290726817046,
+      "mean_pct_far": -0.8745822890559732,
+      "gap": 5.641708437761073,
+      "min_cams_rule": 2
+    },
+    {
+      "station": "Thailand Cultural Centre (BL19)",
+      "lat": 13.7661,
+      "lon": 100.57,
+      "n_near_cams": 2,
+      "n_far_cams": 5,
+      "mean_pct_near": -0.9615384615384609,
+      "mean_pct_far": 2.1052631578947345,
+      "gap": 3.0668016194331953,
+      "min_cams_rule": 2
+    }
+  ]
 }

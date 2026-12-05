@@ -6,7 +6,8 @@
   data/processed/camera_hour.parquet      (จาก A)
   data/processed/cam_meta.csv             (จาก D)
   data/processed/daily_ridership.parquet  (จาก A)
-  data/external/osm_stations.json         (จาก D)
+  data/external/stations.csv              (จาก D — code, route, station, lat, lon)
+    หรือ data/external/osm_stations.json  (รูปแบบเดิมตามแผน 04 ยังรองรับอยู่)
 
 เอาต์พุต
   data/processed/camera_summary.parquet
@@ -78,7 +79,7 @@ def apply_thresholds(df: pd.DataFrame, rain_mm: float, sat_pct: float) -> pd.Dat
     ตรงกับผลหลักเสมอ (ถ้าเขียนแยกกันจะเพี้ยนได้ง่าย)
 
     ฝนตก  = precip_mm >= rain_mm
-    แห้ง   = ไม่มีฝนทั้งชั่วโมงนี้และชั่วโมงก่อนหน้า
+    แห้ง   = precip_mm < rain_mm ทั้งชั่วโมงนี้และชั่วโมงก่อนหน้า (ไม่ใช่ "เท่ากับ 0")
     ติดเต็ม = cars >= เปอร์เซ็นไทล์ sat_pct ของกล้องนั้น
     """
     d = df.copy()
@@ -249,17 +250,48 @@ def run_sensitivity(cam_hour_raw, cam_meta, cfg, P: Path, boot_n: int, quick: bo
     return sens
 
 
-def run_station_insight(cam: pd.DataFrame, cfg, P: Path, stations_path: Path):
-    if not stations_path.exists():
-        print("  [ข้าม] ยังไม่มี osm_stations.json")
+def load_stations(ext: Path):
+    """อ่านตำแหน่งสถานี คืน (DataFrame[name, lat, lon], ชื่อไฟล์ที่ใช้) หรือ (None, None)
+
+    รองรับ 2 รูปแบบ เพราะ D ส่ง stations.csv (ดึงจาก Wikipedia) ไม่ใช่
+    osm_stations.json ตามที่แผน 04 เขียนไว้เดิม
+      - stations.csv      : code, route, station, lat, lon, color
+      - osm_stations.json : รูปแบบ Overpass (tags.name)
+    ชื่อสถานีใน stations.csv ซ้ำกันข้ามสาย จึงต่อรหัสสถานีท้ายชื่อให้แยกออกจากกัน
+    """
+    csv_f, json_f = ext / "stations.csv", ext / "osm_stations.json"
+    if csv_f.exists():
+        st = pd.read_csv(csv_f)
+        n_all = len(st)
+        st = st.dropna(subset=["lat", "lon"])
+        if n_all - len(st):
+            print(f"  [เตือน] stations.csv ไม่มีพิกัด {n_all - len(st)} สถานี ตัดออก")
+        name = st["station"].astype(str)
+        if "code" in st.columns:
+            name = name + " (" + st["code"].astype(str) + ")"
+        return pd.DataFrame({"name": name.values,
+                             "lat": st["lat"].astype(float).values,
+                             "lon": st["lon"].astype(float).values}), csv_f.name
+    if json_f.exists():
+        raw = json.load(open(json_f, encoding="utf-8"))
+        st = pd.DataFrame(raw)
+        if st.empty:
+            return None, None
+        name = st.get("tags", pd.Series([{}] * len(st))).apply(
+            lambda t: (t or {}).get("name", "ไม่ระบุชื่อ"))
+        return pd.DataFrame({"name": name.values,
+                             "lat": st["lat"].astype(float).values,
+                             "lon": st["lon"].astype(float).values}), json_f.name
+    return None, None
+
+
+def run_station_insight(cam: pd.DataFrame, cfg, P: Path, ext: Path):
+    stations, src_name = load_stations(ext)
+    if stations is None or stations.empty:
+        print(f"  [ข้าม] ยังไม่มีไฟล์สถานี ({ext / 'stations.csv'} "
+              f"หรือ {ext / 'osm_stations.json'})")
         return None
-    raw = json.load(open(stations_path, encoding="utf-8"))
-    stations = pd.DataFrame(raw)
-    if stations.empty:
-        print("  [ข้าม] osm_stations.json ว่าง")
-        return None
-    stations["name"] = stations.get("tags", pd.Series([{}] * len(stations))).apply(
-        lambda t: (t or {}).get("name", "ไม่ระบุชื่อ"))
+    print(f"  ใช้ตำแหน่งสถานีจาก {src_name} ({len(stations)} สถานี)")
     valid = cam[cam["pct"].notna()]
     for min_cams in (2, 1):          # ถ้าเกณฑ์ 2 กล้องได้ตารางว่าง ค่อยลดเป็น 1 แล้วบันทึกไว้
         rows = []
@@ -286,6 +318,31 @@ def run_station_insight(cam: pd.DataFrame, cfg, P: Path, stations_path: Path):
 
 
 # ---------------------------------------------------------------- report
+def _ridership_note(res: dict) -> str:
+    """ข้อความกำกับหัวข้อผู้โดยสาร สร้างจากจำนวนวันจริง ไม่ hardcode
+
+    เดิมเขียนตายตัวว่า "ข้อมูลมีแค่ 7 วัน" ซึ่งจริงตอนที่ยังไม่มีไฟล์ผู้โดยสาร
+    ครบช่วง พอได้ข้อมูล พ.ค.-ต.ค. แล้วข้อความนั้นขัดกับตารางใต้มันเอง
+    """
+    rows = res.get("ridership_rows") or []
+    if not rows:
+        return "- ยังไม่มีข้อมูลผู้โดยสาร"
+    n_ok = sum(1 for r in rows if r.get("interpretable"))
+    # นับจำนวนวันของสายเดียว โดยรวมทุก daytype เข้าด้วยกัน
+    # (ถ้าใช้ max ต่อแถวจะได้แค่ weekday ไม่รวม weekend)
+    per_line = {}
+    for r in rows:
+        a, b = per_line.get(r["line"], (0, 0))
+        per_line[r["line"]] = (a + r["n_rain"], b + r["n_dry"])
+    rain, dry = max(per_line.values(), key=sum)
+    days = rain + dry
+    if n_ok == 0:
+        return (f"⚠️ เทียบได้ {days} วัน (วันฝน {rain}) น้อยเกินกว่าจะทดสอบนัยสำคัญ "
+                "รายงานเป็นค่าสังเกต ห้ามอ้าง p-value")
+    return (f"เทียบรายวัน {days} วัน (วันฝน {rain}) **คนละช่วงกับภาพ CCTV** "
+            f"ซึ่งมีแค่ 7 วัน · ตีความเชิงสถิติได้ {n_ok} จาก {len(rows)} แถว")
+
+
 def write_results_auto(res: dict, path: Path):
     def f(x, nd=2):
         return "—" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:,.{nd}f}"
@@ -303,7 +360,8 @@ def write_results_auto(res: dict, path: Path):
         "",
         "| นิยาม | ค่า |", "| --- | --- |",
         f"| ฝนตก | precipitation ≥ {c['rain_mm_per_h']} มม./ชม. |",
-        "| แห้ง | ไม่มีฝนทั้งชั่วโมงนี้และชั่วโมงก่อนหน้า |",
+        f"| แห้ง | ฝน < {c['rain_mm_per_h']} มม./ชม. ทั้งชั่วโมงนี้และชั่วโมงก่อนหน้า "
+        f"(ไม่ใช่ \"เท่ากับ 0\") |",
         f"| ใกล้สถานี | ระยะถึงสถานีใกล้สุด ≤ {c['near_cut_m']} ม. |",
         f"| ถนนติดเต็ม | รถในชั่วโมงนั้น ≥ P{c['saturation_pct']} ของกล้องนั้น |",
         f"| จับคู่ขั้นต่ำ | {c['min_rain_matches']} ชั่วโมงฝน |",
@@ -344,7 +402,7 @@ def write_results_auto(res: dict, path: Path):
               "ตัดออกจากผลหลักตามที่ประกาศไว้ก่อนเห็นผล: "
               + ", ".join(res.get("ridership_excluded", [])) +
               " (สถานีสองสายนี้ไม่อยู่ในชุด subway/light_rail ที่ใช้วัดระยะกล้อง)",
-              "⚠️ ข้อมูลมีแค่ 7 วัน รายงานเป็นค่าสังเกต ห้ามอ้าง p-value", ""]
+              _ridership_note(res), ""]
     if res.get("ridership_rows"):
         lines += ["| สาย | ประเภทวัน | วันฝน | วันแห้ง | อัตราส่วน ฝน/แห้ง | p |",
                   "| --- | --- | --- | --- | --- | --- |"]
@@ -449,7 +507,7 @@ def main():
     if not key_ok:
         print("  !! ไม่ตรง = มีบั๊ก ให้แก้ก่อนทำอย่างอื่น (ดูข้อ 'ถ้าเจอปัญหา' ในไฟล์ 05)")
     print("== Station insight ==")
-    st = run_station_insight(cam, cfg, P, Path("data/external/osm_stations.json"))
+    st = run_station_insight(cam, cfg, P, Path("data/external"))
 
     valid_pct = cam["pct"].dropna()
     res = {
