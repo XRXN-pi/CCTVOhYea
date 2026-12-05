@@ -333,7 +333,7 @@ def load_rail():
     f = Path("data/external/stations.csv")
     if not f.exists():
         return None
-    r = pd.read_csv(f).dropna(subset=["latitude", "longitude"])
+    r = pd.read_csv(f).rename(columns={"lat": "latitude", "lon": "longitude"}).dropna(subset=["latitude", "longitude"])
     return r.drop_duplicates(["route", "station"])
 
 
