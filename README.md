@@ -2,7 +2,7 @@
 ## Data Info
 
 - ภาพ CCTV กรุงเทพฯ 100 กล้อง ใช้เฉพาะไฟล์ `.jpg` 61,319 รูป (ลบ `.png` ออกก่อนเข้า pipeline)
-- ตัดรูปเปล่า 504 รูป เหลือใช้ 60,815 รูป ดูรายละเอียดใน [docs/data_quality.md](docs/data_quality.md)
+- ตัดรูปเปล่า 504 รูป และรูปซ้ำ 585 รูป เหลือใช้ 60,230 รูป ดูรายละเอียดใน [docs/data_quality.md](docs/data_quality.md)
 - ข้อมูลเพิ่มเติม: OpenStreetMap (สถานีและประเภทถนน), Open-Meteo (ฝนรายชั่วโมง), กรมการขนส่งทางราง (ผู้โดยสารรายวัน)
 
 ## Project Structure

@@ -37,20 +37,23 @@ def list_images(root: Path):
 
 
 def file_stats(p: Path):
-    """อ่านไฟล์ครั้งเดียว คืน md5, ความสว่าง, std ของพิกเซล และขนาดไฟล์"""
+    """อ่านไฟล์ครั้งเดียว คืน md5 ของไฟล์, md5 ของพิกเซล, ความสว่าง, std ของพิกเซล และขนาดไฟล์"""
     data = p.read_bytes()
     md5 = hashlib.md5(data).hexdigest()
-    img = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_REDUCED_GRAYSCALE_4)
+    buf = np.frombuffer(data, dtype=np.uint8)
+    full = cv2.imdecode(buf, cv2.IMREAD_COLOR)
+    px_md5 = "" if full is None else hashlib.md5(str(full.shape).encode() + full.tobytes()).hexdigest()
+    img = cv2.imdecode(buf, cv2.IMREAD_REDUCED_GRAYSCALE_4)
     brightness = float(img.mean()) if img is not None else np.nan
     pixel_std = float(img.std()) if img is not None else np.nan
-    return md5, brightness, pixel_std, len(data)
+    return md5, px_md5, brightness, pixel_std, len(data)
 
 
 def build_index(root: Path):
     files, skipped = list_images(root)
     rows = []
     for i, p in enumerate(files, 1):
-        md5, brightness, pixel_std, size = file_stats(p)
+        md5, px_md5, brightness, pixel_std, size = file_stats(p)
         cam = p.relative_to(root).parts[0]
         rows.append({
             "path": p.as_posix(),
@@ -60,6 +63,7 @@ def build_index(root: Path):
             "pixel_std": pixel_std,
             "size": size,
             "md5": md5,
+            "px_md5": px_md5,
             "name_prefix_ok": p.name.split("_", 1)[0] == cam,
         })
         if i % 5000 == 0:
@@ -70,15 +74,17 @@ def build_index(root: Path):
 def clean(df: pd.DataFrame):
     stats = {"raw": len(df)}
     n = len(df)
-    df = df.drop_duplicates("md5")
-    stats["dropped_dup"] = n - len(df)
-    n = len(df)
     df = df[df["brightness"].notna()]
     stats["dropped_corrupt"] = n - len(df)
     n = len(df)
     blank = (df["size"] < CFG["blank_max_bytes"]) | (df["pixel_std"] < CFG["blank_max_std"])
     df = df[~blank]
     stats["dropped_blank"] = n - len(df)
+    # รูปซ้ำ = พิกเซลเหมือนกันทุกจุด (เช่นกล้องค้าง) เรียงตามเวลาแล้วเก็บอันแรก
+    n = len(df)
+    df = df.sort_values(["ts", "path"], key=lambda c: c.replace("", None), na_position="last")
+    df = df.drop_duplicates("px_md5")
+    stats["dropped_dup"] = n - len(df)
     n = len(df)
     df = df[df["ts"] != ""]
     stats["dropped_no_ts"] = n - len(df)
