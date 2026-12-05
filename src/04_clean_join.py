@@ -23,7 +23,9 @@ img["hour"] = img["ts"].dt.floor("h")
 weather = pd.read_csv("data/external/weather_hourly.csv")
 weather["hour"] = to_bkk(weather["hour"])
 cam_meta = pd.read_csv(P / "cam_meta.csv", dtype={"camera_id": str})
-rid = pd.read_csv("data/external/ridership.csv", parse_dates=["date"])
+rid = pd.read_csv("data/external/ridership.csv", parse_dates=["Date"])
+rid = rid.rename(columns={"Date": "date", "Organization": "line", "Number_Passenger": "passengers"})
+rid = rid.dropna(subset=["passengers"])
 rid = rid[~rid["line"].isin(cfg["ridership_exclude"])]
 rid = rid[rid["date"].between(cfg["weather_start"], cfg["weather_end"])]   # เฉพาะช่วงที่มีข้อมูลฝน
 
