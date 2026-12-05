@@ -1,7 +1,7 @@
 import re
 import pandas as pd
 from bs4 import BeautifulSoup, Tag
-from fetch import *
+from .fetch import *
 
 OUT = "data/external/stations.csv"
 
@@ -61,7 +61,7 @@ def main():
 
       station_data.append([station_code, route_name, station_name, lat, lon, color])
 
-  df = pd.DataFrame(data=station_data, columns=["code", "route", "station", "latitude", "longitude", "color"])
+  df = pd.DataFrame(data=station_data, columns=["code", "route", "station", "lat", "lon", "color"])
   df.to_csv(OUT, index=False)
 
 def col_idx(tag: Tag):

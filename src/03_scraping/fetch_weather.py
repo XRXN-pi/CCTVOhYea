@@ -1,8 +1,8 @@
 import pandas as pd
-from fetch import *
+from .fetch import *
 
 OUT = "data/external/weather_hourly.csv"
-CAM_INFO = "data/raw/100_cameras/cctv_info.csv"
+CAM_INFO = "data/interim/camera_locations.csv"
 BASE_URL = "https://archive-api.open-meteo.com/v1/archive"
 
 TIMEZONE = "Asia/Bangkok"
@@ -14,11 +14,11 @@ PARAMS = {
 }
 
 def main():
-  camera_coords = pd.read_csv(CAM_INFO, usecols=["camera_id", "latitude", "longitude"])
+  camera_coords = pd.read_csv(CAM_INFO)
 
   weather_hourly = fetch_json(BASE_URL, params={
-    "latitude": camera_coords["latitude"],
-    "longitude": camera_coords["longitude"],
+    "latitude": camera_coords["lat"],
+    "longitude": camera_coords["lon"],
     **PARAMS,
   })
 
