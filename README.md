@@ -8,39 +8,34 @@
 ## Project Structure
 
 ```text
-dsde-topicK-rain-rail/
+CCTVOhYea/
 ├── README.md
 ├── requirements.txt
 ├── config.yaml
-├── Makefile
 ├── run_all.ps1
 ├── data/               raw, interim (ไม่ commit), external, processed
 ├── src/                          สคริปต์ pipeline
 │   ├── 01_index_images.py        ไอริณ
 │   ├── 02_detect_vehicles.py     สุรสิทธิ์
 │   ├── 03_scraping/              สิรวิชญ์
-│   │   ├── build_camera_locations.py
+│   │   ├── all.py                รันทุกสคริปต์ดึงข้อมูล
 │   │   ├── scrape_osm.py
-│   │   ├── scrape_weather.py
-│   │   ├── scrape_ridership.py
+│   │   ├── scrape_stations.py
+│   │   ├── fetch_ridership.py
+│   │   ├── fetch_weather.py
+│   │   ├── fetch.py
 │   │   └── build_cam_meta.py
 │   ├── 04_clean_join.py          ไอริณ
 │   ├── 05_analysis/              ณัชณิชา
-│   │   ├── analysis.py
-│   │   ├── make_figures.py
-│   │   ├── test_synthetic.py
-│   │   └── make_fake_inputs.py
-│   └── geo.py                    สิรวิชญ์ (ใช้ร่วมกัน)
-├── dashboard/                    วัตตะนะ
-│   ├── app.py
-│   └── fake_data.py
-├── notebooks/          สำรวจข้อมูล
+│   └── geo.py                    ใช้ร่วมกัน
+├── dashboard/app.py    วัตตะนะ
+├── colab/              notebook รัน YOLO
 └── docs/               เอกสาร ผลลัพธ์ screenshots
 ```
 
 ## Setup
 
-ใช้ Python 3.11 หรือ 3.12 และรันทุกคำสั่งจากรากโปรเจกต์
+ใช้ Python 3.12 และรันทุกคำสั่งจากรากโปรเจกต์
 
 ```powershell
 pip install -r requirements.txt
@@ -60,11 +55,8 @@ $env:PYTHONPATH="src"
 
 ```powershell
 python src/01_index_images.py
-python src/03_scraping/build_camera_locations.py
 python src/02_detect_vehicles.py
-python src/03_scraping/scrape_osm.py
-python src/03_scraping/scrape_weather.py
-python src/03_scraping/scrape_ridership.py
+python src/03_scraping/all.py
 python src/03_scraping/build_cam_meta.py
 python src/04_clean_join.py
 python src/05_analysis/analysis.py
