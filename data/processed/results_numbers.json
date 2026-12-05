@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 01:36",
+  "generated_at": "2026-12-06 02:00",
   "constants": {
     "rain_mm_per_h": 0.5,
     "near_cut_m": 500,
@@ -60,7 +60,7 @@
       "n_rain": 3,
       "n_dry": 2,
       "ratio": 1.0189096233269335,
-      "p_value": NaN,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -69,8 +69,8 @@
       "in_scope": true,
       "n_rain": 2,
       "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
+      "ratio": null,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -80,7 +80,7 @@
       "n_rain": 3,
       "n_dry": 2,
       "ratio": 1.09902289631034,
-      "p_value": NaN,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -89,8 +89,8 @@
       "in_scope": true,
       "n_rain": 2,
       "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
+      "ratio": null,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -100,7 +100,7 @@
       "n_rain": 3,
       "n_dry": 2,
       "ratio": 1.0172346914765182,
-      "p_value": NaN,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -109,8 +109,8 @@
       "in_scope": true,
       "n_rain": 2,
       "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
+      "ratio": null,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -120,7 +120,7 @@
       "n_rain": 3,
       "n_dry": 2,
       "ratio": 0.978193927031191,
-      "p_value": NaN,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -129,8 +129,8 @@
       "in_scope": true,
       "n_rain": 2,
       "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
+      "ratio": null,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -140,7 +140,7 @@
       "n_rain": 3,
       "n_dry": 2,
       "ratio": 1.0410172237013295,
-      "p_value": NaN,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -149,8 +149,8 @@
       "in_scope": true,
       "n_rain": 2,
       "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
+      "ratio": null,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -160,7 +160,7 @@
       "n_rain": 3,
       "n_dry": 2,
       "ratio": 0.9915684681023974,
-      "p_value": NaN,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -169,8 +169,8 @@
       "in_scope": true,
       "n_rain": 2,
       "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
+      "ratio": null,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -180,7 +180,7 @@
       "n_rain": 3,
       "n_dry": 2,
       "ratio": 1.0139554113793214,
-      "p_value": NaN,
+      "p_value": null,
       "interpretable": false
     },
     {
@@ -189,8 +189,8 @@
       "in_scope": true,
       "n_rain": 2,
       "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
+      "ratio": null,
+      "p_value": null,
       "interpretable": false
     }
   ],

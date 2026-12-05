@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -343,6 +344,18 @@ def _ridership_note(res: dict) -> str:
             f"ซึ่งมีแค่ 7 วัน · ตีความเชิงสถิติได้ {n_ok} จาก {len(rows)} แถว")
 
 
+def _nan_to_none(o):
+    """NaN/Inf ไม่ใช่ JSON ที่ถูกต้องตามมาตรฐาน ตัวอ่านภาษาอื่น (เช่น JSON.parse
+    ของ JavaScript ที่ dashboard ใช้) จะ error แปลงเป็น null ก่อนเขียนเสมอ"""
+    if isinstance(o, dict):
+        return {k: _nan_to_none(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_nan_to_none(v) for v in o]
+    if isinstance(o, float) and (math.isnan(o) or math.isinf(o)):
+        return None
+    return o
+
+
 def write_results_auto(res: dict, path: Path):
     def f(x, nd=2):
         return "—" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:,.{nd}f}"
@@ -544,7 +557,8 @@ def main():
         "station_top": st.head(5).to_dict("records") if st is not None and not st.empty else None,
     }
     (P / "results_numbers.json").write_text(
-        json.dumps(res, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+        json.dumps(_nan_to_none(res), ensure_ascii=False, indent=2,
+                   default=str, allow_nan=False), encoding="utf-8")
     print(f"  เขียน {P / 'results_numbers.json'}")
     Path("docs").mkdir(exist_ok=True)
     write_results_auto(res, Path("docs/results_auto.md"))
