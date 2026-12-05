@@ -110,6 +110,7 @@ def main():
     cut = res["constants"]["near_cut_m"]
     m = res["main"]
 
+    OUT.mkdir(parents=True, exist_ok=True)
     print("สร้างรูปใน docs/screenshots/")
     fig_box(); fig_sens(); fig_scatter()
     print("เสร็จ — ถ้าตัวหนังสือไทยเป็นสี่เหลี่ยม ให้ติดตั้งฟอนต์ Sarabun แล้วรันซ้ำ")
