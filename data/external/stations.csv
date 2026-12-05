@@ -1,0 +1,199 @@
+code,route,station,latitude,longitude,color
+N24,BTS Sukhumvit Line,Khu Khot,13.9324,100.6466,#76b729
+N23,BTS Sukhumvit Line,Yaek Kor Por Aor,13.9249,100.6259,#76b729
+N22,BTS Sukhumvit Line,Royal Thai Air Force Museum,13.918,100.6217,#76b729
+N21,BTS Sukhumvit Line,Bhumibol Adulyadej Hospital,13.9108,100.6174,#76b729
+N20,BTS Sukhumvit Line,Saphan Mai,13.8966,100.6091,#76b729
+N19,BTS Sukhumvit Line,Sai Yud,13.8885,100.6043,#76b729
+N18,BTS Sukhumvit Line,Phahon Yothin 59,13.8825,100.6008,#76b729
+N17,BTS Sukhumvit Line,Wat Phra Sri Mahathat,13.8752,100.5967,#76b729
+N16,BTS Sukhumvit Line,11th Infantry Regiment,13.8677,100.592,#76b729
+N15,BTS Sukhumvit Line,Bang Bua,13.8561,100.5852,#76b729
+N14,BTS Sukhumvit Line,Royal Forest Department,13.8504,100.5819,#76b729
+N13,BTS Sukhumvit Line,Kasetsart University,13.8424,100.5771,#76b729
+N12,BTS Sukhumvit Line,Sena Nikhom,13.8364,100.5736,#76b729
+N11,BTS Sukhumvit Line,Ratchayothin,13.8297,100.5697,#76b729
+N10,BTS Sukhumvit Line,Phahon Yothin 24,13.8243,100.5665,#76b729
+N9,BTS Sukhumvit Line,Ha Yaek Lat Phrao,13.647363,100.596153,#76b729
+N8,BTS Sukhumvit Line,Mo Chit,13.8025833,100.5538333,#76b729
+N7,BTS Sukhumvit Line,Saphan Khwai,13.7938,100.5497306,#76b729
+N5,BTS Sukhumvit Line,Ari,13.7797028,100.5446417,#76b729
+N4,BTS Sukhumvit Line,Sanam Pao,13.7726222,100.5420917,#76b729
+N3,BTS Sukhumvit Line,Victory Monument,13.7627444,100.5370861,#76b729
+N2,BTS Sukhumvit Line,Phaya Thai,13.7569417,100.5338444,#76b729
+N1,BTS Sukhumvit Line,Ratchathewi,13.751875,100.531575,#76b729
+CEN,BTS Sukhumvit Line,Siam,13.7456194,100.5342278,#76b729
+E1,BTS Sukhumvit Line,Chit Lom,13.7441083,100.5430972,#76b729
+E2,BTS Sukhumvit Line,Phloen Chit,13.7430806,100.5490194,#76b729
+E3,BTS Sukhumvit Line,Nana,13.7406028,100.5553972,#76b729
+E4,BTS Sukhumvit Line,Asok,13.7370333,100.5604194,#76b729
+E5,BTS Sukhumvit Line,Phrom Phong,13.7304389,100.5697306,#76b729
+E6,BTS Sukhumvit Line,Thong Lo,13.7242444,100.5785583,#76b729
+E7,BTS Sukhumvit Line,Ekkamai,13.7195583,100.585175,#76b729
+E8,BTS Sukhumvit Line,Phra Khanong,13.7151944,100.5912833,#76b729
+E9,BTS Sukhumvit Line,On Nut,13.7056111,100.6010833,#76b729
+E10,BTS Sukhumvit Line,Bang Chak,13.6969,100.6053,#76b729
+E11,BTS Sukhumvit Line,Punnawithi,13.6889194,100.6092111,#76b729
+E12,BTS Sukhumvit Line,Udom Suk,13.6803167,100.6096583,#76b729
+E13,BTS Sukhumvit Line,Bang Na,13.6682,100.6047,#76b729
+E14,BTS Sukhumvit Line,Bearing,13.6593361,100.60105,#76b729
+E15,BTS Sukhumvit Line,Samrong,13.647363,100.596153,#76b729
+E16,BTS Sukhumvit Line,Pu Chao,13.6374,100.592,#76b729
+E17,BTS Sukhumvit Line,Chang Erawan,13.6216,100.5901,#76b729
+E18,BTS Sukhumvit Line,Royal Thai Naval Academy,13.6086,100.5948,#76b729
+E19,BTS Sukhumvit Line,Pak Nam,13.6022,100.5971,#76b729
+E20,BTS Sukhumvit Line,Srinagarindra,13.5922,100.6089,#76b729
+E21,BTS Sukhumvit Line,Phraek Sa,13.5844,100.6079,#76b729
+E22,BTS Sukhumvit Line,Sai Luat,13.5775,100.60528,#76b729
+E23,BTS Sukhumvit Line,Kheha,13.5677,100.6077,#76b729
+W1,BTS Silom Line,National Stadium,13.7465139,100.5291083,#02817d
+CEN,BTS Silom Line,Siam,13.7456194,100.5342278,#02817d
+S1,BTS Silom Line,Ratchadamri,13.7391917,100.5394083,#02817d
+S2,BTS Silom Line,Sala Daeng,13.7285083,100.5341333,#02817d
+S3,BTS Silom Line,Chong Nonsi,13.7237861,100.5294444,#02817d
+S4,BTS Silom Line,Saint Louis,13.7209,100.5268,#02817d
+S5,BTS Silom Line,Surasak,13.7193,100.5214,#02817d
+S6,BTS Silom Line,Saphan Taksin,13.718775,100.5141056,#02817d
+S7,BTS Silom Line,Krung Thon Buri,13.72083,100.50278,#02817d
+S8,BTS Silom Line,Wongwian Yai,13.72111,100.49528,#02817d
+S9,BTS Silom Line,Pho Nimit,13.719167,100.485917,#02817d
+S10,BTS Silom Line,Talat Phlu,13.7141722,100.4766972,#02817d
+S11,BTS Silom Line,Wutthakat,13.7123,100.471,#02817d
+S12,BTS Silom Line,Bang Wa,13.720625,100.4578694,#02817d
+G1,Gold Line,Krung Thon Buri,13.72083,100.50278,#d4af37
+G2,Gold Line,Charoen Nakhon,13.7265,100.509,#d4af37
+G3,Gold Line,Khlong San,13.7304,100.5076,#d4af37
+BL01,MRT Blue Line,Tha Phra,13.72938,100.47421,#1964b7
+BL02,MRT Blue Line,Charan 13,13.740196,100.470682,#1964b7
+BL03,MRT Blue Line,Fai Chai,13.7557,100.4693,#1964b7
+BL04,MRT Blue Line,Bang Khun Non,13.7633,100.4732,#1964b7
+BL05,MRT Blue Line,Bang Yi Khan,13.777305,100.485226,#1964b7
+BL06,MRT Blue Line,Sirindhorn,13.783797,100.493356,#1964b7
+BL07,MRT Blue Line,Bang Phlat,13.7925,100.5049,#1964b7
+BL08,MRT Blue Line,Bang O,13.7989,100.5097,#1964b7
+BL09,MRT Blue Line,Bang Pho,13.8064,100.5209,#1964b7
+BL10,MRT Blue Line,Tao Poon,13.806222,100.530889,#1964b7
+BL11,MRT Blue Line,Bang Sue,13.802431,100.540933,#1964b7
+BL12,MRT Blue Line,Kamphaeng Phet,13.797693,100.548361,#1964b7
+BL13,MRT Blue Line,Chatuchak Park,13.8027,100.554,#1964b7
+BL14,MRT Blue Line,Phahon Yothin,13.8129,100.562,#1964b7
+BL15,MRT Blue Line,Lat Phrao,13.8064,100.573,#1964b7
+BL16,MRT Blue Line,Ratchadaphisek,13.7991,100.575,#1964b7
+BL17,MRT Blue Line,Sutthisan,13.79,100.574,#1964b7
+BL18,MRT Blue Line,Huai Khwang,13.7786,100.574,#1964b7
+BL19,MRT Blue Line,Thailand Cultural Centre,13.7661,100.57,#1964b7
+BL20,MRT Blue Line,Phra Ram 9,13.75722,100.56528,#1964b7
+BL21,MRT Blue Line,Phetchaburi,13.7491,100.563,#1964b7
+BL22,MRT Blue Line,Sukhumvit,13.738524,100.561446,#1964b7
+BL23,MRT Blue Line,Queen Sirikit National Convention Centre,13.7231,100.56,#1964b7
+BL24,MRT Blue Line,Khlong Toei,13.7224,100.554,#1964b7
+BL25,MRT Blue Line,Lumphini,13.7256,100.546,#1964b7
+BL26,MRT Blue Line,Si Lom,13.7292,100.5375,#1964b7
+BL27,MRT Blue Line,Sam Yan,13.73278,100.52944,#1964b7
+BL28,MRT Blue Line,Hua Lamphong,13.7373,100.518,#1964b7
+BL29,MRT Blue Line,Wat Mangkon,13.742625,100.5067333,#1964b7
+BL30,MRT Blue Line,Sam Yot,13.746972,100.503167,#1964b7
+BL31,MRT Blue Line,Sanam Chai,13.74389,100.49475,#1964b7
+BL32,MRT Blue Line,Itsaraphap,13.738417,100.485306,#1964b7
+BL01,MRT Blue Line,Tha Phra,13.72938,100.47421,#1964b7
+BL33,MRT Blue Line,Bang Phai,13.7245667,100.46472,#1964b7
+BL34,MRT Blue Line,Bang Wa,13.720625,100.4578694,#1964b7
+BL35,MRT Blue Line,Phetkasem 48,13.715528,100.445472,#1964b7
+BL36,MRT Blue Line,Phasi Charoen,13.712917,100.435194,#1964b7
+BL37,MRT Blue Line,Bang Khae,13.712083,100.422861,#1964b7
+BL38,MRT Blue Line,Lak Song,13.7108,100.4095,#1964b7
+PP01,MRT Purple Line,Khlong Bang Phai,13.892417,100.408278,#660066
+PP02,MRT Purple Line,Talad Bang Yai,13.881028,100.409306,#660066
+PP03,MRT Purple Line,Sam Yaek Bang Yai,13.874667,100.419417,#660066
+PP04,MRT Purple Line,Bang Phlu,13.875778,100.433778,#660066
+PP05,MRT Purple Line,Bang Rak Yai,13.876611,100.444972,#660066
+PP06,MRT Purple Line,Bang Rak Noi Tha It,13.874833,100.455972,#660066
+PP07,MRT Purple Line,Sai Ma,13.8705,100.46675,#660066
+PP08,MRT Purple Line,Phra Nang Klao Bridge,13.870278,100.480306,#660066
+PP09,MRT Purple Line,Yaek Nonthaburi 1,13.865917,100.494278,#660066
+PP10,MRT Purple Line,Bang Krasor,13.861639,100.504778,#660066
+PP11,MRT Purple Line,Nonthaburi Civic Center,13.860167,100.513194,#660066
+PP12,MRT Purple Line,Ministry of Public Health,13.848611,100.514833,#660066
+PP13,MRT Purple Line,Yaek Tiwanon,13.839556,100.515,#660066
+PP14,MRT Purple Line,Wong Sawang,13.829833,100.526611,#660066
+PP15,MRT Purple Line,Bang Son,13.820167,100.532611,#660066
+PP16,MRT Purple Line,Tao Poon,13.806222,100.530889,#660066
+PK01,Pink Line,Nonthaburi Civic Center,13.860167,100.513194,#ce5981
+PK02,Pink Line,Khae Rai,13.8626,100.5207,#ce5981
+PK03,Pink Line,Sanambin Nam,13.8741,100.5163,#ce5981
+PK04,Pink Line,Samakkhi,13.8894,100.5105,#ce5981
+PK05,Pink Line,Royal Irrigation Department,13.8986,100.5071,#ce5981
+PK06,Pink Line,Yaek Pak Kret,13.9063,100.5054,#ce5981
+PK07,Pink Line,Pak Kret Bypass,13.9065,100.5155,#ce5981
+PK08,Pink Line,Chaeng Watthana - Pak Kret 28,13.9042,100.5292,#ce5981
+PK09,Pink Line,Si Rat,13.9006,100.54,#ce5981
+PK10,Pink Line,Muang Thong Thani,13.8974,100.5484,#ce5981
+PK11,Pink Line,Chaeng Watthana 14,,,#ce5981
+PK12,Pink Line,Government Complex,,,#ce5981
+PK13,Pink Line,National Telecom,,,#ce5981
+PK14,Pink Line,Lak Si,13.884348,100.580793,#ce5981
+PK15,Pink Line,Rajabhat Phranakhon,,,#ce5981
+PK16,Pink Line,Wat Phra Sri Mahathat,13.8752,100.5967,#ce5981
+PK17,Pink Line,Ram Inthra 3,,,#ce5981
+PK18,Pink Line,Lat Pla Khao,,,#ce5981
+PK19,Pink Line,Ram Inthra Kor Mor 4,,,#ce5981
+PK20,Pink Line,Maiyalap,,,#ce5981
+PK21,Pink Line,Vacharaphol,,,#ce5981
+PK22,Pink Line,Ram Inthra Kor Mor 6,,,#ce5981
+PK23,Pink Line,Khu Bon,,,#ce5981
+PK24,Pink Line,Ram Inthra Kor Mor 9,,,#ce5981
+PK25,Pink Line,Outer Ring Road - Ram Inthra,,,#ce5981
+PK26,Pink Line,Nopparat,,,#ce5981
+PK27,Pink Line,Bang Chan,,,#ce5981
+PK28,Pink Line,Setthabutbamphen,,,#ce5981
+PK29,Pink Line,Min Buri Market,13.8125,100.72556,#ce5981
+PK30,Pink Line,Min Buri,13.80861,100.73278,#ce5981
+MT01,Pink Line,Impact Muang Thong Thani,13.9104,100.5443,#ce5981
+MT02,Pink Line,Lake Muang Thong Thani,13.9183,100.5457,#ce5981
+YL01,MRT Yellow Line,Lat Phrao,13.8064,100.573,#f4da01
+YL02,MRT Yellow Line,Phawana,13.8002,100.5841,#f4da01
+YL03,MRT Yellow Line,Chok Chai 4,13.7945,100.5943,#f4da01
+YL04,MRT Yellow Line,Lat Phrao 71,13.7872,100.6074,#f4da01
+YL05,MRT Yellow Line,Lat Phrao 83,13.7837,100.6136,#f4da01
+YL06,MRT Yellow Line,Mahat Thai,13.7784,100.6231,#f4da01
+YL07,MRT Yellow Line,Lat Phrao 101,13.7747,100.6298,#f4da01
+YL08,MRT Yellow Line,Bang Kapi,13.7692,100.6396,#f4da01
+YL09,MRT Yellow Line,Yaek Lam Sali,13.7617,100.6455,#f4da01
+YL10,MRT Yellow Line,Si Kritha,13.7503,100.6447,#f4da01
+YL11,MRT Yellow Line,Hua Mak,,,#f4da01
+YL12,MRT Yellow Line,Kalantan,13.7253,100.6418,#f4da01
+YL13,MRT Yellow Line,Si Nut,13.711,100.6441,#f4da01
+YL14,MRT Yellow Line,Srinagarindra 38,13.701,100.6465,#f4da01
+YL15,MRT Yellow Line,Suan Luang Rama IX,13.6908,100.647,#f4da01
+YL16,MRT Yellow Line,Si Udom,13.6766,100.6461,#f4da01
+YL17,MRT Yellow Line,Si Iam,13.6677,100.6451,#f4da01
+YL18,MRT Yellow Line,Si La Salle,13.6549,100.6421,#f4da01
+YL19,MRT Yellow Line,Si Bearing,13.6435,100.6362,#f4da01
+YL20,MRT Yellow Line,Si Dan,13.6331,100.6301,#f4da01
+YL21,MRT Yellow Line,Si Thepha,13.6299,100.6227,#f4da01
+YL22,MRT Yellow Line,Thipphawan,13.6368,100.6099,#f4da01
+YL23,MRT Yellow Line,Samrong,13.647363,100.596153,#f4da01
+RN10,SRT Dark Red Line,Rangsit,13.9905,100.6022,#e10506
+RN09,SRT Dark Red Line,Lak Hok (Rangsit University),13.9656,100.6054,#e10506
+RN08,SRT Dark Red Line,Don Mueang,13.919727,100.601072,#e10506
+RN07,SRT Dark Red Line,Kan Kheha,,,#e10506
+RN06,SRT Dark Red Line,Lak Si,13.884348,100.580793,#e10506
+RN05,SRT Dark Red Line,Thung Song Hong,13.8601,100.5674,#e10506
+RN04,SRT Dark Red Line,Bang Khen,13.8493,100.5618,#e10506
+RN03,SRT Dark Red Line,Wat Samian Nari,13.8415,100.5574,#e10506
+RN02,SRT Dark Red Line,Chatuchak,,,#e10506
+RN01,SRT Dark Red Line,Krung Thep Aphiwat,13.805,100.54167,#e10506
+RW01,SRT Light Red Line,Krung Thep Aphiwat,13.805,100.54167,#fd5353
+RW02,SRT Light Red Line,Bang Son,13.8221,100.5342,#fd5353
+RW05,SRT Light Red Line,Bang Bamru,13.7918,100.4776,#fd5353
+RW06,SRT Light Red Line,Taling Chan,13.7893,100.4393,#fd5353
+RW06,SRT Light Red Line,Taling Chan,13.7893,100.4393,#fd5353
+RE01,SRT Light Red Line,Krung Thep Aphiwat,13.805,100.54167,#fd5353
+A1,Airport Rail Link,Suvarnabhumi,13.6942,100.7511,#761f21
+A2,Airport Rail Link,Lat Krabang,13.7276194,100.74861,#761f21
+A3,Airport Rail Link,Ban Thap Chang,13.7328,100.6911,#761f21
+A4,Airport Rail Link,Hua Mak,,,#761f21
+A5,Airport Rail Link,Ramkhamhaeng,13.7429,100.6,#761f21
+A6,Airport Rail Link,Makkasan,13.751,100.5613,#761f21
+A7,Airport Rail Link,Ratchaprarop,13.7548,100.543,#761f21
+A8,Airport Rail Link,Phaya Thai,13.7569417,100.5338444,#761f21
