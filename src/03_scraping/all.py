@@ -1,3 +1,4 @@
+import scrape_osm  # noqa: F401  (รันตอน import)
 import scrape_stations
 import fetch_ridership
 import fetch_weather

@@ -12,3 +12,4 @@ streamlit
 plotly
 folium
 streamlit-folium
+beautifulsoup4
