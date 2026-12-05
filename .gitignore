@@ -4,3 +4,4 @@ data/interim/
 .venv/
 __pycache__/
 docs/todo.md
+data/processed/
