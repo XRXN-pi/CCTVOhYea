@@ -1,9 +1,10 @@
 import re
+from pathlib import Path
 import pandas as pd
 from bs4 import BeautifulSoup, Tag
 from .fetch import *
 
-OUT = "data/external/stations.csv"
+OUT = Path("data/external/stations.csv")
 
 route_pages = [
   "Sukhumvit_Line",
@@ -29,6 +30,7 @@ stations_section = f":is({",".join(f"section:has(> #{id})" for id in stations_se
 exclude_section = f":is({",".join(f"section:has(> #{id})" for id in exclude_section_id)})"
 
 def main():
+  if OUT.exists(): return
   station_data = []
   for route_page in route_pages:
     route_html = fetch(f"https://en.wikipedia.org/api/rest_v1/page/html/{route_page}")

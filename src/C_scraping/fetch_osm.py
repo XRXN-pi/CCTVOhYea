@@ -1,15 +1,17 @@
 import time
+from pathlib import Path
 import pandas as pd
 from .fetch import *
 
-CAM_INFO = "data/interim/camera_locations.csv"
-OUT = "data/external/osm_camera_road.csv"
+CAM_INFO = Path("data/interim/camera_locations.csv")
+OUT = Path("data/external/osm_camera_road.csv")
 
 OVERPASS_BASE = "https://overpass-api.de/api/interpreter"
 
 FEATURE_DIST = 30
 
 def main():
+  if OUT.exists(): return
   cam_info = pd.read_csv(CAM_INFO)
 
   query = "[out:json];" + "".join(f'way(around:30,{c.lat},{c.lon})["highway"];out tags;make sep;out;' for c in cam_info.itertuples())
@@ -44,7 +46,6 @@ def fetch_overpass(query: str):
     if res.status_code == 200:
       return res.json()
     print(f"Overpass returned {res.status_code}, waiting {wait}s")
-    print(res.text)
     time.sleep(wait)
     wait *= 2
   res.raise_for_status()

@@ -1,8 +1,9 @@
+from pathlib import Path
 import pandas as pd
 from .fetch import *
 
-OUT = "data/external/weather_hourly.csv"
-CAM_INFO = "data/interim/camera_locations.csv"
+OUT = Path("data/external/weather_hourly.csv")
+CAM_INFO = Path("data/interim/camera_locations.csv")
 BASE_URL = "https://archive-api.open-meteo.com/v1/archive"
 
 TIMEZONE = "Asia/Bangkok"

@@ -1,12 +1,13 @@
+from pathlib import Path
 import pandas as pd
 from .fetch import *
 from ..geo import haversine_m
 
-CAM_INFO = "data/interim/camera_locations.csv"
-STATION_INFO = "data/external/stations.csv"
-ROAD_INFO = "data/external/osm_camera_road.csv"
+CAM_INFO = Path("data/interim/camera_locations.csv")
+STATION_INFO = Path("data/external/stations.csv")
+ROAD_INFO = Path("data/external/osm_camera_road.csv")
 
-OUT = "data/processed/cam_meta.csv"
+OUT = Path("data/processed/cam_meta.csv")
 
 def main():
   cam_info = pd.read_csv(CAM_INFO)
