@@ -318,6 +318,31 @@ def run_station_insight(cam: pd.DataFrame, cfg, P: Path, ext: Path):
 
 
 # ---------------------------------------------------------------- report
+def _ridership_note(res: dict) -> str:
+    """ข้อความกำกับหัวข้อผู้โดยสาร สร้างจากจำนวนวันจริง ไม่ hardcode
+
+    เดิมเขียนตายตัวว่า "ข้อมูลมีแค่ 7 วัน" ซึ่งจริงตอนที่ยังไม่มีไฟล์ผู้โดยสาร
+    ครบช่วง พอได้ข้อมูล พ.ค.-ต.ค. แล้วข้อความนั้นขัดกับตารางใต้มันเอง
+    """
+    rows = res.get("ridership_rows") or []
+    if not rows:
+        return "- ยังไม่มีข้อมูลผู้โดยสาร"
+    n_ok = sum(1 for r in rows if r.get("interpretable"))
+    # นับจำนวนวันของสายเดียว โดยรวมทุก daytype เข้าด้วยกัน
+    # (ถ้าใช้ max ต่อแถวจะได้แค่ weekday ไม่รวม weekend)
+    per_line = {}
+    for r in rows:
+        a, b = per_line.get(r["line"], (0, 0))
+        per_line[r["line"]] = (a + r["n_rain"], b + r["n_dry"])
+    rain, dry = max(per_line.values(), key=sum)
+    days = rain + dry
+    if n_ok == 0:
+        return (f"⚠️ เทียบได้ {days} วัน (วันฝน {rain}) น้อยเกินกว่าจะทดสอบนัยสำคัญ "
+                "รายงานเป็นค่าสังเกต ห้ามอ้าง p-value")
+    return (f"เทียบรายวัน {days} วัน (วันฝน {rain}) **คนละช่วงกับภาพ CCTV** "
+            f"ซึ่งมีแค่ 7 วัน · ตีความเชิงสถิติได้ {n_ok} จาก {len(rows)} แถว")
+
+
 def write_results_auto(res: dict, path: Path):
     def f(x, nd=2):
         return "—" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:,.{nd}f}"
@@ -377,7 +402,7 @@ def write_results_auto(res: dict, path: Path):
               "ตัดออกจากผลหลักตามที่ประกาศไว้ก่อนเห็นผล: "
               + ", ".join(res.get("ridership_excluded", [])) +
               " (สถานีสองสายนี้ไม่อยู่ในชุด subway/light_rail ที่ใช้วัดระยะกล้อง)",
-              "⚠️ ข้อมูลมีแค่ 7 วัน รายงานเป็นค่าสังเกต ห้ามอ้าง p-value", ""]
+              _ridership_note(res), ""]
     if res.get("ridership_rows"):
         lines += ["| สาย | ประเภทวัน | วันฝน | วันแห้ง | อัตราส่วน ฝน/แห้ง | p |",
                   "| --- | --- | --- | --- | --- | --- |"]

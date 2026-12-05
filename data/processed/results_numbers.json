@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 00:50",
+  "generated_at": "2026-12-06 01:14",
   "constants": {
     "rain_mm_per_h": 0.5,
     "near_cut_m": 500,
@@ -29,26 +29,26 @@
     "hod+daytype": 100
   },
   "n_hours": 10227,
-  "n_rain_hours": 3545,
-  "n_dry_hours": 5469,
+  "n_rain_hours": 3475,
+  "n_dry_hours": 5659,
   "pct_median": 0.0,
-  "pct_q25": -5.974264705882354,
-  "pct_q75": 5.263157894736836,
+  "pct_q25": -6.077550167224077,
+  "pct_q75": 3.3596837944664006,
   "main": {
     "cut_m": 500,
-    "delta": 2.200615520467779,
-    "ci_lo": -3.094942657334164,
-    "ci_hi": 7.125822557216275,
-    "p_value": 0.051105127661743854,
-    "n_near": 32,
-    "n_far": 68,
-    "mean_near": -3.0354988380525816,
-    "mean_far": -0.8348833175848025
+    "delta": 1.085711998283862,
+    "ci_lo": -4.302838911565354,
+    "ci_hi": 6.079984881943723,
+    "p_value": 0.2442767954582708,
+    "n_near": 36,
+    "n_far": 64,
+    "mean_near": -2.1783028538927462,
+    "mean_far": -1.0925908556088844
   },
   "verdict": "ยังไม่พบหลักฐานที่ชัดเจน (CI คร่อม 0)",
   "regression": {
-    "coef": 0.008822972910468619,
-    "p_value": 0.37719225342792495,
+    "coef": 0.0009065401512898157,
+    "p_value": 0.9230571587484294,
     "n_obs": 8811,
     "n_cameras": 100
   },
@@ -57,141 +57,141 @@
       "line": "ARL",
       "daytype": "weekday",
       "in_scope": true,
-      "n_rain": 3,
-      "n_dry": 2,
-      "ratio": 1.0189096233269335,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 66,
+      "n_dry": 65,
+      "ratio": 0.9962047787062099,
+      "p_value": 0.9944906180642012,
+      "interpretable": true
     },
     {
       "line": "ARL",
       "daytype": "weekend",
       "in_scope": true,
-      "n_rain": 2,
-      "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 25,
+      "n_dry": 28,
+      "ratio": 0.9925381742741501,
+      "p_value": 0.5746203588209358,
+      "interpretable": true
     },
     {
       "line": "BTS Gold Line",
       "daytype": "weekday",
       "in_scope": true,
-      "n_rain": 3,
-      "n_dry": 2,
-      "ratio": 1.09902289631034,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 66,
+      "n_dry": 65,
+      "ratio": 1.0486474190521888,
+      "p_value": 0.17012466815696414,
+      "interpretable": true
     },
     {
       "line": "BTS Gold Line",
       "daytype": "weekend",
       "in_scope": true,
-      "n_rain": 2,
-      "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 25,
+      "n_dry": 28,
+      "ratio": 1.0379025342269075,
+      "p_value": 0.8376500321809623,
+      "interpretable": true
     },
     {
       "line": "BTS Green Line",
       "daytype": "weekday",
       "in_scope": true,
-      "n_rain": 3,
-      "n_dry": 2,
-      "ratio": 1.0172346914765182,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 66,
+      "n_dry": 65,
+      "ratio": 1.0226289925266663,
+      "p_value": 0.3100862612898554,
+      "interpretable": true
     },
     {
       "line": "BTS Green Line",
       "daytype": "weekend",
       "in_scope": true,
-      "n_rain": 2,
-      "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 25,
+      "n_dry": 28,
+      "ratio": 0.9782861837720719,
+      "p_value": 0.4489059788871501,
+      "interpretable": true
     },
     {
       "line": "MRT Blue Line",
       "daytype": "weekday",
       "in_scope": true,
-      "n_rain": 3,
-      "n_dry": 2,
-      "ratio": 0.978193927031191,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 66,
+      "n_dry": 65,
+      "ratio": 1.018321008217099,
+      "p_value": 0.505931770616969,
+      "interpretable": true
     },
     {
       "line": "MRT Blue Line",
       "daytype": "weekend",
       "in_scope": true,
-      "n_rain": 2,
-      "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 25,
+      "n_dry": 28,
+      "ratio": 0.9597838899309161,
+      "p_value": 0.3315237894335695,
+      "interpretable": true
     },
     {
       "line": "MRT Pink Line",
       "daytype": "weekday",
       "in_scope": true,
-      "n_rain": 3,
-      "n_dry": 2,
-      "ratio": 1.0410172237013295,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 66,
+      "n_dry": 65,
+      "ratio": 1.0161660399264618,
+      "p_value": 0.9065544159749018,
+      "interpretable": true
     },
     {
       "line": "MRT Pink Line",
       "daytype": "weekend",
       "in_scope": true,
-      "n_rain": 2,
-      "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 25,
+      "n_dry": 28,
+      "ratio": 1.031679178542528,
+      "p_value": 0.701664565682159,
+      "interpretable": true
     },
     {
       "line": "MRT Purple Line",
       "daytype": "weekday",
       "in_scope": true,
-      "n_rain": 3,
-      "n_dry": 2,
-      "ratio": 0.9915684681023974,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 66,
+      "n_dry": 65,
+      "ratio": 1.017762618560861,
+      "p_value": 0.40732736768045774,
+      "interpretable": true
     },
     {
       "line": "MRT Purple Line",
       "daytype": "weekend",
       "in_scope": true,
-      "n_rain": 2,
-      "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 25,
+      "n_dry": 28,
+      "ratio": 0.9856975932338334,
+      "p_value": 0.8796198901672763,
+      "interpretable": true
     },
     {
       "line": "MRT Yellow Line",
       "daytype": "weekday",
       "in_scope": true,
-      "n_rain": 3,
-      "n_dry": 2,
-      "ratio": 1.0139554113793214,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 66,
+      "n_dry": 65,
+      "ratio": 1.016888011698613,
+      "p_value": 0.5869939691457262,
+      "interpretable": true
     },
     {
       "line": "MRT Yellow Line",
       "daytype": "weekend",
       "in_scope": true,
-      "n_rain": 2,
-      "n_dry": 0,
-      "ratio": NaN,
-      "p_value": NaN,
-      "interpretable": false
+      "n_rain": 25,
+      "n_dry": 28,
+      "ratio": 1.080460524675879,
+      "p_value": 0.5154754089575531,
+      "interpretable": true
     }
   ],
   "ridership_excluded": [
@@ -200,57 +200,24 @@
   ],
   "sens_summary": {
     "n_rows": 36,
-    "n_positive": 30,
-    "n_negative": 6,
+    "n_positive": 32,
+    "n_negative": 4,
     "all_positive": false,
-    "delta_min": -0.6278057430242554,
-    "delta_max": 5.933624749830544,
+    "delta_min": -0.5690071716525198,
+    "delta_max": 6.612580173726186,
     "n_ci_excludes_zero": 0,
     "key_row_matches_main": true
   },
   "station_top": [
-    {
-      "station": "Victory Monument (N3)",
-      "lat": 13.7627444,
-      "lon": 100.5370861,
-      "n_near_cams": 2,
-      "n_far_cams": 6,
-      "mean_pct_near": 0.9433962264150941,
-      "mean_pct_far": 15.085470085470087,
-      "gap": 14.142073859054992,
-      "min_cams_rule": 2
-    },
     {
       "station": "Charoen Nakhon (G2)",
       "lat": 13.7265,
       "lon": 100.509,
       "n_near_cams": 2,
       "n_far_cams": 5,
-      "mean_pct_near": -1.5151515151515138,
-      "mean_pct_far": 8.780952380952382,
-      "gap": 10.296103896103896,
-      "min_cams_rule": 2
-    },
-    {
-      "station": "Talat Phlu (S10)",
-      "lat": 13.7141722,
-      "lon": 100.4766972,
-      "n_near_cams": 2,
-      "n_far_cams": 4,
-      "mean_pct_near": -12.860757121439278,
-      "mean_pct_far": -4.748572683355293,
-      "gap": 8.112184438083986,
-      "min_cams_rule": 2
-    },
-    {
-      "station": "Sutthisan (BL17)",
-      "lat": 13.79,
-      "lon": 100.574,
-      "n_near_cams": 3,
-      "n_far_cams": 6,
-      "mean_pct_near": -6.516290726817046,
-      "mean_pct_far": -0.8745822890559732,
-      "gap": 5.641708437761073,
+      "mean_pct_near": -0.9311868686868674,
+      "mean_pct_far": 7.959523809523811,
+      "gap": 8.890710678210679,
       "min_cams_rule": 2
     },
     {
@@ -259,9 +226,42 @@
       "lon": 100.57,
       "n_near_cams": 2,
       "n_far_cams": 5,
-      "mean_pct_near": -0.9615384615384609,
-      "mean_pct_far": 2.1052631578947345,
-      "gap": 3.0668016194331953,
+      "mean_pct_near": -8.572595704948649,
+      "mean_pct_far": 0.2053140096618357,
+      "gap": 8.777909714610484,
+      "min_cams_rule": 2
+    },
+    {
+      "station": "Victory Monument (N3)",
+      "lat": 13.7627444,
+      "lon": 100.5370861,
+      "n_near_cams": 2,
+      "n_far_cams": 6,
+      "mean_pct_near": 6.020066889632103,
+      "mean_pct_far": 10.68181818181818,
+      "gap": 4.661751292186077,
+      "min_cams_rule": 2
+    },
+    {
+      "station": "Sutthisan (BL17)",
+      "lat": 13.79,
+      "lon": 100.574,
+      "n_near_cams": 3,
+      "n_far_cams": 6,
+      "mean_pct_near": 0.0,
+      "mean_pct_far": 2.4372563352826524,
+      "gap": 2.4372563352826524,
+      "min_cams_rule": 2
+    },
+    {
+      "station": "Lat Phrao (YL01)",
+      "lat": 13.8064,
+      "lon": 100.573,
+      "n_near_cams": 5,
+      "n_far_cams": 10,
+      "mean_pct_near": -1.1250000000000004,
+      "mean_pct_far": -0.22151719514802615,
+      "gap": 0.9034828048519743,
       "min_cams_rule": 2
     }
   ]
