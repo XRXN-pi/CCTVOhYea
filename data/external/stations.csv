@@ -1,4 +1,4 @@
-code,route,station,latitude,longitude,color
+code,route,station,lat,lon,color
 N24,BTS Sukhumvit Line,Khu Khot,13.9324,100.6466,#76b729
 N23,BTS Sukhumvit Line,Yaek Kor Por Aor,13.9249,100.6259,#76b729
 N22,BTS Sukhumvit Line,Royal Thai Air Force Museum,13.918,100.6217,#76b729

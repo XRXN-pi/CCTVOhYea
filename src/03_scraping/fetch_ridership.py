@@ -1,5 +1,5 @@
 import pandas as pd
-from fetch import *
+from .fetch import *
 
 OUT = "data/external/ridership.csv"
 METADATA_URL = "https://data.go.th/api/3/action/package_show?id=stat_pass_rail"

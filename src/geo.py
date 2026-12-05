@@ -1,6 +1,8 @@
 import numpy as np
 
-def haversine_m(lat1, lon1, lat2, lon2):
+def haversine_m(a: tuple[float, float], b: tuple[float, float]):
+  lat1, lon1 = a
+  lat2, lon2 = b
   R = 6371000
   p1, p2 = np.radians(lat1), np.radians(lat2)
   dphi = p2 - p1
