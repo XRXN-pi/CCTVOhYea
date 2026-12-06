@@ -33,7 +33,7 @@ GROUP_COLORS = {"ใกล้สถานี": YELLOW, "ไกลสถานี
 MAP_SCALE = [[0, STEEL], [.5, "#4A4945"], [1, YELLOW]]
 ROAD_COLORS = {"ถนนหลัก": PAPER, "ถนนรอง": "#E8833A", "ไม่ทราบ": MUTED}
 LEVEL_NAME = {1: "hod+daytype", 2: "hod เท่านั้น", 3: "มัธยฐานแห้งทั้งกล้อง", 0: "ข้อมูลไม่พอ"}
-SANS, MONO = "Bai Jamjuree", "IBM Plex Mono"
+SANS = "Bai Jamjuree"
 
 # file -> (who sends it, what it is for)
 FILES = {
@@ -55,7 +55,7 @@ st.set_page_config(page_title="ฝนตกแล้ว คนหันไปร
 
 st.markdown(f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@300;400;500;600;700&display=swap');
 
 /* ---------- base ---------- */
 .stApp :where(*:not(code):not(pre):not([data-testid="stIconMaterial"]):not([class*="material"])) {{
@@ -66,7 +66,7 @@ st.markdown(f"""
 .block-container {{ padding: 2.6rem 2.5rem 4rem; max-width: 1180px; }}
 [data-testid="stVerticalBlock"] {{ gap: .75rem; }}
 [data-testid="stMarkdownContainer"] p {{ margin-bottom: 0; }}
-.m, .m * {{ font-family: '{MONO}', monospace !important; }}
+.m, .m * {{ font-variant-numeric: tabular-nums; }}
 .lbl {{ font-size: .74rem; font-weight: 500; letter-spacing: .02em;
   text-transform: uppercase; color: {MUTED}; line-height: 1.4; }}
 
@@ -115,7 +115,7 @@ st.markdown(f"""
 
 /* ---------- section heading ---------- */
 .sec {{ display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: start; margin: 1.6rem 0 .4rem; }}
-.sec .no {{ font-family: '{MONO}', monospace !important; font-size: .8rem; color: {MUTED}; padding-top: .9rem; }}
+.sec .no {{ font-variant-numeric: tabular-nums; font-size: .8rem; color: {MUTED}; padding-top: .9rem; }}
 .sec h2 {{ font-weight: 600 !important; font-size: 2.1rem !important; line-height: 1.12; letter-spacing: -.03em; margin: 0; padding: .3rem 0 0;
   color: {INK}; }}
 
@@ -128,6 +128,7 @@ st.markdown(f"""
   box-shadow: none !important; transition: background .15s ease; }}
 [class*="st-key-filters"] button[data-variant="segmented_control"] p {{
   font-size: .85rem !important; color: {INK} !important; }}
+[class*="st-key-filters"] button[data-variant="segmented_control"]:first-child {{ margin-left: 0 !important; }}
 [class*="st-key-filters"] button[data-variant="segmented_control"]:hover {{ background: rgba(23,23,23,.06) !important; }}
 [class*="st-key-filters"] button[data-variant="segmented_control"][aria-checked="true"] {{ background: {INK} !important; }}
 [class*="st-key-filters"] button[data-variant="segmented_control"][aria-checked="true"] p {{ color: {PAPER} !important; }}
@@ -156,10 +157,11 @@ st.markdown(f"""
 /* ---------- statistics ---------- */
 .stats {{ display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 0 1.5rem; margin: .6rem 0 .4rem; }}
 .stats > div {{ padding: .4rem 0 .6rem; min-width: 0; }}
-.stats .v {{ font-family: '{MONO}', monospace !important; font-size: 2.6rem; line-height: 1.05; letter-spacing: -.04em;
+.stats .v {{ font-variant-numeric: tabular-nums; font-size: 2.6rem; line-height: 1; letter-spacing: -.02em;
+  height: 2.9rem; display: flex; align-items: flex-end;
   color: {INK}; margin: .45rem 0 .35rem; white-space: nowrap; }}
-.stats .v.long {{ font-size: 1.95rem; letter-spacing: -.06em; }}
-.stats .v.na {{ font-size: 1.15rem; letter-spacing: .04em; color: {MUTED}; margin: 1.1rem 0 .85rem; }}
+.stats .v.long {{ font-size: 2.2rem; }}
+.stats .v.na {{ font-size: 1.15rem; letter-spacing: .04em; color: {MUTED}; }}
 .stats .s {{ font-size: .76rem; color: {MUTED}; line-height: 1.4; }}
 
 /* ---------- dark panels: the night-city instruments ---------- */
@@ -178,23 +180,31 @@ st.markdown(f"""
 
 /* ---------- notices ---------- */
 .na-line {{ display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: .5rem 0; }}
-.na-line .tag {{ font-family: '{MONO}', monospace !important; font-size: .72rem; color: {MUTED}; padding-top: .1rem; }}
+.na-line .tag {{ font-variant-numeric: tabular-nums; font-size: .72rem; color: {MUTED}; padding-top: .1rem; }}
 .na-line .t {{ font-size: .92rem; }}
 .na-line .d {{ font-size: .78rem; color: {MUTED}; margin-top: .1rem; }}
 .na-line code {{ background: transparent; color: {INK}; font-size: .74rem; padding: 0; }}
 .verdict {{ display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: .8rem 0 .6rem; }}
 .verdict .t {{ font-size: 1.45rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }}
-.verdict .mark {{ width: 100%; height: 6px; margin-top: .7rem; background: var(--c); }}
 .note {{ font-size: .76rem; color: {MUTED}; line-height: 1.55; margin-top: .3rem; max-width: 860px; }}
 
 /* ---------- ranking ---------- */
 .rank .row {{ display: grid; grid-template-columns: 3rem 1fr auto auto; gap: 1rem; align-items: baseline;
   padding: .5rem 0; }}
-.rank .n {{ font-family: '{MONO}', monospace !important; color: {MUTED}; font-size: .8rem; }}
+.rank .n {{ font-variant-numeric: tabular-nums; color: {MUTED}; font-size: .8rem; }}
 .rank .s {{ font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; }}
 .rank .c {{ font-size: .8rem; color: {MUTED}; }}
-.rank .g {{ font-family: '{MONO}', monospace !important; font-size: 2rem; letter-spacing: -.04em; min-width: 6rem; text-align: right; }}
-.rank .na {{ color: {MUTED}; font-family: '{MONO}', monospace !important; font-size: .9rem; }}
+.rank .g {{ font-variant-numeric: tabular-nums; font-size: 2rem; letter-spacing: -.04em; min-width: 6rem; text-align: right; }}
+.rank.cams .row {{ grid-template-columns: 2rem 1fr auto; padding: .75rem 0; border-top: 1px solid rgba(23,23,23,.1); }}
+.rank.cams .row:first-child {{ border-top: 0; }}
+[class*="st-key-camlists"] {{ margin-top: 1.8rem; }}
+[class*="st-key-camlists"] .lbl {{ margin-bottom: .3rem; }}
+.verdict {{ margin: .4rem 0 1.2rem; }}
+[class*="st-key-camlists"] + div .note {{ margin-top: .9rem; }}
+.rank.cams .s {{ font-size: 1.05rem; display: flex; flex-direction: column; gap: .3rem; line-height: 1.3; }}
+.rank.cams .c {{ font-weight: 400; letter-spacing: 0; }}
+.rank.cams .g {{ font-size: 1.5rem; min-width: 4.5rem; align-self: center; }}
+.rank .na {{ color: {MUTED}; font-variant-numeric: tabular-nums; font-size: .9rem; }}
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {{
@@ -207,7 +217,7 @@ st.markdown(f"""
 @media (max-width: 560px) {{
   .hero {{ height: 440px; }} .hero .copy {{ left: 1.1rem; right: 1.1rem; bottom: 1.4rem; }}
   .hero h1 {{ font-size: 2.05rem !important; }} .hero .dek {{ font-size: .9rem; }}
-  .sec h2 {{ font-size: 1.55rem !important; }} .stats .v {{ font-size: 1.6rem; white-space: normal; }} .stats .v.long {{ font-size: 1.3rem; }}
+  .sec h2 {{ font-size: 1.55rem !important; }} .stats .v {{ font-size: 1.6rem; height: 1.8rem; }} .stats .v.long {{ font-size: 1.3rem; }}
   .rank .row {{ grid-template-columns: 2.2rem 1fr auto; }} .rank .c {{ display: none; }}
   .st-key-nav button[data-variant="segmented_control"] {{ padding: .7rem 1rem .6rem 0 !important; }}
 }}
@@ -344,6 +354,31 @@ BRT = [
 
 
 @st.cache_data
+def load_cam_avg(data_dir: str):
+    """Average cars per hour for each camera (camera_hour.parquet); None if missing."""
+    f = Path(data_dir) / "camera_hour.parquet"
+    if not f.exists():
+        return {}
+    h = pd.read_parquet(f, columns=["camera_id", "cars"])
+    return h.groupby(h["camera_id"].astype(str))["cars"].mean().to_dict()
+
+
+@st.cache_data
+def load_names():
+    """Camera place names (course cctv_info.csv, if present) and station code -> name (stations.csv)."""
+    cams, stns = {}, {}
+    f = cctv_info_path()
+    if f.exists():
+        info = pd.read_csv(f, dtype={"camera_id": str}, usecols=["camera_id", "location"])
+        cams = dict(zip(info["camera_id"], info["location"].fillna("").str.strip()))
+    sf = Path("data/external/stations.csv")
+    if sf.exists():
+        st_df = pd.read_csv(sf, usecols=["code", "station"]).dropna()
+        stns = dict(zip(st_df["code"], st_df["station"]))
+    return cams, stns
+
+
+@st.cache_data
 def load_bus():
     """Every bus stop in Bangkok (data/external/bus_stops.csv, from OpenStreetMap), for the map only."""
     f = Path("data/external/bus_stops.csv")
@@ -405,10 +440,10 @@ def dark(fig, height=380):
                       height=height, font=dict(family=SANS, color=PANEL_INK, size=12),
                       margin=dict(l=6, r=6, t=34, b=6), legend_title_text="", title=None,
                       legend=dict(orientation="h", y=1.02, yanchor="bottom", x=1, xanchor="right",
-                                  font=dict(family=MONO, size=10, color=PANEL_MUTED)),
+                                  font=dict(family=SANS, size=10, color=PANEL_MUTED)),
                       hoverlabel=dict(font_family=SANS, bgcolor=INK, bordercolor=PANEL_MUTED))
     axis = dict(gridcolor="rgba(236,233,224,.08)", zerolinecolor="rgba(236,233,224,.2)", linecolor="rgba(236,233,224,.25)",
-                tickfont=dict(family=MONO, size=10, color=PANEL_MUTED), title_font=dict(size=11, color=PANEL_MUTED))
+                tickfont=dict(family=SANS, size=10, color=PANEL_MUTED), title_font=dict(size=11, color=PANEL_MUTED))
     fig.update_xaxes(**axis)
     fig.update_yaxes(**axis)
     return fig
@@ -431,6 +466,9 @@ def verdict(lo, hi):
 # ---------------------------------------------------------------- load
 cam_all, daily, sens, stn, rider_chk = load(str(DATA))
 rail = load_rail()
+cam_names, stn_names = load_names()
+cam_avg = load_cam_avg(str(DATA))
+MIN_CARS = 1.0   # cameras quieter than this swing to ±100% on one car, so they are not ranked
 bus = load_bus()
 have = {f: (DATA / f).exists() for f in FILES}
 if cam_all is None:
@@ -497,15 +535,43 @@ def sens_row(cut_m, road_name, rain, sat):
 # ---------------------------------------------------------------- page 1: map
 if page == "1":
     has_dist = cam["dist_m"].notna().any()
+    near_v, far_v = valid[valid["near"]], valid[~valid["near"]]
+
+    def up_share(g):
+        return (g["pct"] > 0).mean() * 100 if len(g) else np.nan
+
+    up_near, up_far = up_share(near_v), up_share(far_v)
     stats([
-        ("กล้องที่แสดง", f"{len(cam)}", f"จากทั้งหมด {len(cam_all)} ตัว"),
-        ("คำนวณ % ได้", f"{len(valid)}" if len(valid) else NA, "มีชั่วโมงฝนจับคู่ ≥ 3"),
-        ("ใกล้สถานี", f"{int(cam['near'].sum())}" if has_dist else NA, f"ห่าง ≤ {cut} ม."),
+        ("กล้อง", f"{len(cam)}", f"ใกล้สถานี {int(cam['near'].sum())} · ไกล {int((~cam['near']).sum())} (แบ่งที่ {cut} ม.)"
+         if has_dist else f"จากทั้งหมด {len(cam_all)} ตัว"),
         ("กล้อง เพิ่ม / เท่าเดิม / ลด",
          f'{(valid["pct"] > 0).sum()}/{(valid["pct"] == 0).sum()}/{(valid["pct"] < 0).sum()}'
          if len(valid) else NA,
          "ตอนฝน เทียบชั่วโมงแห้งของกล้องเดียวกัน"),
+        ("ใกล้สถานี · รถเพิ่ม", fmt(up_near if len(near_v) else None, ".0f", "%"),
+         f"{(near_v['pct'] > 0).sum()} จาก {len(near_v)} กล้อง" if len(near_v) else "ไม่มีกล้องในกลุ่มนี้"),
+        ("ไกลสถานี · รถเพิ่ม", fmt(up_far if len(far_v) else None, ".0f", "%"),
+         f"{(far_v['pct'] > 0).sum()} จาก {len(far_v)} กล้อง" if len(far_v) else "ไม่มีกล้องในกลุ่มนี้"),
     ])
+    if len(near_v) and len(far_v) and has_dist:
+        r = sens_row(cut, road if road != "ถนนรอง" else None, MAIN["rain_mm"], MAIN["sat_pct"])
+        if up_far > up_near:
+            color = YELLOW
+            ratio = f"ราว {up_far / up_near:.1f} เท่า · ".replace(".0 ", " ") if up_near > 0 else ""
+            head = f"ฝนตกแล้ว รถเพิ่มใน {up_far:.0f}% ของกล้องไกลสถานี แต่แค่ {up_near:.0f}% ของกล้องใกล้สถานี"
+            tail = f"{ratio}ไปทางเดียวกับสมมติฐานว่าคนแถวสถานีหันไปขึ้นรถไฟฟ้า"
+        elif up_far < up_near:
+            color = SIGNAL
+            head = f"ฝนตกแล้ว รถเพิ่มใน {up_near:.0f}% ของกล้องใกล้สถานี มากกว่า {up_far:.0f}% ของกล้องไกลสถานี"
+            tail = "กลับทิศจากสมมติฐาน"
+        else:
+            color, head, tail = MUTED, f"กล้องใกล้และไกลสถานีมีสัดส่วนรถเพิ่มเท่ากัน ({up_near:.0f}%)", ""
+        if r is not None:
+            sig = ("และผ่านการทดสอบ (ช่วงความเชื่อมั่นไม่คร่อม 0)" if r["ci_lo"] > 0 or r["ci_hi"] < 0
+                   else "แต่ส่วนต่างยังไม่ผ่านการทดสอบทางสถิติ (ช่วงความเชื่อมั่นคร่อม 0)")
+            tail = f"{tail} {sig} · ดูหน้า 02".strip()
+        html(f'<div class="verdict"><div><div class="lbl">ข้อสังเกต</div></div>'
+             f'<div><div class="t">{escape(head)}</div><div class="note">{escape(tail)}</div></div></div>')
     if not len(valid):
         empty(" % รถที่เพิ่มตอนฝนของแต่ละกล้อง แผนที่จึงแสดงสีตามประเภทถนนไปก่อน", ["camera_summary.parquet"])
 
@@ -521,7 +587,8 @@ if page == "1":
             show_bus = st.toggle("แสดงป้ายรถเมล์", value=True, disabled=bus is None) and bus is not None
 
     m = cam.assign(tip=cam.apply(
-        lambda r: f"<b>กล้อง {r.camera_id}</b><br>สถานีใกล้สุด: {r.nearest_station} "
+        lambda r: f"<b>กล้อง {r.camera_id}</b> {cam_names.get(r.camera_id, '')}<br>"
+                  f"สถานีใกล้สุด: {stn_names.get(r.nearest_station, r.nearest_station)} "
                   f"({fmt(r.dist_m, ',.0f', ' ม.')})<br>{r.road_type}<br>"
                   f"รถเพิ่มตอนฝน: <b>{fmt(r.pct, suffix='%')}</b>", axis=1))
     fig = go.Figure()
@@ -557,7 +624,7 @@ if page == "1":
             marker=dict(size=12, color=ok["pct"], colorscale=MAP_SCALE, cmin=-lim, cmax=lim, opacity=1,
                         colorbar=dict(title=dict(text="% เพิ่ม", font=dict(color=PANEL_MUTED, size=10)),
                                       thickness=8, len=.5, x=.985, outlinewidth=0,
-                                      tickfont=dict(family=MONO, size=10, color=PANEL_MUTED)))))
+                                      tickfont=dict(family=SANS, size=10, color=PANEL_MUTED)))))
         cam_legend = (f'<span style="--c:{YELLOW}">รถเพิ่มมาก</span><span style="--c:{STEEL}">เพิ่มน้อย / ลดลง</span>'
                       f'<span style="--c:#A9A79F">ข้อมูลไม่พอ</span>')
     else:
@@ -583,6 +650,37 @@ if page == "1":
         if legend:
             html(f'<div class="legend lines"><span class="lbl">สถานีตามสาย</span>{legend}{bus_legend}</div>')
 
+    ranked_cams = valid[valid["camera_id"].map(lambda c: cam_avg.get(c, MIN_CARS) >= MIN_CARS)]
+    quiet = sorted(set(valid["camera_id"]) - set(ranked_cams["camera_id"]), key=int)
+    if len(ranked_cams) >= 2:
+        def cam_rows(g):
+            out = []
+            for i, r in enumerate(g.itertuples()):
+                place = cam_names.get(r.camera_id) or f"กล้อง {r.camera_id}"
+                bits = [f"กล้อง {r.camera_id}"]
+                if pd.notna(r.dist_m):
+                    bits.append(f"{stn_names.get(r.nearest_station, r.nearest_station)} {r.dist_m:,.0f} ม.")
+                if r.camera_id in cam_avg:
+                    bits.append(f"เฉลี่ย {cam_avg[r.camera_id]:.1f} คัน/ชม.")
+                bits.append(f"ฝน {r.n_rain_match} ชม.")
+                out.append(f'<div class="row"><span class="n">0{i + 1}</span>'
+                           f'<span class="s">{escape(place)}<span class="c">{escape(" · ".join(bits))}</span></span>'
+                           f'<span class="g">{r.pct:+.0f}%</span></div>')
+            return "".join(out)
+        top = ranked_cams.sort_values("pct", ascending=False).head(3)
+        low = ranked_cams.sort_values("pct").head(3)
+        with st.container(key="camlists"):
+            a, b = st.columns(2, gap="large")
+            html('<div class="lbl">รถเพิ่มมากสุดตอนฝน</div>'
+                 f'<div class="rank cams">{cam_rows(top)}</div>', a)
+            html('<div class="lbl">รถลดมากสุดตอนฝน</div>'
+                 f'<div class="rank cams">{cam_rows(low)}</div>', b)
+        skipped = (f" · ไม่จัดอันดับกล้องที่รถเฉลี่ยไม่ถึง {MIN_CARS:.0f} คัน/ชม. ({', '.join(quiet)}) "
+                   "เพราะรถคันเดียวก็ทำให้ % แกว่งเป็น ±100%" if quiet else "")
+        note("% เพิ่ม = ชั่วโมงฝนเทียบชั่วโมงแห้งของกล้องเดียวกัน ที่ชั่วโมงและประเภทวันเดียวกัน · "
+             "ฝน = จำนวนชั่วโมงฝนที่ใช้คำนวณ ยิ่งน้อยยิ่งไม่แน่นอน" + skipped)
+
+    html('<div style="height:1.2rem"></div>')
     with st.expander(f"ตารางกล้อง ({len(cam)} ตัว)"):
         show = cam[["camera_id", "nearest_station", "dist_m", "road_type", "pct", "match_level"]].copy()
         show["match_level"] = show["match_level"].map(LEVEL_NAME)
@@ -607,7 +705,7 @@ elif page == "2":
             st.info("ค่า Δ คำนวณไว้เฉพาะ 'ทั้งหมด' และ 'ถนนหลัก' เลือกประเภทถนนอื่นเพื่อดูตัวเลข")
     else:
         color, text = verdict(r["ci_lo"], r["ci_hi"])
-        html(f'<div class="verdict"><div><div class="lbl">ข้อสรุป</div><div class="mark" style="--c:{color}"></div></div>'
+        html(f'<div class="verdict"><div><div class="lbl">ข้อสรุป</div></div>'
              f'<div><div class="t">{escape(text)}</div>'
              f'<div class="lbl" style="margin-top:.35rem">ระยะ {cut} ม. · ถนน{escape(road)} · ฝน ≥ {rain_mm} มม. · '
              f'ตัด P{sat_pct}</div></div></div>')
@@ -635,7 +733,7 @@ elif page == "2":
                              labels={"dist_m": "ระยะถึงสถานีใกล้สุด (ม.)", "pct": "% รถเพิ่มตอนฝน"})
             fig.update_traces(marker=dict(size=6))
             fig.add_vline(x=cut, line_dash="dash", line_color=PANEL_MUTED, line_width=1,
-                          annotation_text=f"{cut} ม.", annotation_font=dict(family=MONO, size=10, color=PANEL_MUTED))
+                          annotation_text=f"{cut} ม.", annotation_font=dict(family=SANS, size=10, color=PANEL_MUTED))
             fig.add_hline(y=0, line_dash="dot", line_color=PANEL_MUTED, line_width=1)
             html(panel_head("ยิ่งไกลสถานี รถยิ่งเพิ่มไหม"), right)
             chart(dark(fig), right)
@@ -684,7 +782,7 @@ elif page == "3":
                  color_discrete_map={"วันฝนตก": STEEL, "วันแห้ง": YELLOW},
                  labels={"line": "", "passengers": "ผู้โดยสารเฉลี่ยต่อวัน"})
     fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1],
-                                               font=dict(family=MONO, size=11, color=PANEL_MUTED)))
+                                               font=dict(family=SANS, size=11, color=PANEL_MUTED)))
     fig.update_layout(bargap=.35)
     ts = d.groupby("date", as_index=False).agg(passengers=("passengers", "sum"), rain=("is_rain_day", "max"))
     line = px.line(ts, x="date", y="passengers", labels={"date": "", "passengers": "ผู้โดยสารรวม"})
