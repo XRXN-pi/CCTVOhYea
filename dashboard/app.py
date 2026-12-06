@@ -70,12 +70,6 @@ st.markdown(f"""
 .lbl {{ font-size: .74rem; font-weight: 500; letter-spacing: .02em;
   text-transform: uppercase; color: {MUTED}; line-height: 1.4; }}
 
-/* ---------- masthead ---------- */
-.mast {{ display: flex; justify-content: space-between; align-items: baseline;
-  padding: .45rem 0 .6rem; margin-bottom: 0; }}
-.mast .name {{ font-weight: 700; font-size: .95rem; letter-spacing: -.01em; }}
-.mast .name span {{ color: {MUTED}; font-weight: 400; }}
-
 /* ---------- hero ---------- */
 .hero {{ position: relative; overflow: hidden; height: 460px; background: {NAVY}; margin: 0; }}
 .hero > svg {{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; }}
@@ -83,11 +77,8 @@ st.markdown(f"""
   background: linear-gradient(90deg, rgba(10,11,20,.92) 0%, rgba(10,11,20,.72) 38%, rgba(10,11,20,.15) 70%),
               linear-gradient(0deg, rgba(10,11,20,.85) 0%, rgba(10,11,20,0) 45%); }}
 .hero .copy {{ position: absolute; left: 2.4rem; right: 2.4rem; bottom: 2.2rem; max-width: 720px; }}
-.hero .kicker {{ display: inline-block; font-size: .74rem;
-  letter-spacing: .04em; text-transform: uppercase; color: {INK}; background: {YELLOW}; padding: .2rem .5rem;
-  font-weight: 500; }}
 .hero h1 {{ font-weight: 700 !important; font-size: 3.6rem !important; line-height: 1.04; letter-spacing: -.035em; color: {PAPER} !important;
-  margin: .9rem 0 .9rem; padding: 0; }}
+  margin: 0 0 .9rem; padding: 0; }}
 .hero h1 .sub {{ color: #B9B6AC; font-weight: 300 !important; }}
 .hero [data-testid="stHeaderActionElements"], .sec [data-testid="stHeaderActionElements"] {{ display: none; }}
 .hero .dek {{ color: rgba(242,240,233,.82); font-size: 1rem; line-height: 1.6; max-width: 560px; font-weight: 300; }}
@@ -140,6 +131,9 @@ st.markdown(f"""
 [class*="st-key-filters"] button[data-variant="segmented_control"]:hover {{ background: rgba(23,23,23,.06) !important; }}
 [class*="st-key-filters"] button[data-variant="segmented_control"][aria-checked="true"] {{ background: {INK} !important; }}
 [class*="st-key-filters"] button[data-variant="segmented_control"][aria-checked="true"] p {{ color: {PAPER} !important; }}
+[class*="st-key-filters"] label[data-selected="true"] > div:not([data-testid]) {{ background: {INK} !important; }}
+[class*="st-key-filters"] label > div:not([data-testid]) {{ border-radius: 0 !important; }}
+[class*="st-key-filters"] label > div:not([data-testid]) > div {{ border-radius: 0 !important; }}
 [data-testid="stSelectbox"] [role="group"], [data-testid="stMultiSelect"] [role="group"], [data-baseweb="select"] > div,
 [data-testid="stPopover"] button, [data-testid="stExpander"] details {{
   background: transparent !important; border: 1px solid rgba(23,23,23,.3) !important; border-radius: 0 !important;
@@ -164,6 +158,7 @@ st.markdown(f"""
 .stats > div {{ padding: .4rem 0 .6rem; min-width: 0; }}
 .stats .v {{ font-family: '{MONO}', monospace !important; font-size: 2.6rem; line-height: 1.05; letter-spacing: -.04em;
   color: {INK}; margin: .45rem 0 .35rem; white-space: nowrap; }}
+.stats .v.long {{ font-size: 1.95rem; letter-spacing: -.06em; }}
 .stats .v.na {{ font-size: 1.15rem; letter-spacing: .04em; color: {MUTED}; margin: 1.1rem 0 .85rem; }}
 .stats .s {{ font-size: .76rem; color: {MUTED}; line-height: 1.4; }}
 
@@ -212,8 +207,7 @@ st.markdown(f"""
 @media (max-width: 560px) {{
   .hero {{ height: 440px; }} .hero .copy {{ left: 1.1rem; right: 1.1rem; bottom: 1.4rem; }}
   .hero h1 {{ font-size: 2.05rem !important; }} .hero .dek {{ font-size: .9rem; }}
-  .sec h2 {{ font-size: 1.55rem !important; }} .stats .v {{ font-size: 1.6rem; white-space: normal; }}
-  .mast .lbl, .mast .name span {{ display: none; }}
+  .sec h2 {{ font-size: 1.55rem !important; }} .stats .v {{ font-size: 1.6rem; white-space: normal; }} .stats .v.long {{ font-size: 1.3rem; }}
   .rank .row {{ grid-template-columns: 2.2rem 1fr auto; }} .rank .c {{ display: none; }}
   .st-key-nav button[data-variant="segmented_control"] {{ padding: .7rem 1rem .6rem 0 !important; }}
 }}
@@ -327,14 +321,50 @@ def load(data_dir: str):
             opt_csv("ridership_check.csv"))
 
 
+# BRT Sathorn–Ratchaphruek, drawn on the map only. It is a bus line, so it stays out of
+# stations.csv and the analysis (distance to rail). Positions: OpenStreetMap station nodes.
+BUS_COLOR = "#8F8C83"
+BRT_ROUTE, BRT_COLOR = "BRT Sathorn–Ratchaphruek", "#5BC2E7"
+BRT = [
+    ("B1", "Sathorn", 13.7212784, 100.5305891),
+    ("B2", "Akhan Songkhro", 13.7171628, 100.5326654),
+    ("B3", "Technic Krungthep", 13.7124952, 100.5349634),
+    ("B3A", "Thanon Chan Nuea", 13.7074102, 100.5375118),
+    ("B4", "Thanon Chan", 13.7046666, 100.5389851),
+    ("B4A", "Thanon Chan Tai", 13.7010022, 100.5412650),
+    ("B5", "Nararam 3", 13.6963526, 100.5453658),
+    ("B6", "Wat Dan", 13.6742341, 100.5431596),
+    ("B7", "Wat Pariwat", 13.6746876, 100.5342612),
+    ("B8", "Wat Dokmai", 13.6823887, 100.5253772),
+    ("B9", "Rama IX Bridge", 13.6882009, 100.5154578),
+    ("B10", "Charoenrat", 13.6902750, 100.5041959),
+    ("B11", "Rama III Bridge", 13.6939354, 100.5000723),
+    ("B12", "Ratchaphruek", 13.7158923, 100.4789498),
+]
+
+
+@st.cache_data
+def load_bus():
+    """Every bus stop in Bangkok (data/external/bus_stops.csv, from OpenStreetMap), for the map only."""
+    f = Path("data/external/bus_stops.csv")
+    if not f.exists():
+        return None
+    b = pd.read_csv(f, dtype=str).fillna("")
+    b[["lat", "lon"]] = b[["lat", "lon"]].astype(float)
+    name = b["name"].where(b["name"] != "", "ไม่มีชื่อ")
+    b["tip"] = "ป้ายรถเมล์ · " + name + np.where(b["routes"] != "", "<br>สาย " + b["routes"], "")
+    return b[["lat", "lon", "tip"]]
+
+
 @st.cache_data
 def load_rail():
-    """Every rail station with its line colour (data/external/stations.csv)."""
+    """Every rail station with its line colour (data/external/stations.csv), plus BRT for the map only."""
     f = Path("data/external/stations.csv")
     if not f.exists():
         return None
     r = pd.read_csv(f).rename(columns={"lat": "latitude", "lon": "longitude"}).dropna(subset=["latitude", "longitude"])
-    return r.drop_duplicates(["route", "station"])
+    brt = pd.DataFrame(BRT, columns=["code", "station", "latitude", "longitude"]).assign(route=BRT_ROUTE, color=BRT_COLOR)
+    return pd.concat([r, brt], ignore_index=True).drop_duplicates(["route", "station"])
 
 
 # ---------------------------------------------------------------- ui helpers
@@ -350,7 +380,7 @@ def stats(items):
     """One ruled row of figures: (label, value, sub)."""
     cells = "".join(
         f'<div><div class="lbl">{escape(label)}</div>'
-        f'<div class="v{" na" if value == NA else ""}">{escape(str(value))}</div>'
+        f'<div class="v{" na" if value == NA else ""}{" long" if len(str(value)) > 6 else ""}">{escape(str(value))}</div>'
         f'<div class="s">{escape(sub)}</div></div>' for label, value, sub in items)
     html(f'<div class="stats" style="--n:{len(items)}">{cells}</div>')
 
@@ -401,16 +431,14 @@ def verdict(lo, hi):
 # ---------------------------------------------------------------- load
 cam_all, daily, sens, stn, rider_chk = load(str(DATA))
 rail = load_rail()
+bus = load_bus()
 have = {f: (DATA / f).exists() for f in FILES}
 if cam_all is None:
     st.error(f"ไม่พบ `{DATA}/camera_summary.parquet` และ `{cctv_info_path()}` จึงไม่มีตำแหน่งกล้องให้แสดง")
     st.stop()
 
-# ---------------------------------------------------------------- masthead + hero
-html('<div class="mast"><span class="name">ฝน × ราง <span>/ Bangkok urban data desk</span></span>'
-     '<span class="lbl">Feature · Rain, Rail &amp; Roads</span></div>')
+# ---------------------------------------------------------------- hero
 html(f'<div class="hero">{skyline_svg()}<div class="shade"></div><div class="copy">'
-     '<span class="kicker">รายงานข้อมูล · CCTV 100 กล้อง</span>'
      '<h1>ฝนตกแล้ว คนแถวสถานี<br><span class="sub">หันไปใช้รถไฟฟ้าไหม</span></h1>'
      '<div class="dek">เทียบรถบนถนนตอนฝนตกกับตอนแห้งจากกล้อง CCTV 100 ตัว ถ้าถนนใกล้สถานีรถเพิ่มน้อยกว่าถนนไกลสถานี '
      'แปลว่าคนแถวนั้นน่าจะหันไปขึ้นรถไฟฟ้า</div></div></div>')
@@ -473,18 +501,24 @@ if page == "1":
         ("กล้องที่แสดง", f"{len(cam)}", f"จากทั้งหมด {len(cam_all)} ตัว"),
         ("คำนวณ % ได้", f"{len(valid)}" if len(valid) else NA, "มีชั่วโมงฝนจับคู่ ≥ 3"),
         ("ใกล้สถานี", f"{int(cam['near'].sum())}" if has_dist else NA, f"ห่าง ≤ {cut} ม."),
-        ("รถเพิ่มตอนฝน", fmt(valid["pct"].median() if len(valid) else None, suffix="%"),
-         "มัธยฐาน เทียบชั่วโมงแห้งของกล้องเดียวกัน"),
+        ("กล้อง เพิ่ม / เท่าเดิม / ลด",
+         f'{(valid["pct"] > 0).sum()}/{(valid["pct"] == 0).sum()}/{(valid["pct"] < 0).sum()}'
+         if len(valid) else NA,
+         "ตอนฝน เทียบชั่วโมงแห้งของกล้องเดียวกัน"),
     ])
     if not len(valid):
         empty(" % รถที่เพิ่มตอนฝนของแต่ละกล้อง แผนที่จึงแสดงสีตามประเภทถนนไปก่อน", ["camera_summary.parquet"])
 
     color_by = "road"
-    if len(valid):
-        with st.container(key="filters-map"):
-            color_by = st.segmented_control("สีจุดกล้องตาม", ["pct", "road"], default="pct",
-                                            format_func=lambda k: {"pct": "% รถเพิ่มตอนฝน", "road": "ประเภทถนน"}[k]
-                                            ) or "pct"
+    with st.container(key="filters-map"):
+        c1, c2 = st.columns([3, 1], vertical_alignment="bottom")
+        if len(valid):
+            with c1:
+                color_by = st.segmented_control("สีจุดกล้องตาม", ["pct", "road"], default="pct",
+                                                format_func=lambda k: {"pct": "% รถเพิ่มตอนฝน", "road": "ประเภทถนน"}[k]
+                                                ) or "pct"
+        with c2:
+            show_bus = st.toggle("แสดงป้ายรถเมล์", value=True, disabled=bus is None) and bus is not None
 
     m = cam.assign(tip=cam.apply(
         lambda r: f"<b>กล้อง {r.camera_id}</b><br>สถานีใกล้สุด: {r.nearest_station} "
@@ -492,6 +526,13 @@ if page == "1":
                   f"รถเพิ่มตอนฝน: <b>{fmt(r.pct, suffix='%')}</b>", axis=1))
     fig = go.Figure()
     legend = ""
+    bus_legend = ""
+    # bus stops at the very bottom: small and faint, so they never hide stations or cameras
+    if show_bus:
+        fig.add_trace(go.Scattermap(lat=bus["lat"], lon=bus["lon"], mode="markers",
+                                    marker=dict(size=4, color=BUS_COLOR, opacity=.6),
+                                    hovertext=bus["tip"], hoverinfo="text"))
+        bus_legend = f'<span style="--c:{BUS_COLOR}">ป้ายรถเมล์ ({len(bus):,} ป้าย)</span>'
     # stations first so the cameras sit on top; each line in its own colour
     if rail is not None:
         for (route, color), g in rail.groupby(["route", "color"], sort=False):
@@ -500,6 +541,10 @@ if page == "1":
                                         hovertext=g["station"] + " · " + route, hoverinfo="text"))
         legend += "".join(f'<span style="--c:{c}">{escape(r)}</span>'
                           for r, c in rail[["route", "color"]].drop_duplicates().itertuples(index=False))
+    # white glow under every camera so cameras stand out from the station dots
+    for size, alpha in ((28, .10), (20, .22), (15, .55)):
+        fig.add_trace(go.Scattermap(lat=m["lat"], lon=m["lon"], mode="markers", hoverinfo="skip",
+                                    marker=dict(size=size, color="#FFFFFF", opacity=alpha)))
     if color_by == "pct":
         lim = float(np.nanpercentile(np.abs(valid["pct"]), 95))
         nan = m[m["pct"].isna()]
@@ -523,8 +568,12 @@ if page == "1":
                                         marker=dict(size=12, color=c, opacity=1),
                                         hovertext=g["tip"], hoverinfo="text"))
             cam_legend += f'<span style="--c:{c}">กล้อง · {escape(road_name)}</span>'
+    # keep the map on the camera area: no panning or zooming out past it
+    lat0, lat1 = cam_all["lat"].min() - .08, cam_all["lat"].max() + .08
+    lon0, lon1 = cam_all["lon"].min() - .12, cam_all["lon"].max() + .12
     fig.update_layout(map=dict(style="carto-darkmatter", zoom=11,
-                               center=dict(lat=cam_all["lat"].mean(), lon=cam_all["lon"].mean())),
+                               center=dict(lat=(lat0 + lat1) / 2, lon=(lon0 + lon1) / 2),
+                               bounds=dict(south=lat0, north=lat1, west=lon0, east=lon1)),
                       height=580, margin=dict(l=0, r=0, t=0, b=0), showlegend=False,
                       paper_bgcolor="rgba(0,0,0,0)",
                       hoverlabel=dict(font_family=SANS, bgcolor=INK, bordercolor=PANEL_MUTED))
@@ -532,7 +581,7 @@ if page == "1":
         html(panel_head("ตำแหน่งกล้อง CCTV และสถานีรถไฟฟ้า", f'<div class="legend">{cam_legend}</div>'))
         chart(fig)
         if legend:
-            html(f'<div class="legend lines"><span class="lbl">สถานีตามสาย</span>{legend}</div>')
+            html(f'<div class="legend lines"><span class="lbl">สถานีตามสาย</span>{legend}{bus_legend}</div>')
 
     with st.expander(f"ตารางกล้อง ({len(cam)} ตัว)"):
         show = cam[["camera_id", "nearest_station", "dist_m", "road_type", "pct", "match_level"]].copy()
