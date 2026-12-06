@@ -2,7 +2,7 @@ import io
 import time
 import requests
 
-UA = "DSDE-Project-scraper (chris.sophos@gmail.com)"
+UA = "DSDE-Project-scraper (chris.sophos977@gmail.com)"
 
 def fetch_base(url: str, *, method: str = "GET", params: dict = None, data = None) -> requests.Response:
   return requests.request(method, url, params=params, data=data, headers={ "User-Agent": UA })
